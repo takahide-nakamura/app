@@ -7,7 +7,7 @@ heroTitle: "身寄りのない高齢者が、入院も死後もひとりで抱�
 heroDescription: "終活の希望を登録し、入院時の身元保証の壁と死後の手続きを地域で引き受ける。成年後見制度では届かない部分を埋める仕組みを提案します。"
 category: "🏥 医療・介護"
 tags: ["高齢者", "終活", "成年後見", "情報発信"]
-updated: "2026-12-01"
+updated: "2026-11-19"
 relatedActivities: []
 references:
   - mhlw-rights-advocacy-model-project
