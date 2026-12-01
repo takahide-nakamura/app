@@ -236,6 +236,10 @@ export const policyTags: Record<string, PolicyTagMeta> = {
   reading: "がくどうほいく",
   category: "👨‍👩‍👧 子育て",
   },
+    "生徒指導": {
+    reading: "せいとしどう",
+    category: "👨‍👩‍👧 子育て",
+  },
 
 
   // ===== 🛡️ 防災 =====
