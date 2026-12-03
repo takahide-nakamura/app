@@ -1,11 +1,23 @@
 ---
+import { getBaseUrl } from "../../lib/siteUrl";
 interface Props {
   title: string;
   description: string;
   updated?: string;
+  category?: string;
 }
 
-const { title, description, updated } = Astro.props;
+const { title, description, updated, category } = Astro.props;
+
+const base = getBaseUrl();
+
+const categoryImages: Record<string, { src: string; alt: string }> = {
+  "🏥 医療・介護": { src: "images/policy-categories/medical-care.jpg", alt: "医療・介護の政策イメージイラスト" },
+  "👨‍👩‍👧 子育て": { src: "images/policy-categories/childcare.jpg", alt: "子育ての政策イメージイラスト" },
+  "🛡️ 防災": { src: "images/policy-categories/disaster-prevention.jpg", alt: "防災の政策イメージイラスト" },
+  "🏙️ 暮らし": { src: "images/policy-categories/living.jpg", alt: "暮らしの政策イメージイラスト" },
+};
+const categoryImage = category ? categoryImages[category] : undefined;
 
 // ビルド（公開）時の日付を固定値として取得（閲覧時に変動しない）
 const BUILD_DATE = new Date().toISOString().split("T")[0];
@@ -15,6 +27,11 @@ const displayDate = updated || BUILD_DATE;
 ---
 
 <section class="policy-hero">
+  {categoryImage && (
+    <figure class="policy-hero-image">
+      <img src={`${base}${categoryImage.src}`} alt={categoryImage.alt} width="2048" height="783" />
+    </figure>
+  )}
   <h1>{title}</h1>
 
   <p class="description">
@@ -73,4 +90,15 @@ const displayDate = updated || BUILD_DATE;
     }
 
   }
+.policy-hero-image {
+  margin: 0 auto 1.25rem;
+  max-width: 560px;
+}
+
+.policy-hero-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
 </style>
