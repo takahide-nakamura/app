@@ -269,6 +269,18 @@ export const policyTags: Record<string, PolicyTagMeta> = {
     reading: "くらし",
     category: "🏙️ 暮らし",
   },
+  "花粉症": {
+    reading: "かふんしょう",
+    category: "🏙️ 暮らし",
+  },
+  "林業": {
+    reading: "りんぎょう",
+    category: "🏙️ 暮らし",
+  },
+  "森林": {
+    reading: "しんりん",
+    category: "🏙️ 暮らし",
+  },
   "財政": {
     reading: "ざいせい",
     category: "🏙️ 暮らし",
