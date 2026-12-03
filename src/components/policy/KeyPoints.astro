@@ -7,10 +7,10 @@ interface Props {
 const { paragraphs, tone = "cool" } = Astro.props;
 
 // 長いブロック（3段落以上）だけ、各段落の最初の一文を要点として先に示す
+// 文の途中で切らないよう、一文はそのまま全文を表示する
 const firstSentence = (text: string) => {
   const m = text.match(/^[^。]*。/);
-  const s = m ? m[0] : text;
-  return s.length > 90 ? `${s.slice(0, 90)}…` : s;
+  return m ? m[0] : text;
 };
 
 const points =
