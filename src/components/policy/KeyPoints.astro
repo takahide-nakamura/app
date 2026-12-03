@@ -1,9 +1,10 @@
 ---
 interface Props {
   paragraphs?: string[];
+  tone?: "cool" | "warm" | "plain";
 }
 
-const { paragraphs } = Astro.props;
+const { paragraphs, tone = "cool" } = Astro.props;
 
 // 長いブロック（3段落以上）だけ、各段落の最初の一文を要点として先に示す
 const firstSentence = (text: string) => {
@@ -19,7 +20,7 @@ const points =
 ---
 
 {points.length > 0 && (
-  <div class="keypoints">
+  <div class={`keypoints tone-${tone}`}>
     <p class="keypoints-label">要点</p>
     <ul>
       {points.map((point) => (
@@ -65,5 +66,20 @@ const points =
 
 .keypoints li:last-child {
   margin-bottom: 0;
+}
+
+/* 主観ボックス内: 温かい色に合わせる */
+.keypoints.tone-warm {
+  background: #fffdf6;
+  border-left-color: #8a6500;
+}
+
+.keypoints.tone-warm .keypoints-label {
+  background: #8a6500;
+}
+
+/* 客観・限界ボックス内: 青い箱の中で白地にして区別する */
+.keypoints.tone-plain {
+  background: #fff;
 }
 </style>
