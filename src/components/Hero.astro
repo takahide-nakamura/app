@@ -6,14 +6,16 @@ const base = getBaseUrl();
 ---
 
 <section class="hero-section container">
-  <div class="hero-content">
+  <figure class="hero-banner">
     <img
-      class="hero-photo"
-      src={`${base}images/profile/nakamura-takahide.png`}
-      alt="中村たかひでの写真"
-      width="1050"
-      height="1498"
+     src={`${base}ogp.webp`}
+     alt="医療・介護・福祉の現場経験から考える政策「もっと住みやすい高槻へ」。理学療法士・中村たかひで"
+     width="1200"
+     height="630"
+     fetchpriority="high"
     />
+  </figure>
+  <div class="hero-content">
     <p class="hero-person-name">中村たかひで</p>
     {politicalAffiliation.enabled && (
       <p class="hero-person-role">{politicalAffiliation.displayName}</p>
@@ -38,15 +40,6 @@ const base = getBaseUrl();
       </a>
     </div>
   </div>
-  <figure class="hero-banner">
-    <img
-     src={`${base}ogp.webp`}
-     alt="医療・介護・福祉の現場経験から考える政策「もっと住みやすい高槻へ」。理学療法士・中村たかひで"
-     width="1200"
-     height="630"
-     fetchpriority="high"
-    />
-  </figure>
 
 </section>
 
@@ -142,7 +135,7 @@ const base = getBaseUrl();
   }
 }
 .hero-banner {
-margin: 2.5rem auto 0;
+margin: 0 auto 2.5rem;
 max-width: 880px;
 }
 
@@ -153,17 +146,6 @@ height: auto;
 border-radius: var(--radius-lg);
 box-shadow: var(--shadow-lg);
 }
-.hero-photo {
-  width: 132px;
-  height: 132px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: 50% 20%;
-  border: 3px solid var(--color-personal-brand);
-  margin: 0 auto 1rem;
-  display: block;
-}
-
 .hero-person-role {
   margin: -0.35rem 0 0.9rem;
   color: var(--color-text-muted);
