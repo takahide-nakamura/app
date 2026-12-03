@@ -1,0 +1,85 @@
+---
+interface Props {
+  paragraphs?: string[];
+  tone?: "cool" | "warm" | "plain";
+}
+
+const { paragraphs, tone = "cool" } = Astro.props;
+
+// 長いブロック（3段落以上）だけ、各段落の最初の一文を要点として先に示す
+const firstSentence = (text: string) => {
+  const m = text.match(/^[^。]*。/);
+  const s = m ? m[0] : text;
+  return s.length > 90 ? `${s.slice(0, 90)}…` : s;
+};
+
+const points =
+  paragraphs && paragraphs.length >= 3
+    ? paragraphs.map(firstSentence).slice(0, 4)
+    : [];
+---
+
+{points.length > 0 && (
+  <div class={`keypoints tone-${tone}`}>
+    <p class="keypoints-label">要点</p>
+    <ul>
+      {points.map((point) => (
+        <li>{point}</li>
+      ))}
+    </ul>
+  </div>
+)}
+
+<style>
+.keypoints {
+  background: #eef3fa;
+  border: 1px solid var(--color-border-strong);
+  border-left: 6px solid var(--color-party-primary);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem 0.8rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.keypoints-label {
+  display: inline-block;
+  background: var(--color-party-primary);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  margin: 0 0 0.6rem;
+}
+
+.keypoints ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  line-height: 1.7;
+}
+
+.keypoints li {
+  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.keypoints li:last-child {
+  margin-bottom: 0;
+}
+
+/* 主観ボックス内: 温かい色に合わせる */
+.keypoints.tone-warm {
+  background: #fffdf6;
+  border-left-color: #8a6500;
+}
+
+.keypoints.tone-warm .keypoints-label {
+  background: #8a6500;
+}
+
+/* 客観・限界ボックス内: 青い箱の中で白地にして区別する */
+.keypoints.tone-plain {
+  background: #fff;
+}
+</style>

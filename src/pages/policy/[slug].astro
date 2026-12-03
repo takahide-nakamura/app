@@ -10,6 +10,7 @@ import PolicySection from "../../components/PolicySection.astro";
 import EvidenceBox from "../../components/EvidenceBox.astro";
 import ProposalList from "../../components/policy/ProposalList.astro";
 import YouTubeLink from "../../components/policy/YouTubeLink.astro";
+import KeyPoints from "../../components/policy/KeyPoints.astro";
 import { getBaseUrl } from "../../lib/siteUrl";
 import {
   resolveDisplayMode,
@@ -107,6 +108,7 @@ export async function getStaticPaths() {
     {/* ① 問題提起 */}
     {data.problem?.paragraphs && (
       <PolicySection title="問題提起" icon="📍">
+        <KeyPoints paragraphs={data.problem.paragraphs} />
         <div class="policy-paragraphs">
           {data.problem.paragraphs.map((paragraph: string) => (
             <p>{paragraph}</p>
@@ -122,6 +124,7 @@ export async function getStaticPaths() {
         {data.evaluation.subjective?.paragraphs && (
           <EvidenceBox type="subjective">
             {data.evaluation.subjective.heading && <h3>{data.evaluation.subjective.heading}</h3>}
+            <KeyPoints paragraphs={data.evaluation.subjective.paragraphs} tone="warm" />
             <div class="policy-paragraphs">
               {data.evaluation.subjective.paragraphs.map((paragraph: string) => (
                 <p>{paragraph}</p>
@@ -134,6 +137,7 @@ export async function getStaticPaths() {
         {showDetail && data.evaluation.objective?.paragraphs && (
           <EvidenceBox type="objective">
             {data.evaluation.objective.heading && <h3>{data.evaluation.objective.heading}</h3>}
+            <KeyPoints paragraphs={data.evaluation.objective.paragraphs} tone="plain" />
             <div class="policy-paragraphs">
               {data.evaluation.objective.paragraphs.map((paragraph: string) => (
                 <p>{paragraph}</p>
@@ -207,6 +211,7 @@ export async function getStaticPaths() {
     {showDetail && data.limitations?.paragraphs && (
       <PolicySection title="政策の限界" icon="⚖️">
         <EvidenceBox type="limitation">
+          <KeyPoints paragraphs={data.limitations.paragraphs} tone="plain" />
           <div class="policy-paragraphs">
             {data.limitations.paragraphs.map((paragraph: string) => (
               <p>{paragraph}</p>
@@ -374,7 +379,14 @@ export async function getStaticPaths() {
 /* 政策セクションの段落（問題提起・評価・限界など） */
 .policy-paragraphs p {
   line-height: 1.85;
-  margin: 0 0 1rem;
+  margin: 0 0 1.4rem;
+}
+
+/* 各ブロックの書き出しをリード文として少し大きく太く */
+.policy-paragraphs > p:first-child {
+  font-size: 1.07rem;
+  font-weight: 500;
+  line-height: 1.8;
 }
 
 .policy-paragraphs p:last-child {
