@@ -230,9 +230,14 @@ export async function getStaticPaths() {
       {relatedPolicies.length > 0 && (
         <div class="related-policies">
           <h2>同じ分野の政策</h2>
-          <ul>
+          <ul class="related-list">
             {relatedPolicies.map((p) => (
-              <li><a href={`${base}policy/${p.id}/`}>{p.title}</a></li>
+              <li>
+                <a class="related-link" href={`${base}policy/${p.id}/`}>
+                  <span>{p.title}</span>
+                  <span class="related-arrow" aria-hidden="true">›</span>
+                </a>
+              </li>
             ))}
           </ul>
         </div>
@@ -445,14 +450,41 @@ export async function getStaticPaths() {
   margin: 0 0 0.75rem;
 }
 
-.related-policies ul {
+.related-list {
+  list-style: none;
   margin: 0 0 1.5rem;
-  padding-left: 1.25rem;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
 }
 
-.related-policies li {
-  line-height: 1.7;
-  margin-bottom: 0.4rem;
+.related-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--color-background-subtle);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  color: var(--color-party-primary);
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.related-link:hover {
+  border-color: var(--color-party-primary);
+  box-shadow: var(--shadow-md);
+  text-decoration: none;
+}
+
+.related-arrow {
+  color: var(--color-text-subtle);
+  font-size: 1.25rem;
+  line-height: 1;
+  flex-shrink: 0;
 }
 
 .back-to-list {
