@@ -22,6 +22,7 @@ const jsonLd = {
       "@type": "Person",
       "@id": `${profileURL}#person`,
       "name": "中村たかひで",
+      "alternateName": "中村崇秀",
       "jobTitle": politicalAffiliation.enabled ? politicalAffiliation.role : undefined,
       "url": profileURL,
       "affiliation": politicalAffiliation.enabled ? {
@@ -32,6 +33,7 @@ const jsonLd = {
       "sameAs": [
         socials.youtube.url,
         socials.x.url,
+        socials.threads.url,
         socials.instagram.url,
         socials.note.url,
       ]

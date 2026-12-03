@@ -1,12 +1,23 @@
 ---
 import { getBaseUrl } from "../lib/siteUrl";
+import { politicalAffiliation } from "../data/politicalAffiliation";
 
 const base = getBaseUrl();
 ---
 
 <section class="hero-section container">
   <div class="hero-content">
+    <img
+      class="hero-photo"
+      src={`${base}images/profile/nakamura-takahide.png`}
+      alt="中村たかひでの写真"
+      width="1050"
+      height="1498"
+    />
     <p class="hero-person-name">中村たかひで</p>
+    {politicalAffiliation.enabled && (
+      <p class="hero-person-role">{politicalAffiliation.displayName}</p>
+    )}
     <h1>
       <span class="title-main">もっと</span>
       <span class="title-main">住みやすい</span>
@@ -77,10 +88,9 @@ const base = getBaseUrl();
 }
 
 .title-main {
-  /* 中村たかひで パーソナルブランドカラー */
-  color: var(--color-personal-brand);
-  /* 縁取りはやめ、同色の柔らかい影だけにする */
-  text-shadow: 0 4px 18px color-mix(in srgb, var(--color-personal-brand) 35%, transparent);
+  /* 文字は濃色で読みやすくし、パーソナルブランドカラーは下部のマーカーで表す */
+  color: var(--color-text);
+  background-image: linear-gradient(transparent 66%, color-mix(in srgb, var(--color-personal-brand) 50%, transparent) 66%);
 }
 
 .title-accent {
@@ -142,5 +152,23 @@ width: 100%;
 height: auto;
 border-radius: var(--radius-lg);
 box-shadow: var(--shadow-lg);
+}
+.hero-photo {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border: 3px solid var(--color-personal-brand);
+  margin: 0 auto 1rem;
+  display: block;
+}
+
+.hero-person-role {
+  margin: -0.35rem 0 0.9rem;
+  color: var(--color-text-muted);
+  font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 </style>

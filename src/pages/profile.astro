@@ -32,7 +32,7 @@ const initialAge = getAge(profile.birthDate);
 
 <Layout
      title="中村たかひで｜プロフィール・経歴｜もっと住みやすい高槻へ"
-     description="中村たかひでの公式プロフィール。高槻市で活動する理学療法士として、医療・介護の現場経験や政策への考え方、活動の背景を紹介します。"
+     description="中村たかひで（本名：中村崇秀）の公式プロフィール。高槻市で活動する理学療法士として、医療・介護の現場経験や政策への考え方、活動の背景を紹介します。"
     >
   <Header />
 
@@ -45,6 +45,7 @@ const initialAge = getAge(profile.birthDate);
         {politicalAffiliation.enabled && (
           <p class="affiliation-line">{politicalAffiliation.displayName}</p>
         )}
+        <p class="real-name">本名：中村崇秀</p>
         <p class="lead">高槻で暮らす一人の市民として、<br />
           もっと住みやすい高槻へ。
         </p>
@@ -265,8 +266,9 @@ const initialAge = getAge(profile.birthDate);
 .profile-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 320px); gap: clamp(2rem, 7vw, 6rem); align-items: center; padding-bottom: clamp(3rem, 7vw, 6rem); }
 .hero-copy { max-width: 620px; }
 .eyebrow, .section-label { margin: 0 0 0.75rem; color: var(--color-primary); font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.08em; }
-.profile-hero h1 { margin: 0 0 1.25rem; line-height: 1.25; color: var(--color-personal-brand); }
+.profile-hero h1 { margin: 0 0 1.25rem; line-height: 1.25; color: var(--color-text); }
 .lead { margin: 0 0 1.5rem; color: var(--color-primary); font-size: clamp(1.15rem, 2.5vw, 1.5rem); font-weight: 700; line-height: 1.7; }
+.real-name { margin: 0 0 1rem; color: var(--color-text-muted); font-size: var(--text-sm); }
 .hero-description { max-width: 35rem; margin: 0; line-height: 1.9; }
 .portrait { width: 100%; max-width: 320px; margin: 0 auto; }
 .portrait img { display: block; width: 100%; height: auto; }
