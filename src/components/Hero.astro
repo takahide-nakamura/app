@@ -81,9 +81,10 @@ const base = getBaseUrl();
 }
 
 .title-main {
-  /* 文字は濃色で読みやすくし、パーソナルブランドカラーは下部のマーカーで表す */
-  color: var(--color-text);
-  background-image: linear-gradient(transparent 66%, color-mix(in srgb, var(--color-personal-brand) 50%, transparent) 66%);
+  /* 中村たかひで パーソナルブランドカラー */
+  color: var(--color-personal-brand);
+  /* 縁取りはやめ、同色の柔らかい影だけにする */
+  text-shadow: 0 4px 18px color-mix(in srgb, var(--color-personal-brand) 35%, transparent);
 }
 
 .title-accent {
