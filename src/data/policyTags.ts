@@ -42,6 +42,10 @@ export const policyTags: Record<string, PolicyTagMeta> = {
     reading: "こくほ",
     category: "🏥 医療・介護",
   },
+  "介護保険料": {
+    reading: "かいごほけんりょう",
+    category: "🏥 医療・介護",
+  },
   "国民健康保険": {
     reading: "こくみんけんこうほけん",
     category: "🏥 医療・介護",
