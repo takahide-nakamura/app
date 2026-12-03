@@ -374,7 +374,14 @@ export async function getStaticPaths() {
 /* 政策セクションの段落（問題提起・評価・限界など） */
 .policy-paragraphs p {
   line-height: 1.85;
-  margin: 0 0 1rem;
+  margin: 0 0 1.4rem;
+}
+
+/* 各ブロックの書き出しをリード文として少し大きく太く */
+.policy-paragraphs > p:first-child {
+  font-size: 1.07rem;
+  font-weight: 500;
+  line-height: 1.8;
 }
 
 .policy-paragraphs p:last-child {
