@@ -9,6 +9,9 @@ interface Props {
   tags:string[];
   href:string;
   available:boolean;
+  featured?:boolean;
+  image?:string;
+  imageAlt?:string;
 }
 
 const {
@@ -16,14 +19,21 @@ const {
   summary,
   tags,
   href,
-  available
+  available,
+  featured = false,
+  image,
+  imageAlt = ""
 } = Astro.props;
 
 // tagsが配列であることを保証
 const safeTags = Array.isArray(tags) ? tags : [];
 ---
 
-<article class="policy-card">
+<article class={featured ? "policy-card featured" : "policy-card"}>
+  {featured && image && (
+    <img class="card-image" src={`${base}${image.replace(/^\//, "")}`} alt={imageAlt} loading="lazy" />
+  )}
+  <div class="card-body">
   <h3>{
     available ? (
       <a class="card-title-link" href="${base}${href.replace(/^\//, "")}">{title}</a>
@@ -59,6 +69,7 @@ const safeTags = Array.isArray(tags) ? tags : [];
       )
     }
   </p>
+  </div>
 </article>
 
 <style>
@@ -137,6 +148,41 @@ const safeTags = Array.isArray(tags) ? tags : [];
 }
 
 /* タイトルリンクをカード全体に広げ、カードのどこを押しても遷移できるようにする */
+/* 特集カード: 横並びレイアウト */
+.policy-card.featured {
+  flex-direction: row;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.policy-card.featured .card-image {
+  width: 42%;
+  object-fit: cover;
+  border-radius: var(--radius);
+  flex-shrink: 0;
+}
+
+.policy-card.featured .card-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.policy-card.featured h3 {
+  font-size: var(--text-2xl);
+}
+
+@media (max-width: 640px) {
+  .policy-card.featured {
+    flex-direction: column;
+  }
+
+  .policy-card.featured .card-image {
+    width: 100%;
+    max-height: 180px;
+  }
+}
+
 .card-title-link::after {
   content: "";
   position: absolute;
