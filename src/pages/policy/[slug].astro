@@ -108,7 +108,7 @@ export async function getStaticPaths() {
     {/* ① 問題提起 */}
     {data.problem?.paragraphs && (
       <PolicySection title="問題提起" icon="📍">
-        <KeyPoints paragraphs={data.problem.paragraphs} />
+        <KeyPoints paragraphs={data.problem.paragraphs} points={data.problem.keyPoints} />
         <div class="policy-paragraphs">
           {data.problem.paragraphs.map((paragraph: string) => (
             <p>{paragraph}</p>
@@ -124,7 +124,7 @@ export async function getStaticPaths() {
         {data.evaluation.subjective?.paragraphs && (
           <EvidenceBox type="subjective">
             {data.evaluation.subjective.heading && <h3>{data.evaluation.subjective.heading}</h3>}
-            <KeyPoints paragraphs={data.evaluation.subjective.paragraphs} tone="warm" />
+            <KeyPoints paragraphs={data.evaluation.subjective.paragraphs} points={data.evaluation.subjective.keyPoints} tone="warm" />
             <div class="policy-paragraphs">
               {data.evaluation.subjective.paragraphs.map((paragraph: string) => (
                 <p>{paragraph}</p>
@@ -137,7 +137,7 @@ export async function getStaticPaths() {
         {showDetail && data.evaluation.objective?.paragraphs && (
           <EvidenceBox type="objective">
             {data.evaluation.objective.heading && <h3>{data.evaluation.objective.heading}</h3>}
-            <KeyPoints paragraphs={data.evaluation.objective.paragraphs} tone="plain" />
+            <KeyPoints paragraphs={data.evaluation.objective.paragraphs} points={data.evaluation.objective.keyPoints} tone="plain" />
             <div class="policy-paragraphs">
               {data.evaluation.objective.paragraphs.map((paragraph: string) => (
                 <p>{paragraph}</p>
@@ -211,7 +211,7 @@ export async function getStaticPaths() {
     {showDetail && data.limitations?.paragraphs && (
       <PolicySection title="政策の限界" icon="⚖️">
         <EvidenceBox type="limitation">
-          <KeyPoints paragraphs={data.limitations.paragraphs} tone="plain" />
+          <KeyPoints paragraphs={data.limitations.paragraphs} points={data.limitations.keyPoints} tone="plain" />
           <div class="policy-paragraphs">
             {data.limitations.paragraphs.map((paragraph: string) => (
               <p>{paragraph}</p>
