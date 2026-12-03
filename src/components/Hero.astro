@@ -7,13 +7,15 @@ const base = getBaseUrl();
 
 <section class="hero-section container">
   <figure class="hero-banner">
-    <img
-     src={`${base}ogp.webp`}
-     alt="医療・介護・福祉の現場経験から考える政策「もっと住みやすい高槻へ」。理学療法士・中村たかひで"
-     width="1200"
-     height="630"
-     fetchpriority="high"
-    />
+    <a href={`${base}profile/`} aria-label="中村たかひでのプロフィールを見る">
+      <img
+       src={`${base}ogp.webp`}
+       alt="医療・介護・福祉の現場経験から考える政策「もっと住みやすい高槻へ」。理学療法士・中村たかひで"
+       width="1200"
+       height="630"
+       fetchpriority="high"
+      />
+    </a>
   </figure>
   <div class="hero-content">
     <p class="hero-person-name">中村たかひで</p>
@@ -146,6 +148,18 @@ width: 100%;
 height: auto;
 border-radius: var(--radius-lg);
 box-shadow: var(--shadow-lg);
+}
+
+.hero-banner a {
+display: block;
+}
+
+.hero-banner a img {
+transition: opacity 0.2s ease;
+}
+
+.hero-banner a:hover img {
+opacity: 0.93;
 }
 .hero-person-role {
   margin: -0.35rem 0 0.9rem;
