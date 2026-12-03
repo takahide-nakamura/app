@@ -27,7 +27,8 @@ const formattedPolicies = allPolicies.map((entry) => {
     summary: data.description || "",
     tags: tagsList,
     href: `policy/${cleanId}/`,
-    available: !data.draft,
+    available: import.meta.env.PROD ? !data.draft : true,
+    isDraft: data.draft,
     category: (data.category || policyCategories[0]) as PolicyCategory,
     priority: data.priority ?? 2,
   };
@@ -126,6 +127,7 @@ const groupedPolicies = policyCategories.map((cat) => {
                       tags={policy.tags}
                       href={policy.href}
                       available={policy.available}
+                      badge={!import.meta.env.PROD && policy.isDraft ? "下書き" : undefined}
                     />
                   </div>
                 ))
