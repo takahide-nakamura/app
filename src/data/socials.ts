@@ -1,7 +1,7 @@
 export const socials = {
   youtube: {
     name: "YouTube",
-    url: "https://youtube.com/channel/UCrl4a5NpPIDDVdAo5mPMCrA?si=VybNsa7ZBdIgnaOt",
+    url: "https://youtube.com/channel/UCrl4a5NpPIDDVdAo5mPMCrA",
   },
 
   x: {

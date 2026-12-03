@@ -1,12 +1,25 @@
 ---
 import { getBaseUrl } from "../lib/siteUrl";
+import { politicalAffiliation } from "../data/politicalAffiliation";
 
 const base = getBaseUrl();
 ---
 
 <section class="hero-section container">
+  <figure class="hero-banner">
+    <img
+     src={`${base}ogp.webp`}
+     alt="医療・介護・福祉の現場経験から考える政策「もっと住みやすい高槻へ」。理学療法士・中村たかひで"
+     width="1200"
+     height="630"
+     fetchpriority="high"
+    />
+  </figure>
   <div class="hero-content">
     <p class="hero-person-name">中村たかひで</p>
+    {politicalAffiliation.enabled && (
+      <p class="hero-person-role">{politicalAffiliation.displayName}</p>
+    )}
     <h1>
       <span class="title-main">もっと</span>
       <span class="title-main">住みやすい</span>
@@ -27,15 +40,6 @@ const base = getBaseUrl();
       </a>
     </div>
   </div>
-  <figure class="hero-banner">
-    <img
-     src={`${base}ogp.webp`}
-     alt="医療・介護・福祉の現場経験から考える政策「もっと住みやすい高槻へ」。理学療法士・中村たかひで"
-     width="1200"
-     height="630"
-     fetchpriority="high"
-    />
-  </figure>
 
 </section>
 
@@ -132,7 +136,7 @@ const base = getBaseUrl();
   }
 }
 .hero-banner {
-margin: 2.5rem auto 0;
+margin: 0 auto 2.5rem;
 max-width: 880px;
 }
 
@@ -142,5 +146,12 @@ width: 100%;
 height: auto;
 border-radius: var(--radius-lg);
 box-shadow: var(--shadow-lg);
+}
+.hero-person-role {
+  margin: -0.35rem 0 0.9rem;
+  color: var(--color-text-muted);
+  font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 </style>
