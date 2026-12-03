@@ -466,6 +466,15 @@ export const policyTags: Record<string, PolicyTagMeta> = {
   category: "🛡️ 防災",
   },
 
+  "多文化共生": {
+    reading: "たぶんかきょうせい",
+    category: "🏙️ 暮らし",
+  },
+  "外国人住民": {
+    reading: "がいこくじんじゅうみん",
+    category: "🏙️ 暮らし",
+  },
+
   // ===== 将来用・基本タグ（現時点で使用されていないタグはUIに非表示） =====
   "介護": {
     reading: "かいご",
