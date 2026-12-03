@@ -13,6 +13,7 @@ const dateSchema = z
  * 政策本文内の「段落」の共通構造
  */
 const paragraphsSchema = z.object({
+  keyPoints: z.array(z.string().min(1)).optional(),
   paragraphs: z.array(z.string().min(1)),
 });
 
@@ -29,6 +30,7 @@ const evaluationSchema = z.object({
   subjective: z
     .object({
       heading: z.string(),
+      keyPoints: z.array(z.string().min(1)).optional(),
       paragraphs: z.array(z.string().min(1)),
     })
     .optional(),
@@ -36,6 +38,7 @@ const evaluationSchema = z.object({
   objective: z
     .object({
       heading: z.string(),
+      keyPoints: z.array(z.string().min(1)).optional(),
       paragraphs: z.array(z.string().min(1)),
     })
     .optional(),
@@ -61,6 +64,7 @@ const proposalSchema = z.object({
  * 制約・限界の構造
  */
 const limitationsSchema = z.object({
+  keyPoints: z.array(z.string().min(1)).optional(),
   paragraphs: z.array(z.string().min(1)),
 });
 

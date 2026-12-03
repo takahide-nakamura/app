@@ -1,12 +1,15 @@
 ---
 interface Props {
   paragraphs?: string[];
+  /** 手書きの要点。指定があればこちらを優先して表示する */
+  points?: string[];
   tone?: "cool" | "warm" | "plain";
 }
 
-const { paragraphs, tone = "cool" } = Astro.props;
+const { paragraphs, points: manualPoints, tone = "cool" } = Astro.props;
 
-// 長いブロック（3段落以上）だけ、各段落の最初の一文を要点として先に示す
+// 手書きの要点があればそれを表示する。
+// 無い場合は、長いブロック（3段落以上）だけ、各段落の最初の一文を要点として先に示す
 // 文の途中で切らないよう、一文はそのまま全文を表示する
 const firstSentence = (text: string) => {
   const m = text.match(/^[^。]*。/);
@@ -14,9 +17,11 @@ const firstSentence = (text: string) => {
 };
 
 const points =
-  paragraphs && paragraphs.length >= 3
-    ? paragraphs.map(firstSentence).slice(0, 4)
-    : [];
+  manualPoints && manualPoints.length > 0
+    ? manualPoints
+    : paragraphs && paragraphs.length >= 3
+      ? paragraphs.map(firstSentence).slice(0, 4)
+      : [];
 ---
 
 {points.length > 0 && (
