@@ -43,16 +43,6 @@ const categoryAnchorMap = {
 const getCategoryAnchor = (categoryName: string) =>
   categoryAnchorMap[categoryName as keyof typeof categoryAnchorMap] ?? categoryName;
 
-const categoryImageMap = {
-  "🏥 医療・介護": { src: "images/policy-categories/medical-care.jpg", alt: "医療・介護の政策イメージイラスト" },
-  "👨‍👩‍👧 子育て": { src: "images/policy-categories/childcare.jpg", alt: "子育ての政策イメージイラスト" },
-  "🛡️ 防災": { src: "images/policy-categories/disaster-prevention.jpg", alt: "防災の政策イメージイラスト" },
-  "🏙️ 暮らし": { src: "images/policy-categories/living.jpg", alt: "暮らしの政策イメージイラスト" },
-} as const;
-
-const getCategoryImage = (categoryName: string) =>
-  categoryImageMap[categoryName as keyof typeof categoryImageMap];
-
 // カテゴリーごとのグループ化
 const groupedPolicies = policyCategories.map((cat) => {
   return {
@@ -125,7 +115,7 @@ const groupedPolicies = policyCategories.map((cat) => {
               {
                 group.items.map((policy) => (
                   <div
-                    class={group.items.filter((i) => i.available).length === 1 && policy.available ? "policy-item featured-item" : "policy-item"}
+                    class="policy-item"
                     data-search={
                       `${policy.title} ${policy.summary} ${policy.tags.join(" ")}`.toLowerCase()
                     }
@@ -136,9 +126,6 @@ const groupedPolicies = policyCategories.map((cat) => {
                       tags={policy.tags}
                       href={policy.href}
                       available={policy.available}
-                      featured={group.items.filter((i) => i.available).length === 1 && policy.available}
-                      image={getCategoryImage(group.categoryName)?.src}
-                      imageAlt={getCategoryImage(group.categoryName)?.alt}
                     />
                   </div>
                 ))
@@ -355,10 +342,6 @@ const groupedPolicies = policyCategories.map((cat) => {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 1.5rem;
-}
-
-.policy-item.featured-item {
-  grid-column: 1 / -1;
 }
 
 .pc-br {
