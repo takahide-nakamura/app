@@ -26,7 +26,7 @@ const safeTags = Array.isArray(tags) ? tags : [];
 <article class="policy-card">
   <h3>{
     available ? (
-      <a class="card-title-link" href="${base}${href.replace(/^\//, "")}">{title}</a>
+      <a class="card-title-link" href={`${base}${href.replace(/^\//, "")}`}>{title}</a>
     ) : (
       title
     )
