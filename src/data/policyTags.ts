@@ -265,6 +265,14 @@ export const policyTags: Record<string, PolicyTagMeta> = {
     reading: "くらし",
     category: "🏙️ 暮らし",
   },
+  "財政": {
+    reading: "ざいせい",
+    category: "🏙️ 暮らし",
+  },
+  "文化財": {
+    reading: "ぶんかざい",
+    category: "🏙️ 暮らし",
+  },
   "自治会": {
     reading: "じちかい",
     category: "🏙️ 暮らし",
