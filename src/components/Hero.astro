@@ -34,6 +34,9 @@ const base = getBaseUrl();
       高槻市の暮らしに関わる課題を、データと現場経験から整理し、<br class="pc-br" />
       具体的な政策と活動の記録として公開しています。
     </p>
+    <p class="hero-motive">
+      本人や家族の努力だけではどうしようもないことを、仕組みから変えたい。それが、私が政治を志した理由です。
+    </p>
     <div class="hero-actions">
       <a href={`${base}policy/`} class="btn btn-primary">政策を見る</a>
       <a
@@ -44,6 +47,9 @@ const base = getBaseUrl();
        お問い合わせ
       </a>
     </div>
+    <p class="hero-featured-link">
+      <a href={`${base}policy/#featured-policies`}>まず読んでほしい3つの政策<span aria-hidden="true">→</span></a>
+    </p>
   </div>
 
 </section>
@@ -117,6 +123,15 @@ const base = getBaseUrl();
   }
 }
 
+.hero-motive {
+  max-width: 760px;
+  margin: 0 auto 1.75rem;
+  color: var(--color-primary);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.8;
+}
+
 .hero-actions {
   display: flex;
   gap: 1rem;
@@ -124,20 +139,61 @@ const base = getBaseUrl();
   flex-wrap: wrap;
 }
 
+.hero-featured-link {
+  margin: 1.1rem 0 0;
+}
+
+.hero-featured-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--color-party-primary);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 0.15rem;
+  transition: border-color 0.2s ease;
+}
+
+.hero-featured-link a:hover {
+  border-bottom-color: var(--color-party-primary);
+  text-decoration: none;
+}
+
 @media (max-width: 768px) {
-  .hero-content h1 {
-    gap: 0.08em;
-    font-size: clamp(2.4rem, 14vw, 4.6rem);
-    line-height: 1.02;
+  .hero-section {
+    padding-top: 1.5rem;
+    padding-bottom: 1.25rem;
   }
 
-  .title-main,
+  /* .hero-banner の定義が後方にあるため、詳細度を上げて上書きする */
+  .hero-section .hero-banner {
+    margin-bottom: 1.5rem;
+  }
+
+  /* スマホでは標語を「もっと住みやすい／高槻へ」の2行に収める */
+  .hero-content h1 {
+    display: block;
+    font-size: clamp(2rem, 11.5vw, 3.2rem);
+    line-height: 1.15;
+  }
+
+  .title-main {
+    display: inline-block;
+  }
+
   .title-accent {
     display: block;
   }
 
   .hero-description {
     font-size: var(--text-base);
+    margin: 1.1rem auto 1.25rem;
+  }
+
+  .hero-motive {
+    font-size: var(--text-base);
+    margin-bottom: 1.25rem;
   }
 }
 .hero-banner {
