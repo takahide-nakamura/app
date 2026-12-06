@@ -32,7 +32,7 @@ const initialAge = getAge(profile.birthDate);
 
 <Layout
      title="中村たかひで｜プロフィール・経歴｜もっと住みやすい高槻へ"
-     description="中村たかひで（本名：中村崇秀）の公式プロフィール。高槻市で活動する理学療法士として、医療・介護の現場経験や政策への考え方、活動の背景を紹介します。"
+     description="中村たかひで（本名：中村崇秀）の公式プロフィール。国民民主党 高槻市議会議員選挙 公認内定予定候補者。高槻市で活動する理学療法士として、医療・介護の現場経験や政策への考え方、活動の背景を紹介します。"
     >
   <Header />
 
@@ -44,6 +44,9 @@ const initialAge = getAge(profile.birthDate);
         <h1 id="profile-heading">{profile.name}</h1>
         {politicalAffiliation.enabled && (
           <p class="affiliation-line">{politicalAffiliation.displayName}</p>
+        )}
+        {politicalAffiliation.enabled && (
+          <p class="election-line">{politicalAffiliation.candidateDisplayName}</p>
         )}
         <p class="real-name">本名：中村崇秀</p>
         <p class="lead">高槻で暮らす一人の市民として、<br />
@@ -76,6 +79,7 @@ const initialAge = getAge(profile.birthDate);
         <div><dt>出身地</dt><dd>{profile.birthplace}</dd></div>
         <div><dt>居住地</dt><dd>{profile.residence}</dd></div>
         <div><dt>資格</dt><dd>{profile.qualification}</dd></div>
+        <div><dt>立候補予定</dt><dd>高槻市議会議員選挙（国民民主党 公認内定予定候補者）</dd></div>
         <div><dt>学位</dt><dd>{profile.degree}</dd></div>
       </dl>
     </section>
@@ -269,6 +273,7 @@ const initialAge = getAge(profile.birthDate);
 .profile-hero h1 { margin: 0 0 1.25rem; line-height: 1.25; color: var(--color-text); }
 .lead { margin: 0 0 1.5rem; color: var(--color-primary); font-size: clamp(1.15rem, 2.5vw, 1.5rem); font-weight: 700; line-height: 1.7; }
 .real-name { margin: 0 0 1rem; color: var(--color-text-muted); font-size: var(--text-sm); }
+.election-line { margin: 0 0 0.5rem; color: var(--color-text-muted); font-size: var(--text-sm); font-weight: 600; }
 .hero-description { max-width: 35rem; margin: 0; line-height: 1.9; }
 .portrait { width: 100%; max-width: 320px; margin: 0 auto; }
 .portrait img { display: block; width: 100%; height: auto; }
