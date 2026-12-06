@@ -30,11 +30,14 @@ const featuredTopPolicies = featuredPolicyIds
       : data.heroTitle
         ? [data.heroTitle]
         : [];
+    const cleanId = p.id.replace(/\.md$/, '');
     return {
-      id: p.id.replace(/\.md$/, ''),
+      id: cleanId,
       title: data.title as string,
-      description: data.description as string,
+      summary: (data.description as string) || '',
       tags: baseTags,
+      href: `policy/${cleanId}/`,
+      available: import.meta.env.PROD ? !data.draft : true,
     };
   });
 ---
@@ -60,10 +63,11 @@ const featuredTopPolicies = featuredPolicyIds
           <div class="policies-grid featured-grid">
             {featuredTopPolicies.map((policy) => (
               <PolicyCard
-                href={`${base}policy/${policy.id}/`}
                 title={policy.title}
-                description={policy.description}
+                summary={policy.summary}
                 tags={policy.tags}
+                href={policy.href}
+                available={policy.available}
               />
             ))}
           </div>
