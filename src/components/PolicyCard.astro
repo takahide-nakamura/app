@@ -154,6 +154,48 @@ const url = `${base}${href.replace(/^\//, "")}`;
   text-decoration: underline;
 }
 
+/* スマホではリスト型：要約は2行まで、「詳しく見る」ボタンは省き（カード全体がリンク）、右端に「›」を表示 */
+@media (max-width: 767px) {
+  .policy-card {
+    padding: 1rem 2rem 1rem 1.1rem;
+  }
+
+  .policy-card::after {
+    content: "›";
+    position: absolute;
+    right: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-muted);
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+
+  .policy-card h3 {
+    font-size: var(--text-lg);
+    margin-bottom: 0.5rem;
+  }
+
+  .summary {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: var(--text-sm);
+    margin-bottom: 0.6rem;
+  }
+
+  .tags {
+    margin-bottom: 0;
+    gap: 0.3rem;
+  }
+
+  .more {
+    display: none;
+  }
+}
+
 /* タイトルリンクをカード全体に広げ、カードのどこを押しても遷移できるようにする */
 .card-title-link::after {
   content: "";
