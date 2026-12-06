@@ -4,12 +4,16 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import PolicyCard from '../components/PolicyCard.astro';
 import { policyCategories, type PolicyCategory } from "../data/policyCategories";
+import { featuredPolicyIds } from "../data/featuredPolicies";
 import { getCollection } from "astro:content";
 
 // Content Collections から全政策コンテンツを取得
 const allPolicies = await getCollection("policies", ({ data }) => {
   return import.meta.env.PROD ? !data.draft : true;
 });
+
+// キーワード検索のチップ（タップで絞り込み）
+const keywordChips = ["介護", "保育", "防災", "踏切", "空き家", "バス", "ワクチン", "不登校"];
 
 // データ整理
 const formattedPolicies = allPolicies.map((entry) => {
@@ -44,13 +48,8 @@ const categoryAnchorMap = {
 const getCategoryAnchor = (categoryName: string) =>
   categoryAnchorMap[categoryName as keyof typeof categoryAnchorMap] ?? categoryName;
 
-// 旗艦3本（2026-12-06 決定：3本柱から1本ずつ）
-const featuredIds = [
-  "elderly-without-family-support",
-  "childcare-work-support",
-  "welfare-evacuation-shelter",
-];
-const featuredPolicies = featuredIds
+// 旗艦3本（src/data/featuredPolicies.ts で一元管理）
+const featuredPolicies = featuredPolicyIds
   .map((id) => formattedPolicies.find((p) => p.id === id))
   .filter((p) => p && p.available);
 
@@ -168,6 +167,15 @@ const groupedPolicies = policyCategories.map((cat) => {
           />
           <button id="policy-search-clear" type="button">クリア</button>
         </div>
+      </div>
+
+      <!-- キーワードチップ -->
+      <div class="keyword-chips" role="group" aria-label="よく探されるキーワード">
+        {keywordChips.map((word) => (
+          <button type="button" class="keyword-chip" data-query={word} aria-pressed="false">
+            {word}
+          </button>
+        ))}
       </div>
 
       <!-- 検索結果件数 -->
@@ -293,16 +301,39 @@ const groupedPolicies = policyCategories.map((cat) => {
     updateStatus();
   };
 
+  // キーワードチップ：タップで入力欄にセットして絞り込み、再タップで解除
+  const keywordChipButtons = Array.from(document.querySelectorAll('.keyword-chip'));
+
+  const syncChips = () => {
+    const query = normalize(searchInput.value);
+    keywordChipButtons.forEach((chip) => {
+      const active = !!query && normalize(chip.dataset.query) === query;
+      chip.classList.toggle('is-active', active);
+      chip.setAttribute('aria-pressed', String(active));
+    });
+  };
+
+  keywordChipButtons.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const word = chip.dataset.query || '';
+      searchInput.value = normalize(searchInput.value) === normalize(word) ? '' : word;
+      filterPolicies();
+      syncChips();
+    });
+  });
+
   // キーワード入力クリアボタン
   clearKeywordButton.addEventListener('click', () => {
     searchInput.value = '';
     filterPolicies();
+    syncChips();
     searchInput.focus();
   });
 
   // キーワード検索
   searchInput.addEventListener('input', () => {
     filterPolicies();
+    syncChips();
   });
 
   // 初期化
@@ -425,6 +456,41 @@ const groupedPolicies = policyCategories.map((cat) => {
 #policy-search-clear:focus-visible {
   outline: 2px solid var(--color-party-primary);
   outline-offset: 2px;
+}
+
+/* キーワードチップ */
+.keyword-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.keyword-chip {
+  min-height: 40px;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--color-party-primary-border);
+  border-radius: var(--radius-full);
+  background: var(--color-background);
+  color: var(--color-party-primary);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.keyword-chip:hover {
+  background: var(--color-party-primary-subtle);
+}
+
+.keyword-chip:focus-visible {
+  outline: 2px solid var(--color-party-primary);
+  outline-offset: 2px;
+}
+
+.keyword-chip.is-active {
+  background: var(--color-party-primary);
+  color: #fff;
+  border-color: var(--color-party-primary);
 }
 
 /* 検索ステータス */

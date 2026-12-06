@@ -1,12 +1,42 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
+import PolicyCard from '../components/PolicyCard.astro';
+import { featuredPolicyIds } from '../data/featuredPolicies';
+import { getBaseUrl } from '../lib/siteUrl';
+
+const base = getBaseUrl();
 import PolicyPreview from '../components/PolicyPreview.astro';
 import AboutSite from '../components/AboutSite.astro';
 import ContactCTA from '../components/ContactCTA.astro';
 import Footer from '../components/Footer.astro';
 import SocialLinks from "../components/SocialLinks.astro";
+
+// 旗艦3本（src/data/featuredPolicies.ts で一元管理）
+const allTopPolicies = await getCollection('policies', ({ data }) => {
+  return import.meta.env.PROD ? !data.draft : true;
+});
+const featuredTopPolicies = featuredPolicyIds
+  .map((id) =>
+    allTopPolicies.find((p) => p.id.replace(/\.md$/, '') === id)
+  )
+  .filter((p) => p !== undefined)
+  .map((p) => {
+    const data = p.data;
+    const baseTags: string[] = Array.isArray(data.tags) && data.tags.length > 0
+      ? data.tags
+      : data.heroTitle
+        ? [data.heroTitle]
+        : [];
+    return {
+      id: p.id.replace(/\.md$/, ''),
+      title: data.title as string,
+      description: data.description as string,
+      tags: baseTags,
+    };
+  });
 ---
 
 <Layout
@@ -19,6 +49,30 @@ import SocialLinks from "../components/SocialLinks.astro";
     <Hero />
 
     <AboutSite />
+
+    {featuredTopPolicies.length > 0 && (
+      <section class="featured-policies-top" aria-labelledby="featured-policies-top-heading">
+        <div class="container">
+          <h2 id="featured-policies-top-heading" class="section-title">まず読んでほしい政策</h2>
+          <p class="section-lead">
+            3つの柱から1件ずつ選んだ、重点政策です。
+          </p>
+          <div class="policies-grid featured-grid">
+            {featuredTopPolicies.map((policy) => (
+              <PolicyCard
+                href={`${base}policy/${policy.id}/`}
+                title={policy.title}
+                description={policy.description}
+                tags={policy.tags}
+              />
+            ))}
+          </div>
+          <p class="featured-more">
+            <a href={`${base}policy/`}>政策の一覧を見る<span aria-hidden="true">→</span></a>
+          </p>
+        </div>
+      </section>
+    )}
 
     <PolicyPreview />
     
@@ -44,5 +98,48 @@ import SocialLinks from "../components/SocialLinks.astro";
 <style>
 main {
   width: 100%;
+}
+
+/* トップの旗艦3本セクション */
+.featured-policies-top {
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+  background: var(--color-party-primary-subtle);
+  text-align: center;
+}
+
+.featured-policies-top .section-title {
+  margin-bottom: 0.75rem;
+}
+
+.featured-policies-top .section-lead {
+  max-width: 720px;
+  margin: 0 auto 2rem;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+}
+
+.featured-grid {
+  text-align: left;
+}
+
+.featured-more {
+  margin: 1.75rem 0 0;
+}
+
+.featured-more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--color-party-primary);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 0.15rem;
+  transition: border-color 0.2s ease;
+}
+
+.featured-more a:hover {
+  border-bottom-color: var(--color-party-primary);
+  text-decoration: none;
 }
 </style>

@@ -12,6 +12,7 @@ import ProposalList from "../../components/policy/ProposalList.astro";
 import YouTubeLink from "../../components/policy/YouTubeLink.astro";
 import KeyPoints from "../../components/policy/KeyPoints.astro";
 import { getBaseUrl } from "../../lib/siteUrl";
+import { isFeaturedPolicy } from "../../data/featuredPolicies";
 import {
   resolveDisplayMode,
   shouldShowDetail,
@@ -88,6 +89,9 @@ export async function getStaticPaths() {
     />
 
     <div class="policy-meta">
+      {isFeaturedPolicy(slug as string) && (
+        <span class="meta-featured">重点政策</span>
+      )}
       {categoryAnchor && (
         <a class="meta-category" href={`${base}policy/#${categoryAnchor}`}>{data.category}</a>
       )}
@@ -422,6 +426,15 @@ export async function getStaticPaths() {
   gap: 0.4rem;
   margin: -0.5rem auto 1.5rem;
   max-width: 720px;
+}
+
+.meta-featured {
+  font-size: var(--text-xs);
+  padding: 0.25rem 0.7rem;
+  background: var(--color-personal-brand);
+  color: #fff;
+  border-radius: var(--radius-full);
+  font-weight: 700;
 }
 
 .meta-category {
