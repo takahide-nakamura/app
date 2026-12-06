@@ -54,15 +54,60 @@ const featuredPolicies = featuredIds
   .map((id) => formattedPolicies.find((p) => p.id === id))
   .filter((p) => p && p.available);
 
+// 表示順（2026-12-06 決定。priority＝本人の重要度とは分けて管理する）
+// カテゴリ内は「物語の濃さ → 対象の広がり → 検証・条例型」の順。
+// リストにない政策は末尾に priority 順で付く。
+const displayOrder = [
+  // 🏥 医療・介護
+  "care-certification",
+  "elderly-without-family-support",
+  "care-welfare-document-burden",
+  "heatstroke-prevention-elderly",
+  "vaccine-subsidy-gaps",
+  "child-medical-expenses-policy",
+  "insurance-premium-transparency",
+  // 👨‍👩‍👧 子育て
+  "childcare-work-support",
+  "medical-care-children-gakudo",
+  "futoko-learning-support",
+  "childcare-mismatch-resolution",
+  "school-club-activities",
+  "elementary-school-student-guidance",
+  "ijime",
+  // 🏙️ 暮らし
+  "support-access-and-community",
+  "tonda-railway-crossing",
+  "city-bus-south-frequency",
+  "foreign-residents-support",
+  "akiya-vacant-houses",
+  "vacant-house-ordinance",
+  "condominium-management-support",
+  "cost-of-living-support",
+  "community-new-residents",
+  "sme-promotion-ordinance",
+  "large-cultural-project-verification",
+  "forest-management-and-pollen",
+  // 🛡️ 防災
+  "welfare-evacuation-shelter",
+  "water-sewer-infrastructure",
+];
+const displayOrderIndex = (id: string) => {
+  const index = displayOrder.indexOf(id);
+  return index === -1 ? Number.MAX_SAFE_INTEGER : index;
+};
+
 // カテゴリーごとのグループ化
 const groupedPolicies = policyCategories.map((cat) => {
   return {
     categoryName: cat,
     categoryAnchor: getCategoryAnchor(cat),
-    // カテゴリー内は priority（1→3）の順に表示する。同順位の間は取得順を維持する。
     items: formattedPolicies
       .filter((p) => p.category === cat)
-      .sort((a, b) => a.priority - b.priority)
+      .sort(
+        (a, b) =>
+          displayOrderIndex(a.id) - displayOrderIndex(b.id) ||
+          a.priority - b.priority
+      )
   };
 });
 ---
