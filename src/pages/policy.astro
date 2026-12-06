@@ -44,6 +44,16 @@ const categoryAnchorMap = {
 const getCategoryAnchor = (categoryName: string) =>
   categoryAnchorMap[categoryName as keyof typeof categoryAnchorMap] ?? categoryName;
 
+// 旗艦3本（2026-12-06 決定：3本柱から1本ずつ）
+const featuredIds = [
+  "elderly-without-family-support",
+  "childcare-work-support",
+  "welfare-evacuation-shelter",
+];
+const featuredPolicies = featuredIds
+  .map((id) => formattedPolicies.find((p) => p.id === id))
+  .filter((p) => p && p.available);
+
 // カテゴリーごとのグループ化
 const groupedPolicies = policyCategories.map((cat) => {
   return {
@@ -74,6 +84,26 @@ const groupedPolicies = policyCategories.map((cat) => {
         必要に応じて見直していきます。<br class="pc-br" />
       </p>
     </section>
+
+    {featuredPolicies.length > 0 && (
+      <section class="featured-policies" id="featured-policies" aria-labelledby="featured-heading">
+        <h2 id="featured-heading">まず読んでほしい政策</h2>
+        <p class="featured-lead">
+          政策は{formattedPolicies.length}件あります。まずは、3つの柱から1件ずつ選んだこの3件から読んでください。
+        </p>
+        <div class="cards-grid">
+          {featuredPolicies.map((policy) => (
+            <PolicyCard
+              title={policy.title}
+              summary={policy.summary}
+              tags={policy.tags}
+              href={policy.href}
+              available={policy.available}
+            />
+          ))}
+        </div>
+      </section>
+    )}
 
     <section class="policy-search" aria-labelledby="policy-search-heading">
       <div class="policy-search-header">
@@ -191,8 +221,13 @@ const groupedPolicies = policyCategories.map((cat) => {
     return terms.every((term) => searchText.includes(term));
   };
 
+  const featuredSection = document.getElementById('featured-policies');
+
   const filterPolicies = () => {
     const query = normalize(searchInput.value);
+
+    // 検索中は旗艦セクションを隠し、検索結果だけに集中させる
+    if (featuredSection) featuredSection.hidden = !!query;
 
     policyItems.forEach((item) => {
       const shouldShow = matchesQuery(item, query);
@@ -243,6 +278,26 @@ const groupedPolicies = policyCategories.map((cat) => {
 .hero p {
   line-height: 1.8;
   color: var(--color-text);
+}
+
+/* 旗艦3本 */
+.featured-policies {
+  margin-bottom: 2rem;
+  border: 1px solid var(--color-party-primary-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  background: var(--color-party-primary-subtle);
+}
+
+.featured-policies h2 {
+  margin: 0 0 0.5rem;
+  color: var(--color-party-primary);
+  font-size: var(--text-2xl);
+}
+
+.featured-lead {
+  margin: 0 0 1.25rem;
+  line-height: 1.8;
 }
 
 .policy-search {
@@ -445,6 +500,10 @@ const groupedPolicies = policyCategories.map((cat) => {
   }
 
   .policy-search {
+    padding: 1rem;
+  }
+
+  .featured-policies {
     padding: 1rem;
   }
 
