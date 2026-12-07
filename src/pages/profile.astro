@@ -247,8 +247,8 @@ const initialAge = getAge(profile.birthDate);
           <img
             src={`${baseUrl}images/profile/greeting.jpg`}
             alt="柳川町の住宅街であいさつ回りをする中村たかひで"
-            width="1000"
-            height="1333"
+            width="1200"
+            height="900"
             loading="lazy"
             decoding="async"
           />
@@ -259,7 +259,7 @@ const initialAge = getAge(profile.birthDate);
             src={`${baseUrl}images/profile/tamaki-handshake.jpg`}
             alt="玉木雄一郎代表と握手する中村たかひで"
             width="1200"
-            height="802"
+            height="900"
             loading="lazy"
             decoding="async"
           />
@@ -339,10 +339,10 @@ const initialAge = getAge(profile.birthDate);
 .section-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); }
 .section-photo figcaption, .activity-photo figcaption { margin-top: 0.5rem; color: var(--color-text-muted); font-size: var(--text-sm); text-align: center; }
 
-/* 現在の活動の写真 */
+/* 現在の活動の写真（画像自体を同じ4:3に切り抜いて高さをそろえる） */
 .activity-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2rem; }
 .activity-photo { margin: 0; }
-.activity-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center top; border-radius: var(--radius-lg); }
+.activity-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); }
 
 @media (max-width: 768px) {
   .section-with-photo { grid-template-columns: 1fr; }
