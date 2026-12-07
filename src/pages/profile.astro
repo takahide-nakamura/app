@@ -62,10 +62,10 @@ const initialAge = getAge(profile.birthDate);
 
       <figure class="portrait">
         <img
-          src={`${baseUrl}images/profile/nakamura-takahide.png`}
+          src={`${baseUrl}images/profile/nakamura-takahide.jpg`}
           alt="中村たかひでのプロフィール写真"
-          width="1050"
-          height="1498"
+          width="900"
+          height="1284"
           loading="eager"
           decoding="async"
         />
@@ -121,10 +121,23 @@ const initialAge = getAge(profile.birthDate);
     <section class="profile-section" aria-labelledby="why-municipal-heading">
       <p class="section-label">市政に向き合う理由</p>
       <h2 id="why-municipal-heading">なぜ、市政なのか</h2>
-      <div class="reading-column">
-        <p>訪問リハビリの現場で、介護保険を申請しても、認定の調査や主治医意見書の準備に時間がかかり、制度はあるのに使い始めにつながらなかった方を見てきました。「仕方ない、で見ていられなかった」というのが、正直な気持ちでした。</p>
-        <p>変えるべきは、本人や家族の努力ではなく、制度の側です。そう考えるようになったとき、暮らしている地域の行政をより良くすることが、解決への大切な手段になると気づきました。市政は、地域の課題に向き合い、行政の仕組みやサービスをより良くしていくための、最も身近な場です。</p>
-        <p>だから私は、このまちで何が起きているのかを調べ、何が課題なのかを確かめ、根拠をもとに解決策を考えます。提案した後も、実施状況と結果を確かめ、必要であれば見直していく。そうした積み重ねによって、高槻をより良いまちにしていきたいと考えています。</p>
+      <div class="section-with-photo">
+        <div class="reading-column">
+          <p>訪問リハビリの現場で、介護保険を申請しても、認定の調査や主治医意見書の準備に時間がかかり、制度はあるのに使い始めにつながらなかった方を見てきました。「仕方ない、で見ていられなかった」というのが、正直な気持ちでした。</p>
+          <p>変えるべきは、本人や家族の努力ではなく、制度の側です。そう考えるようになったとき、暮らしている地域の行政をより良くすることが、解決への大切な手段になると気づきました。市政は、地域の課題に向き合い、行政の仕組みやサービスをより良くしていくための、最も身近な場です。</p>
+          <p>だから私は、このまちで何が起きているのかを調べ、何が課題なのかを確かめ、根拠をもとに解決策を考えます。提案した後も、実施状況と結果を確かめ、必要であれば見直していく。そうした積み重ねによって、高槻をより良いまちにしていきたいと考えています。</p>
+        </div>
+        <figure class="section-photo">
+          <img
+            src={`${baseUrl}images/profile/speech-closeup.jpg`}
+            alt="演説会でマイクを持って話す中村たかひで"
+            width="900"
+            height="1125"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>北大阪合同演説会にて（2026年11月）</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -229,6 +242,30 @@ const initialAge = getAge(profile.birthDate);
         <div><strong>市民の声</strong><span>本サイトで意見を受け取り、政策づくりにつなげる</span></div>
         <div><strong>改善</strong><span>活動を記録し、必要に応じて政策を見直す</span></div>
       </div>
+      <div class="activity-photos">
+        <figure class="activity-photo">
+          <img
+            src={`${baseUrl}images/profile/greeting.jpg`}
+            alt="柳川町の住宅街であいさつ回りをする中村たかひで"
+            width="1000"
+            height="1333"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>地域を歩いて、声を聞く（柳川町）</figcaption>
+        </figure>
+        <figure class="activity-photo">
+          <img
+            src={`${baseUrl}images/profile/tamaki-handshake.jpg`}
+            alt="玉木雄一郎代表と握手する中村たかひで"
+            width="1200"
+            height="802"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>玉木雄一郎代表と（2026年12月、大阪駅前）</figcaption>
+        </figure>
+      </div>
     </section>
 
   <!-- ========================= Personal Interests ========================== -->
@@ -295,6 +332,24 @@ const initialAge = getAge(profile.birthDate);
 .reading-column { max-width: none; }
 .reading-column p { margin: 0 0 1.35rem; line-height: 1.95; }
 .reading-column p:last-child { margin-bottom: 0; }
+
+/* セクション脇の写真 */
+.section-with-photo { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+.section-photo { margin: 0; }
+.section-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); }
+.section-photo figcaption, .activity-photo figcaption { margin-top: 0.5rem; color: var(--color-text-muted); font-size: var(--text-sm); text-align: center; }
+
+/* 現在の活動の写真 */
+.activity-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2rem; }
+.activity-photo { margin: 0; }
+.activity-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center top; border-radius: var(--radius-lg); }
+
+@media (max-width: 768px) {
+  .section-with-photo { grid-template-columns: 1fr; }
+  .section-photo { max-width: 320px; margin: 0 auto; }
+  .activity-photos { grid-template-columns: 1fr; }
+  .activity-photo { max-width: 420px; margin: 0 auto; width: 100%; }
+}
 
 /* ========================= Vision ========================== */
 .strengths-section { border-top: 0.35rem solid var(--color-accent); }
