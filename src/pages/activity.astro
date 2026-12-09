@@ -40,6 +40,22 @@ const months = [...new Map(publishedActivities.map((a) => [a.month, a.monthLabel
   .map(([value, label]) => ({ value, label }));
 const totalCount = publishedActivities.length;
 const firstMonthLabel = months.length > 0 ? months[months.length - 1].label : '';
+
+// 開始月から最新月まで、記録のない月も含めて連続した月一覧を作る（毎月の継続が一目で分かるように）
+const countByMonth = new Map<string, number>();
+for (const a of publishedActivities) countByMonth.set(a.month, (countByMonth.get(a.month) ?? 0) + 1);
+const monthRange: { value: string; label: string; count: number }[] = [];
+if (months.length > 0) {
+  const sorted = months.map((m) => m.value).sort();
+  const [sy, sm] = sorted[0].split('-').map(Number);
+  const [ey, em] = sorted[sorted.length - 1].split('-').map(Number);
+  let y = ey; let mo = em;
+  while (y > sy || (y === sy && mo >= sm)) {
+    const value = `${y}-${String(mo).padStart(2, '0')}`;
+    monthRange.push({ value, label: `${y}年${mo}月`, count: countByMonth.get(value) ?? 0 });
+    mo--; if (mo === 0) { mo = 12; y--; }
+  }
+}
 ---
 
 <Layout
@@ -61,6 +77,22 @@ const firstMonthLabel = months.length > 0 ? months[months.length - 1].label : ''
         </p>
       )}
     </section>
+
+    {monthRange.length > 0 && (
+      <nav class="month-index" aria-label="月ごとの活動記録">
+        <h2 class="month-index-title">月ごとの記録</h2>
+        <div class="month-chips">
+          <button type="button" class="month-chip is-active" data-filter-month="">
+            すべて（{totalCount}件）
+          </button>
+          {monthRange.map((m) => (
+            <button type="button" class="month-chip" data-filter-month={m.value}>
+              {m.label}（{m.count}件）
+            </button>
+          ))}
+        </div>
+      </nav>
+    )}
 
     {months.length > 0 && (
       <div class="month-filter">
@@ -112,11 +144,11 @@ const firstMonthLabel = months.length > 0 ? months[months.length - 1].label : ''
 </Layout>
 
 <script>
-  const select = document.getElementById('month-select');
+  const select = document.getElementById('month-select') as HTMLSelectElement | null;
+  const chips = document.querySelectorAll('.month-chip[data-filter-month]');
   const cards = document.querySelectorAll('.activity-card[data-month]');
   const noMatch = document.getElementById('no-match');
-  select?.addEventListener('change', () => {
-    const value = (select as HTMLSelectElement).value;
+  const applyFilter = (value: string) => {
     let visible = 0;
     cards.forEach((card) => {
       const show = !value || (card as HTMLElement).dataset.month === value;
@@ -124,6 +156,14 @@ const firstMonthLabel = months.length > 0 ? months[months.length - 1].label : ''
       if (show) visible++;
     });
     if (noMatch) noMatch.hidden = visible !== 0;
+    if (select) select.value = value;
+    chips.forEach((chip) => {
+      chip.classList.toggle('is-active', (chip as HTMLElement).dataset.filterMonth === value);
+    });
+  };
+  select?.addEventListener('change', () => applyFilter(select.value));
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => applyFilter((chip as HTMLElement).dataset.filterMonth ?? ''));
   });
 </script>
 
@@ -132,6 +172,12 @@ const firstMonthLabel = months.length > 0 ? months[months.length - 1].label : ''
 .hero { text-align: center; margin-bottom: 2rem; }
 .hero p { line-height: 1.8; color: var(--color-text); }
 .continuity { font-weight: 700; color: var(--color-party-primary); }
+.month-index { margin-bottom: 1.5rem; text-align: center; }
+.month-index-title { font-size: var(--text-lg); margin: 0 0 0.75rem; color: var(--color-party-primary); }
+.month-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+.month-chip { padding: 0.55rem 1rem; min-height: 44px; border: 1px solid var(--color-border); border-radius: var(--radius-full); background: var(--color-background); color: var(--color-text); font-size: var(--text-base); cursor: pointer; }
+.month-chip:hover { border-color: var(--color-party-primary); }
+.month-chip.is-active { background: var(--color-party-primary); color: var(--color-background); border-color: var(--color-party-primary); font-weight: 700; }
 .month-filter { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-bottom: 2rem; flex-wrap: wrap; }
 .month-filter label { font-weight: 700; }
 .month-filter select { padding: 0.6rem 1rem; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-background); color: var(--color-text); font-size: var(--text-base); min-height: 44px; }
