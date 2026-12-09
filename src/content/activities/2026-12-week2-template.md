@@ -1,21 +1,17 @@
 ---
 draft: true
 title: "2026年12月 第2週の活動"
-summary: "（下書きテンプレート）この週の活動の要約を1〜2文で書きます。"
+summary: "公式LINEで共有した1週間の活動画像です。"
 date: "2026-12-13"
 periodStart: "2026-12-07"
 periodEnd: "2026-12-13"
+thumbnail: ""
 relatedPolicies: []
 ---
 
-<!-- 使い方：毎週このファイルを複製し、ファイル名を 2026-12-week3.md のように変え、draft: true を draft: false に変えて公開します。公式LINEの週間画像が届いたら thumbnail と photos にその画像を設定します。X・Threadsの元投稿があれば xUrl / threadsUrl にURLを入れます。 -->
-
-## この週の活動
-
-- （例）駅立ちをしました
-- （例）地域へのあいさつ回りをしました
-- （例）訪問・対話をしました
-
-## メモ
-
-（その週に感じたこと、市民の声、次につなげることを短く書きます）
+<!-- 使い方（画像だけの週次記録）：
+1. このファイルを複製し、ファイル名を 2026-12-week1.md のように週に合わせて変える
+2. title / date / periodStart / periodEnd をその週に合わせる
+3. 添付されたLINE週間画像を public/images/activity/ に置き、thumbnail にそのパス（例：images/activity/2026-12-week1.jpg）を入れる
+4. draft: true を draft: false に変えて公開する
+本文は書きません。画像がその週の活動記録です。 -->
