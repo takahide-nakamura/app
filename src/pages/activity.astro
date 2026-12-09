@@ -73,7 +73,9 @@ if (months.length > 0) {
       </p>
       {totalCount > 0 && (
         <p class="continuity">
-          {firstMonthLabel}から記録を続けています（全{totalCount}件）
+          {monthRange.length > 1
+            ? `${firstMonthLabel}から${monthRange.length}ヶ月分の記録が続いています`
+            : `${firstMonthLabel}から記録を始めました`}
         </p>
       )}
     </section>
@@ -83,14 +85,19 @@ if (months.length > 0) {
         <h2 class="month-index-title">月ごとの記録</h2>
         <div class="month-chips">
           <button type="button" class="month-chip is-active" data-filter-month="">
-            すべて（{totalCount}件）
+            すべて
           </button>
           {monthRange.map((m) => (
-            <button type="button" class="month-chip" data-filter-month={m.value}>
-              {m.label}（{m.count}件）
+            <button
+              type="button"
+              class={`month-chip ${m.count > 0 ? 'has-record' : 'no-record'}`}
+              data-filter-month={m.value}
+            >
+              {m.count > 0 ? '● ' : ''}{m.label}
             </button>
           ))}
         </div>
+        <p class="month-index-note">● は記録がある月です</p>
       </nav>
     )}
 
@@ -106,37 +113,46 @@ if (months.length > 0) {
       </div>
     )}
 
-    <div class="cards-grid" id="cards-grid">
-      {
-        publishedActivities.length > 0 ? (
-          publishedActivities.map((item) => (
-            <article class="activity-card" data-month={item.month}>
-              {item.thumbnail ? (
-                <img class="card-thumbnail" src={item.thumbnail} alt="" />
-              ) : (
-                <div class="card-placeholder" aria-hidden="true">活動記録</div>
-              )}
-              <div class="card-content">
-                <h2 class="card-title">{item.title}</h2>
-                <time class="card-date" datetime={item.date}>
-                  {item.periodStart && item.periodEnd
-                    ? `${item.periodStart} 〜 ${item.periodEnd}`
-                    : item.date}
-                </time>
-                <p class="card-summary">{item.summary}</p>
+    {
+      publishedActivities.length > 0 ? (
+        monthRange
+          .filter((m) => m.count > 0)
+          .map((m) => (
+            <section class="month-section" data-month-section={m.value} aria-label={m.label}>
+              <h2 class="month-heading">{m.label}</h2>
+              <div class="cards-grid">
+                {publishedActivities
+                  .filter((item) => item.month === m.value)
+                  .map((item) => (
+                    <article class="activity-card" data-month={item.month}>
+                      {item.thumbnail ? (
+                        <img class="card-thumbnail" src={item.thumbnail} alt="" />
+                      ) : (
+                        <div class="card-placeholder" aria-hidden="true">活動記録</div>
+                      )}
+                      <div class="card-content">
+                        <h3 class="card-title">{item.title}</h3>
+                        <time class="card-date" datetime={item.date}>
+                          {item.periodStart && item.periodEnd
+                            ? `${item.periodStart} 〜 ${item.periodEnd}`
+                            : item.date}
+                        </time>
+                        <p class="card-summary">{item.summary}</p>
+                      </div>
+                      <div class="card-footer">
+                        <a href={item.href} class="btn-more">
+                          詳しく見る <span class="arrow">→</span>
+                        </a>
+                      </div>
+                    </article>
+                  ))}
               </div>
-              <div class="card-footer">
-                <a href={item.href} class="btn-more">
-                  詳しく見る <span class="arrow">→</span>
-                </a>
-              </div>
-            </article>
+            </section>
           ))
-        ) : (
-          <p class="no-data">現在表示できる活動記事はありません。</p>
-        )
-      }
-    </div>
+      ) : (
+        <p class="no-data">現在表示できる活動記事はありません。</p>
+      )
+    }
     <p class="no-data" id="no-match" hidden>この年月の活動記録はまだありません。</p>
   </main>
 
@@ -146,13 +162,13 @@ if (months.length > 0) {
 <script>
   const select = document.getElementById('month-select') as HTMLSelectElement | null;
   const chips = document.querySelectorAll('.month-chip[data-filter-month]');
-  const cards = document.querySelectorAll('.activity-card[data-month]');
+  const sections = document.querySelectorAll('[data-month-section]');
   const noMatch = document.getElementById('no-match');
   const applyFilter = (value: string) => {
     let visible = 0;
-    cards.forEach((card) => {
-      const show = !value || (card as HTMLElement).dataset.month === value;
-      (card as HTMLElement).style.display = show ? '' : 'none';
+    sections.forEach((section) => {
+      const show = !value || (section as HTMLElement).dataset.monthSection === value;
+      (section as HTMLElement).style.display = show ? '' : 'none';
       if (show) visible++;
     });
     if (noMatch) noMatch.hidden = visible !== 0;
@@ -178,6 +194,11 @@ if (months.length > 0) {
 .month-chip { padding: 0.55rem 1rem; min-height: 44px; border: 1px solid var(--color-border); border-radius: var(--radius-full); background: var(--color-background); color: var(--color-text); font-size: var(--text-base); cursor: pointer; }
 .month-chip:hover { border-color: var(--color-party-primary); }
 .month-chip.is-active { background: var(--color-party-primary); color: var(--color-background); border-color: var(--color-party-primary); font-weight: 700; }
+.month-index-note { margin: 0.5rem 0 0; font-size: var(--text-sm); color: var(--color-text-subtle); }
+.month-chip.no-record { color: var(--color-text-subtle); }
+.month-section { margin-bottom: 2.5rem; }
+.month-heading { font-size: var(--text-2xl); color: var(--color-party-primary); border-bottom: 2px solid var(--color-border); padding-bottom: 0.6rem; margin: 0 0 1.25rem; position: relative; }
+.month-heading::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 3.5rem; height: 3px; background: var(--color-party-accent); border-radius: var(--radius-full); }
 .month-filter { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-bottom: 2rem; flex-wrap: wrap; }
 .month-filter label { font-weight: 700; }
 .month-filter select { padding: 0.6rem 1rem; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-background); color: var(--color-text); font-size: var(--text-base); min-height: 44px; }
