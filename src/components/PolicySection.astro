@@ -2,15 +2,19 @@
 interface Props {
   title: string;
   icon?: string;
+  id?: string;
+  subtitle?: string;
 }
 
 const {
   title,
-  icon
+  icon,
+  id,
+  subtitle
 } = Astro.props;
 ---
 
-<section class="policy-section">
+<section class="policy-section" id={id}>
 
   <h2 class="section-title">
 
@@ -25,7 +29,7 @@ const {
       )
     }
 
-    <span>{title}</span>
+    <span>{title}{subtitle && <span class="section-subtitle">{subtitle}</span>}</span>
 
   </h2>
 
@@ -75,6 +79,16 @@ const {
 
 .section-icon {
   flex-shrink: 0;
+}
+.section-subtitle {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  margin-top: 0.15rem;
+}
+.policy-section {
+  scroll-margin-top: 5rem;
 }
 
 .section-content {

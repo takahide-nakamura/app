@@ -110,9 +110,17 @@ export async function getStaticPaths() {
       </p>
     )}
 
+    <nav class="policy-toc" aria-label="このページの目次">
+      <a href="#problem">問題提起</a>
+      <a href="#evaluation">評価</a>
+      <a href="#issues">課題抽出</a>
+      {showDetail && data.proposals && <a href="#proposals">取り組むこと</a>}
+      {showDetail && data.limitations && <a href="#limitations">政策の限界</a>}
+    </nav>
+
     {/* ① 問題提起 */}
     {data.problem?.paragraphs && (
-      <PolicySection title="問題提起" icon="📍">
+      <PolicySection title="問題提起" icon="📍" id="problem" subtitle="何が起きているか">
         <KeyPoints paragraphs={data.problem.paragraphs} points={data.problem.keyPoints} />
         <div class="policy-paragraphs">
           {data.problem.paragraphs.map((paragraph: string) => (
@@ -124,7 +132,7 @@ export async function getStaticPaths() {
 
     {/* ① 評価 (主観 / 客観) ※概要版では表示しない */}
     {(showDetail || data.evaluation?.subjective?.paragraphs) && data.evaluation && (
-      <PolicySection title="評価" icon="📊">
+      <PolicySection title="評価" icon="📊" id="evaluation" subtitle="現場の声と、公的資料から分かること">
         {/* 主観的評価 */}
         {data.evaluation.subjective?.paragraphs && (
           <EvidenceBox type="subjective">
@@ -155,7 +163,7 @@ export async function getStaticPaths() {
 
     {/* ①＆③ 課題抽出 (PolicySection化 ＋ ul/liリスト化) */}
     {data.issues && data.issues.length > 0 && (
-      <PolicySection title="課題抽出" icon="⚠️">
+      <PolicySection title="課題抽出" icon="⚠️" id="issues" subtitle="どこが詰まっているか">
         <div class="issue-grid">
           {data.issues.map((issue) => (
             <article class="issue-card">
@@ -177,7 +185,7 @@ export async function getStaticPaths() {
 
     {/* この政策で取り組むこと */}
     {showDetail && data.proposals && data.proposals.length > 0 && (
-      <PolicySection title="この政策で取り組むこと" icon="✅">
+      <PolicySection title="この政策で取り組むこと" icon="✅" id="proposals" subtitle="具体的に何をするか">
         {data.proposals.map((proposal) => (
           <div class="proposal-card">
             {proposal.heading && (
@@ -214,7 +222,7 @@ export async function getStaticPaths() {
 
     {/* ①＆② 政策の限界 (PolicySection化 ＋ EvidenceBox化) ※概要版では表示しない */}
     {showDetail && data.limitations?.paragraphs && (
-      <PolicySection title="政策の限界" icon="⚖️">
+      <PolicySection title="政策の限界" icon="⚖️" id="limitations" subtitle="言い切れないこと、条件があること">
         <EvidenceBox type="limitation">
           <KeyPoints paragraphs={data.limitations.paragraphs} points={data.limitations.keyPoints} tone="plain" />
           <div class="policy-paragraphs">
@@ -275,6 +283,26 @@ export async function getStaticPaths() {
   font-size: var(--text-sm);
   line-height: 1.7;
   color: var(--color-text);
+}
+
+.policy-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 2rem;
+}
+.policy-toc a {
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-background);
+  color: var(--color-party-primary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+.policy-toc a:hover {
+  background: var(--color-party-primary-subtle);
 }
 
 /* 課題抽出リストのスタイル調整 */
