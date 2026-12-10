@@ -246,24 +246,6 @@ export const policyTags: Record<string, PolicyTagMeta> = {
   },
 
 
-  // ===== 🛡️ 防災 =====
-  "国民保護": {
-    reading: "こくみんほご",
-    category: "🛡️ 防災",
-  },
-  "市民保護": {
-    reading: "しみんほご",
-    category: "🛡️ 防災",
-  },
-  "有事": {
-    reading: "ゆうじ",
-    category: "🛡️ 防災",
-  },
-  "防災": {
-    reading: "ぼうさい",
-    category: "🛡️ 防災",
-  },
-
   // ===== 🏙️ 暮らし =====
   "暮らし": {
     reading: "くらし",
@@ -515,6 +497,24 @@ export const policyTags: Record<string, PolicyTagMeta> = {
   "交通": {
     reading: "こうつう",
     category: "🏙️ 暮らし",
+  },
+
+  // ===== 🛡️ 防災 =====
+  "国民保護": {
+    reading: "こくみんほご",
+    category: "🛡️ 防災",
+  },
+  "市民保護": {
+    reading: "しみんほご",
+    category: "🛡️ 防災",
+  },
+  "有事": {
+    reading: "ゆうじ",
+    category: "🛡️ 防災",
+  },
+  "防災": {
+    reading: "ぼうさい",
+    category: "🛡️ 防災",
   },
 };
 
