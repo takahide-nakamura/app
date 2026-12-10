@@ -357,23 +357,12 @@ export async function getStaticPaths() {
   text-decoration: none;
 }
 @media (max-width: 640px) {
-  /* スマホ: 目次は1行で横スクロール、パンくずも1行 */
+  /* スマホ: 目次はスライドさせず折り返して全部見せる */
   .policy-toc {
-    flex-wrap: nowrap;
-    overflow-x: auto;
+    flex-wrap: wrap;
     margin-bottom: 1.25rem;
-    padding-bottom: 0.25rem;
-    scrollbar-width: none;
   }
-  .policy-toc::-webkit-scrollbar { display: none; }
-  .policy-toc a { white-space: nowrap; flex-shrink: 0; }
-  .breadcrumb ol {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    white-space: nowrap;
-    scrollbar-width: none;
-  }
-  .breadcrumb ol::-webkit-scrollbar { display: none; }
+  .policy-toc a { white-space: nowrap; }
 }
 
 .policy-toc a:hover {

@@ -69,6 +69,8 @@ const url = `${base}${href.replace(/^\//, "")}`;
 
 <style>
 .policy-card {
+  min-width: 0;
+  max-width: 100%;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -172,6 +174,8 @@ const url = `${base}${href.replace(/^\//, "")}`;
   }
 
   .policy-card h3 {
+    word-break: normal;
+    overflow-wrap: anywhere;
     font-size: var(--text-lg);
     margin-bottom: 0.5rem;
   }
