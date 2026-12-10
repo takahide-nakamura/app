@@ -202,6 +202,35 @@ const policies = defineCollection({
      * 制約・限界
      */
     limitations: limitationsSchema.optional(),
+
+    /**
+     * 結論の一文（見出しだけ拾って読む人向け）
+     */
+    conclusion: z.string().min(1).optional(),
+
+    /**
+     * 影響を受ける人
+     */
+    affectedPeople: z
+      .array(
+        z.object({
+          label: z.string().min(1),
+          description: z.string().min(1),
+        })
+      )
+      .optional(),
+
+    /**
+     * よくある質問
+     */
+    faq: z
+      .array(
+        z.object({
+          question: z.string().min(1),
+          answer: z.string().min(1),
+        })
+      )
+      .optional(),
   }),
 });
 

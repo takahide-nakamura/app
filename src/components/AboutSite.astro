@@ -9,9 +9,9 @@ const base = getBaseUrl();
 
   <p>
     理学療法士として約13年、病院、デイサービス、訪問リハビリなどの現場に立ってきました。
-    そこで見てきたのは、個人や家族の努力だけでは越えられない壁です。
+    そこで見てきたのは、<strong>個人や家族の努力だけでは越えられない壁</strong>です。
     要介護認定の結果が間に合わない、制度があることを知らない、介護のために仕事を辞めざるを得ない。
-    そうした壁を、社会の仕組みから少しずつ改善するために、このサイトで政策を公開しています。
+    そうした壁を、<strong>社会の仕組みから少しずつ改善する</strong>ために、このサイトで政策を公開しています。
   </p>
 
   <p>
@@ -30,7 +30,7 @@ const base = getBaseUrl();
 
 <style>
 .about-site {
-  text-align: center;
+  text-align: left;
   margin-top: 0 !important;
   margin-bottom: 0 !important;
 }
@@ -48,8 +48,13 @@ const base = getBaseUrl();
   margin-inline: auto;
 }
 
+.about-site strong {
+  color: var(--color-party-primary);
+  font-weight: 800;
+}
 .about-link {
   margin-top: 1.5rem;
+  text-align: center;
 }
 
 .about-link a {
@@ -71,6 +76,7 @@ const base = getBaseUrl();
 
 
 .note {
+  text-align: center;
   font-size: var(--text-sm);
   color: var(--color-text-muted);
   margin-top: 1rem;
