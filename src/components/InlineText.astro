@@ -72,4 +72,18 @@ for (let i = 0; i < boldParts.length; i++) {
     white-space: normal;
     box-shadow: var(--shadow-md);
   }
+  /* スマホでは画面下部に横いっぱいで出す（右に切れない） */
+  @media (max-width: 640px) {
+    .glossary-term:hover::after,
+    .glossary-term:focus::after {
+      position: fixed;
+      left: 1rem;
+      right: 1rem;
+      bottom: 5.5rem;
+      width: auto;
+      max-width: none;
+      font-size: 0.95rem;
+      padding: 0.8rem 1rem;
+    }
+  }
 </style>
