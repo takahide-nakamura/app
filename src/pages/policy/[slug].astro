@@ -116,7 +116,13 @@ export async function getStaticPaths() {
       <a href="#issues">課題抽出</a>
       {showDetail && data.proposals && <a href="#proposals">取り組むこと</a>}
       {showDetail && data.limitations && <a href="#limitations">政策の限界</a>}
+      {data.affectedPeople && <a href="#affected">影響を受ける人</a>}
+      {showDetail && data.faq && <a href="#faq">よくある質問</a>}
     </nav>
+
+    {data.conclusion && (
+      <p class="policy-conclusion"><InlineText text={data.conclusion} /></p>
+    )}
 
     {/* ① 問題提起 */}
     {data.problem?.paragraphs && (
@@ -234,6 +240,27 @@ export async function getStaticPaths() {
       </PolicySection>
     )}
 
+    {data.affectedPeople && data.affectedPeople.length > 0 && (
+      <PolicySection title="影響を受ける人" icon="🙋" id="affected" subtitle="この政策が関係する人">
+        <ul class="affected-list">
+          {data.affectedPeople.map((person) => (
+            <li><strong>{person.label}</strong>：<InlineText text={person.description} /></li>
+          ))}
+        </ul>
+      </PolicySection>
+    )}
+
+    {showDetail && data.faq && data.faq.length > 0 && (
+      <PolicySection title="よくある質問" icon="❓" id="faq" subtitle="想定される疑問への答え">
+        {data.faq.map((item) => (
+          <div class="faq-item">
+            <h3>Q. {item.question}</h3>
+            <p>A. <InlineText text={item.answer} /></p>
+          </div>
+        ))}
+      </PolicySection>
+    )}
+
     {/* YouTube */}
       {data.youtube && (
         <YouTubeLink
@@ -285,6 +312,31 @@ export async function getStaticPaths() {
   color: var(--color-text);
 }
 
+.policy-conclusion {
+  font-size: clamp(1.25rem, 3vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.65;
+  color: var(--color-party-primary);
+  margin: 0 0 2.5rem;
+}
+.affected-list {
+  line-height: 1.85;
+}
+.affected-list li {
+  margin-bottom: 0.6rem;
+}
+.faq-item {
+  margin-bottom: 1.75rem;
+}
+.faq-item h3 {
+  margin: 0 0 0.5rem;
+  font-size: var(--text-xl);
+  color: var(--color-party-primary);
+}
+.faq-item p {
+  line-height: 1.9;
+  margin: 0;
+}
 .policy-toc {
   display: flex;
   flex-wrap: wrap;
