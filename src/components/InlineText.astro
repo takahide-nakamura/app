@@ -1,9 +1,75 @@
 ---
+import { glossary } from "../data/glossary";
+
 interface Props {
   text: string;
 }
 const { text } = Astro.props;
-// **太字** だけを解釈する最小記法。本文の文言は変えず、強調だけを付けるためのもの。
-const parts = text.split(/\*\*(.+?)\*\*/g);
+// **太字** を解釈し、専門用語には言い換えの注釈を付ける。本文の文言は変えない。
+const boldParts = text.split(/\*\*(.+?)\*\*/g);
+const terms = Object.keys(glossary).sort((a, b) => b.length - a.length);
+const seen = new Set<string>();
+
+type Segment = { text: string; bold: boolean; definition?: string };
+const segments: Segment[] = [];
+
+for (let i = 0; i < boldParts.length; i++) {
+  const part = boldParts[i];
+  const bold = i % 2 === 1;
+  let rest = part;
+  while (rest.length > 0) {
+    let bestTerm = "";
+    let bestIndex = -1;
+    for (const term of terms) {
+      if (seen.has(term)) continue;
+      const idx = rest.indexOf(term);
+      if (idx !== -1 && (bestIndex === -1 || idx < bestIndex)) {
+        bestTerm = term;
+        bestIndex = idx;
+      }
+    }
+    if (bestIndex === -1) {
+      segments.push({ text: rest, bold });
+      break;
+    }
+    if (bestIndex > 0) segments.push({ text: rest.slice(0, bestIndex), bold });
+    segments.push({ text: bestTerm, bold, definition: glossary[bestTerm] });
+    seen.add(bestTerm);
+    rest = rest.slice(bestIndex + bestTerm.length);
+  }
+}
 ---
-{parts.map((part, i) => (i % 2 === 1 ? <strong>{part}</strong> : part))}
+{segments.map((s) => {
+  const inner = s.definition ? (
+    <span class="glossary-term" tabindex="0" data-definition={s.definition} aria-label={`${s.text}：${s.definition}`}>{s.text}</span>
+  ) : (
+    s.text
+  );
+  return s.bold ? <strong>{inner}</strong> : inner;
+})}
+<style>
+  .glossary-term {
+    border-bottom: 2px dotted var(--color-party-primary);
+    cursor: help;
+    position: relative;
+  }
+  .glossary-term:hover::after,
+  .glossary-term:focus::after {
+    content: attr(data-definition);
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 0.4rem);
+    z-index: 20;
+    width: max-content;
+    max-width: min(280px, 80vw);
+    padding: 0.6rem 0.8rem;
+    border-radius: var(--radius);
+    background: var(--color-party-primary);
+    color: #fff;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 1.55;
+    white-space: normal;
+    box-shadow: var(--shadow-md);
+  }
+</style>
