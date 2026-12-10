@@ -126,7 +126,7 @@ if (months.length > 0) {
                   .map((item) => (
                     <article class="activity-card" data-month={item.month}>
                       {item.thumbnail ? (
-                        <img class="card-thumbnail" src={item.thumbnail} alt="" />
+                        <img class="card-thumbnail" src={item.thumbnail} alt={item.title} />
                       ) : (
                         <div class="card-placeholder" aria-hidden="true">活動記録</div>
                       )}
@@ -204,7 +204,9 @@ if (months.length > 0) {
 .month-filter select { padding: 0.6rem 1rem; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-background); color: var(--color-text); font-size: var(--text-base); min-height: 44px; }
 .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.5rem; }
 .activity-card { display: flex; flex-direction: column; justify-content: space-between; background: var(--color-background); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 1.75rem; box-shadow: var(--shadow-sm); transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
-.card-thumbnail, .card-placeholder { width: calc(100% + 3.5rem); height: 180px; margin: -1.75rem -1.75rem 1.5rem; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; }
+.card-thumbnail, .card-placeholder { width: calc(100% + 3.5rem); margin: -1.75rem -1.75rem 1.5rem; border-radius: var(--radius) var(--radius) 0 0; }
+.card-thumbnail { height: 340px; object-fit: contain; object-position: top; background: var(--color-background-subtle); }
+.card-placeholder { height: 180px; }
 .card-placeholder { display: grid; place-items: center; color: var(--color-text-subtle); background: var(--color-background-subtle); border-bottom: 1px solid var(--color-border); }
 .activity-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--color-party-primary); }
 .card-title { margin-top: 0; margin-bottom: 0.85rem; font-size: var(--text-xl); font-weight: 700; color: var(--color-party-primary); line-height: 1.4; }

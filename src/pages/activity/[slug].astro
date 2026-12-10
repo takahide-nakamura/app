@@ -161,13 +161,16 @@ const resolveImage = (src: string) =>
 
 .main-photo {
   margin: 0 0 2.5rem;
+  text-align: center;
 }
 
 .main-photo img {
   display: block;
   width: 100%;
-  max-height: 520px;
-  object-fit: cover;
+  max-width: 720px;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
   border-radius: var(--radius);
 }
 
