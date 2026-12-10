@@ -15,8 +15,8 @@ import { politicalAffiliation } from "../data/politicalAffiliation";
       </div>
       <a href={`${base}`} class="brand-link" aria-label="もっと住みやすい高槻へ ホーム">もっと住みやすい高槻へ</a>
       <p class="tagline">
-        事実に向き合い、市民の皆さんとの対話を重ね、<br class="pc-br" />
-        もっと住みやすい高槻をつくる。
+        <span class="tagline-phrase">事実に向き合い、</span><span class="tagline-phrase">市民の皆さんとの対話を重ね、</span><br class="pc-br" />
+        <span class="tagline-phrase">もっと住みやすい高槻をつくる。</span>
       </p>
     </div>
 
@@ -34,6 +34,9 @@ import { politicalAffiliation } from "../data/politicalAffiliation";
             お問い合わせ
           </a>
        </nav>
+        <button type="button" class="font-size-toggle" id="font-size-toggle" aria-pressed="false" aria-label="文字を大きくする">
+          文字<span class="font-size-toggle-large">大</span>
+        </button>
 
       {politicalAffiliation.enabled && (
         <a
@@ -54,6 +57,27 @@ import { politicalAffiliation } from "../data/politicalAffiliation";
   </div>
 </header>
 
+<script>
+  const toggle = document.getElementById('font-size-toggle');
+  const sync = () => {
+    const large = document.documentElement.dataset.fontSize === 'large';
+    toggle?.setAttribute('aria-pressed', String(large));
+    toggle?.setAttribute('aria-label', large ? '文字を標準の大きさに戻す' : '文字を大きくする');
+  };
+  sync();
+  toggle?.addEventListener('click', () => {
+    const large = document.documentElement.dataset.fontSize === 'large';
+    if (large) {
+      delete document.documentElement.dataset.fontSize;
+      try { localStorage.removeItem('font-size'); } catch (e) {}
+    } else {
+      document.documentElement.dataset.fontSize = 'large';
+      try { localStorage.setItem('font-size', 'large'); } catch (e) {}
+    }
+    sync();
+  });
+</script>
+
 <style>
 .site-header {
   background: var(--color-background);
@@ -67,14 +91,14 @@ import { politicalAffiliation } from "../data/politicalAffiliation";
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  flex-wrap: nowrap; /* デスクトップでは強制的に折り返しを防止 */
+  flex-wrap: wrap; /* 文字大でも語の途中で切れないよう、入り切らなければ下へ折る */
 }
 
 .brand-group {
   display: flex;
   flex-direction: column;
-  min-width: 0;
-  flex-shrink: 1;
+  min-width: min(100%, 340px);
+  flex: 1 1 340px;
 }
 
 .brand-link {
@@ -118,14 +142,43 @@ import { politicalAffiliation } from "../data/politicalAffiliation";
   white-space: nowrap;
 }
 
+.tagline-phrase {
+  display: inline-block;
+}
+
 .tagline {
   margin: 0.25rem 0 0;
+  word-break: keep-all;
   font-size: var(--text-xs);
   color: var(--color-text-muted);
   line-height: 1.4;
 }
 
 /* 政党ロゴ：右側に潰れず・落ちずに固定配置 */
+.font-size-toggle {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.15rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-background);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.font-size-toggle-large {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--color-party-primary);
+}
+.font-size-toggle[aria-pressed="true"] {
+  background: var(--color-party-primary-subtle);
+  border-color: var(--color-party-primary);
+}
+
 .party-logo-link {
   display: inline-flex;
   align-items: center;
@@ -143,8 +196,8 @@ import { politicalAffiliation } from "../data/politicalAffiliation";
 .header-right-group {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 1rem;
-  flex-shrink: 0;
 }
 .global-nav {
   display: flex;

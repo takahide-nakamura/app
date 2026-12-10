@@ -9,6 +9,7 @@ import { getBaseUrl } from '../lib/siteUrl';
 
 const base = getBaseUrl();
 import PolicyPreview from '../components/PolicyPreview.astro';
+import TroubleEntry from '../components/TroubleEntry.astro';
 import AboutSite from '../components/AboutSite.astro';
 import ContactCTA from '../components/ContactCTA.astro';
 import Footer from '../components/Footer.astro';
@@ -50,6 +51,8 @@ const featuredTopPolicies = featuredPolicyIds
 
   <main id="main-content" tabindex="-1">
     <Hero />
+
+    <TroubleEntry />
 
     <AboutSite />
 

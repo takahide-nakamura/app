@@ -1,0 +1,86 @@
+---
+import { getBaseUrl } from "../lib/siteUrl";
+const base = getBaseUrl();
+
+// 市民の困りごとの言葉から、該当する政策へ案内する入口
+const troubles = [
+  { label: "親の介護が大変で、仕事を続けられるか不安", slug: "care-certification" },
+  { label: "頼れる家族がいない。入院や死後のことが心配", slug: "elderly-without-family-support" },
+  { label: "保育園・学童の預け先がなく、働き方を変えた", slug: "childcare-work-support" },
+  { label: "子どもが病気のとき、預け先が見つからない", slug: "childcare-mismatch-resolution" },
+  { label: "災害のとき、自力で避難できない家族がいる", slug: "welfare-evacuation-shelter" },
+  { label: "富田西踏切の渋滞で毎日待たされる", slug: "tonda-railway-crossing" },
+  { label: "近所の空き家が放置されて心配", slug: "akiya-vacant-houses" },
+  { label: "バスが1時間に1本で、移動が不便", slug: "city-bus-south-frequency" },
+  { label: "子どもが学校に行けていない", slug: "futoko-learning-support" },
+  { label: "物価高で家計が苦しい", slug: "cost-of-living-support" },
+];
+---
+
+<section class="trouble-entry">
+  <div class="container">
+    <h2>困りごとから探す</h2>
+    <p class="trouble-lead">当てはまるものがあれば、押してみてください。関係する政策をご案内します。</p>
+    <ul class="trouble-grid">
+      {troubles.map((t) => (
+        <li>
+          <a href={`${base}policy/${t.slug}/`}>
+            <span>{t.label}</span>
+            <span class="trouble-arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+.trouble-entry {
+  padding: clamp(2.5rem, 6vw, 4rem) 0;
+  background: var(--color-background-subtle);
+}
+.trouble-entry h2 {
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+.trouble-lead {
+  text-align: center;
+  color: var(--color-text-muted);
+  margin-bottom: 2rem;
+}
+.trouble-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.75rem;
+}
+.trouble-grid li { margin: 0; }
+.trouble-grid a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 1rem 1.25rem;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  font-weight: 600;
+  line-height: 1.55;
+  text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.trouble-grid a:hover {
+  border-color: var(--color-party-primary);
+  box-shadow: var(--shadow-md);
+  text-decoration: none;
+}
+.trouble-arrow {
+  color: var(--color-party-primary);
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+</style>

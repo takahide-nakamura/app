@@ -127,6 +127,10 @@
   box-sizing: border-box;
 }
 
+html[data-font-size="large"] {
+  font-size: 112.5%;
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -144,6 +148,12 @@ iframe {
 }
 
 /* ===== タイポグラフィ基本ルール ===== */
+
+/* 見出し・ボタン類は語の途中では改行しない */
+h1, h2, h3, h4, button {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
 
 h1 {
   color: var(--color-primary);
