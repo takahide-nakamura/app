@@ -1,0 +1,9 @@
+---
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+// **太字** だけを解釈する最小記法。本文の文言は変えず、強調だけを付けるためのもの。
+const parts = text.split(/\*\*(.+?)\*\*/g);
+---
+{parts.map((part, i) => (i % 2 === 1 ? <strong>{part}</strong> : part))}

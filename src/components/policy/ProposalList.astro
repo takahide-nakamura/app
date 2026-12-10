@@ -1,4 +1,5 @@
 ---
+import InlineText from "../InlineText.astro";
 interface Props {
   items: string[];
 }
@@ -8,7 +9,7 @@ const { items } = Astro.props;
 
 <ul class="proposal-list">
   {items.map((item) => (
-    <li>{item}</li>
+    <li><InlineText text={item} /></li>
   ))}
 </ul>
 

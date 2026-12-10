@@ -6,6 +6,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import PolicyHero from '../../components/policy/PolicyHero.astro';
 import ReferenceList from "../../components/policy/ReferenceList.astro";
+import InlineText from '../../components/InlineText.astro';
 import PolicySection from "../../components/PolicySection.astro";
 import EvidenceBox from "../../components/EvidenceBox.astro";
 import ProposalList from "../../components/policy/ProposalList.astro";
@@ -115,7 +116,7 @@ export async function getStaticPaths() {
         <KeyPoints paragraphs={data.problem.paragraphs} points={data.problem.keyPoints} />
         <div class="policy-paragraphs">
           {data.problem.paragraphs.map((paragraph: string) => (
-            <p>{paragraph}</p>
+            <p><InlineText text={paragraph} /></p>
           ))}
         </div>
       </PolicySection>
@@ -131,7 +132,7 @@ export async function getStaticPaths() {
             <KeyPoints paragraphs={data.evaluation.subjective.paragraphs} points={data.evaluation.subjective.keyPoints} tone="warm" />
             <div class="policy-paragraphs">
               {data.evaluation.subjective.paragraphs.map((paragraph: string) => (
-                <p>{paragraph}</p>
+                <p><InlineText text={paragraph} /></p>
               ))}
             </div>
           </EvidenceBox>
@@ -144,7 +145,7 @@ export async function getStaticPaths() {
             <KeyPoints paragraphs={data.evaluation.objective.paragraphs} points={data.evaluation.objective.keyPoints} tone="plain" />
             <div class="policy-paragraphs">
               {data.evaluation.objective.paragraphs.map((paragraph: string) => (
-                <p>{paragraph}</p>
+                <p><InlineText text={paragraph} /></p>
               ))}
             </div>
           </EvidenceBox>
@@ -164,7 +165,7 @@ export async function getStaticPaths() {
 
               {/* 課題の説明文は概要版でも表示する（問題の分析は公開し、対策の設計は詳細に残す） */}
               {issue?.description && (
-                <p>{issue.description}</p>
+                <p><InlineText text={issue.description} /></p>
               )}
             </article>
           ))}
@@ -218,7 +219,7 @@ export async function getStaticPaths() {
           <KeyPoints paragraphs={data.limitations.paragraphs} points={data.limitations.keyPoints} tone="plain" />
           <div class="policy-paragraphs">
             {data.limitations.paragraphs.map((paragraph: string) => (
-              <p>{paragraph}</p>
+              <p><InlineText text={paragraph} /></p>
             ))}
           </div>
         </EvidenceBox>
