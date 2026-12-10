@@ -372,7 +372,16 @@ export async function getStaticPaths() {
 /* 課題抽出リストのスタイル調整 */
 .issue-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
+}
+
+.issue-grid > *,
+.proposal-card,
+.affected-list li,
+.faq-item {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .issue-card {
@@ -388,7 +397,8 @@ export async function getStaticPaths() {
 }
 
 .issue-card h3 {
-
+  word-break: normal;
+  overflow-wrap: anywhere;
   margin: 0 0 0.6rem;
 
   color: var(--color-party-primary);
