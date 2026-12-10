@@ -390,11 +390,7 @@ export async function getStaticPaths() {
   margin: 0 0 1.4rem;
 }
 
-/* 大きい一文→小さい補足の階層（飛ばし読み用） */
-.policy-paragraphs p:first-child {
-  font-size: 1.08rem;
-  line-height: 1.8;
-}
+/* 飛ばし読み用の強調。段落の位置ではなく、内容（太字）で強弱を付ける */
 .policy-paragraphs strong,
 .issue-card strong {
   color: var(--color-party-primary);
