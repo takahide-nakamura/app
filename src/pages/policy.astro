@@ -582,6 +582,10 @@ const groupedPolicies = policyCategories.map((cat) => {
   border-radius: var(--radius-full);
 }
 
+.cards-grid > * {
+  min-width: 0;
+}
+
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
@@ -616,6 +620,16 @@ const groupedPolicies = policyCategories.map((cat) => {
 
   .featured-policies {
     padding: 1rem;
+  }
+
+  /* 分野チップはスライドさせず全部見せる */
+  .category-nav {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+  .category-chip {
+    padding: 0.45rem 0.75rem;
+    font-size: 0.85rem;
   }
 
   .hero {
