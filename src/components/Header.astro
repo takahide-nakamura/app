@@ -91,14 +91,14 @@ import { politicalAffiliation } from "../data/politicalAffiliation";
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  flex-wrap: nowrap; /* デスクトップでは強制的に折り返しを防止 */
+  flex-wrap: wrap; /* 文字大でも語の途中で切れないよう、入り切らなければ下へ折る */
 }
 
 .brand-group {
   display: flex;
   flex-direction: column;
-  min-width: 0;
-  flex-shrink: 1;
+  min-width: min(100%, 340px);
+  flex: 1 1 340px;
 }
 
 .brand-link {
@@ -196,8 +196,8 @@ import { politicalAffiliation } from "../data/politicalAffiliation";
 .header-right-group {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 1rem;
-  flex-shrink: 0;
 }
 .global-nav {
   display: flex;
