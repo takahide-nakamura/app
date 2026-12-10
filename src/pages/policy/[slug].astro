@@ -12,6 +12,7 @@ import EvidenceBox from "../../components/EvidenceBox.astro";
 import ProposalList from "../../components/policy/ProposalList.astro";
 import YouTubeLink from "../../components/policy/YouTubeLink.astro";
 import KeyPoints from "../../components/policy/KeyPoints.astro";
+import ShareButtons from "../../components/ShareButtons.astro";
 import { getBaseUrl } from "../../lib/siteUrl";
 import { isFeaturedPolicy } from "../../data/featuredPolicies";
 import {
@@ -123,6 +124,8 @@ export async function getStaticPaths() {
     {data.conclusion && (
       <p class="policy-conclusion"><InlineText text={data.conclusion} /></p>
     )}
+
+    <ShareButtons title={data.title} url={`https://takahide-nakamura.github.io/app/policy/${slug}/`} />
 
     {/* ① 問題提起 */}
     {data.problem?.paragraphs && (
