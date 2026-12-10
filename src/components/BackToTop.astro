@@ -1,0 +1,51 @@
+<button type="button" id="back-to-top" class="back-to-top" aria-label="ページの一番上に戻る" hidden>
+  <span aria-hidden="true">↑</span>
+  <span class="back-to-top-label">一番上へ</span>
+</button>
+
+<script>
+  const btn = document.getElementById('back-to-top');
+  const onScroll = () => {
+    if (btn) btn.hidden = window.scrollY < 600;
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  btn?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+<style>
+.back-to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  min-width: 56px;
+  min-height: 56px;
+  padding: 0.55rem 0.7rem;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--color-party-primary);
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+}
+.back-to-top[hidden] {
+  display: none;
+}
+.back-to-top-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.back-to-top:hover {
+  filter: brightness(1.12);
+}
+</style>
