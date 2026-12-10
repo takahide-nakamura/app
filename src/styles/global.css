@@ -83,7 +83,7 @@
      4. レイアウト・タイポグラフィ・余白トークン
      ------------------------------------------------------------------------ */
   --container-width: 1000px;
-  --content-width: 750px;
+  --content-width: 680px; /* 1行約42字。裁判書類（37字）とWebのスクロール量の折衷 */
 
   --radius-sm: 6px;
   --radius-md: 8px;
@@ -321,7 +321,7 @@ section {
   max-width: 800px;
   margin: 0 auto;
   padding: clamp(2rem, 5vw, 4rem) 1.5rem;
-  line-height: 1.85;
+  line-height: 1.95;
   color: var(--color-text);
 }
 
