@@ -29,7 +29,7 @@ const publishedPolicySlugs = new Set(
   publishedPolicies.map((entry) => entry.id.replace(/\.md$/, ''))
 );
 
-// 市民の声システムが出力するカテゴリID → 政策一覧のカテゴリセクションへのリンク
+// 暮らしの声システムが出力するカテゴリID → 政策一覧のカテゴリセクションへのリンク
 const categoryPolicyLinks: Record<string, { href: string; label: string }> = {
   'policy-life': { href: 'policy#living', label: '🔗 暮らしの政策を見る' },
   'policy-medical': { href: 'policy#medical-care', label: '🔗 医療・介護の政策を見る' },
@@ -143,12 +143,12 @@ try {
       .filter(item => item.text);
   }
 } catch (e) {
-  console.error('市民の声データ取得エラー:', e);
+  console.error('暮らしの声データ取得エラー:', e);
 }
 ---
 
 <Layout
-  title={`市民の声・対応状況｜${SITE_NAME}`}
+  title={`暮らしの声・対応状況｜${SITE_NAME}`}
   description="皆様から寄せられたお困りごとやご意見と、それに対する取り組みの対応状況を公開しています。"
 >
 
@@ -156,7 +156,7 @@ try {
 
   <main id="main-content" tabindex="-1">
     <section class="hero">
-      <h1>市民の声・対応状況</h1>
+      <h1>暮らしの声・対応状況</h1>
 
       <p>
         皆様から寄せられた高槻市でのお困りごとやご意見と、
@@ -165,11 +165,11 @@ try {
     </section>
 
     <section class="opinions-section">
-     <h2>市民の声</h2>
+     <h2>暮らしの声</h2>
         <div class="rules-notice">
-          <p>ご意見を送る前に、市民の声の運用ルールをご確認ください。</p>
+          <p>ご意見を送る前に、暮らしの声の運用ルールをご確認ください。</p>
           <a href={`${base}opinions/rules/`} class="rules-link">
-            市民の声の運用ルールを確認する
+            暮らしの声の運用ルールを確認する
           </a>
         </div>
 
