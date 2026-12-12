@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import { getBaseUrl } from '../lib/siteUrl';
 
 const base = getBaseUrl();
@@ -69,16 +70,22 @@ const base = getBaseUrl();
 
     <!-- SNS -->
     <section class="sns">
-      <h2>SNS</h2>
+      <h2>SNS・公式LINE</h2>
 
       <p>
-        YouTubeやXでも情報発信を行っています。
+        活動の様子や政策、暮らしに役立つ情報を、各SNSと公式LINEでも発信しています。
       </p>
 
-      <ul>
-        <li>YouTube（準備中）</li>
-        <li>X（準備中）</li>
-      </ul>
+      <SocialLinks
+        descriptions={{
+          youtube: "制度や補助金のことを、動画で簡潔に説明します",
+          x: "毎日の活動の様子をお知らせします",
+          threads: "活動の様子や、政策・思いについて発信します",
+          instagram: "高槻のイベントや歴史、お店のことを紹介します",
+          note: "暮らしに役立つ情報や政策を紹介します",
+          line: "友だち追加で、活動情報やお知らせをお届けします",
+        }}
+      />
     </section>
 
   </main>
