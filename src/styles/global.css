@@ -246,8 +246,7 @@ section {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  /* Noto Sans JP は字形が下寄りに描かれるため、上余白を少し減らして見た目を中央に合わせる */
-  padding: 0.82rem 1.6rem 0.98rem;
+  padding: 0.9rem 1.6rem;
   border-radius: var(--radius-full);
   text-decoration: none;
   font-weight: 700;
