@@ -265,7 +265,10 @@ section {
 }
 
 .btn-secondary {
-  border-color: var(--color-party-primary);
+  /* 枠線は border ではなく内側シャドウで描く。
+     ピル型＋border だと表示倍率によって下辺だけ消える描画問題が起きるため */
+  border-color: transparent;
+  box-shadow: inset 0 0 0 2px var(--color-party-primary);
   color: var(--color-party-primary);
   background: var(--color-background);
 }
