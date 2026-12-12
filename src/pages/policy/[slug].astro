@@ -96,10 +96,7 @@ export async function getStaticPaths() {
         <span class="meta-featured">重点政策</span>
       )}
       {categoryAnchor && (
-        <>
-          <span class="meta-label">分野</span>
-          <a class="meta-category" href={`${base}policy/#${categoryAnchor}`}>{data.category}</a>
-        </>
+        <a class="meta-category" href={`${base}policy/#${categoryAnchor}`}>{data.category}</a>
       )}
       {Array.isArray(data.tags) && data.tags.length > 0 && (
         <span class="meta-label">キーワード</span>
