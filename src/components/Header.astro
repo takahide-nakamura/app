@@ -174,9 +174,14 @@ import { politicalAffiliation } from "../data/politicalAffiliation";
   font-weight: 800;
   color: var(--color-party-primary);
 }
+.font-size-toggle[aria-pressed="true"] .font-size-toggle-large {
+  color: var(--color-text-inverse);
+}
 .font-size-toggle[aria-pressed="true"] {
-  background: var(--color-party-primary-subtle);
+  /* 有効中は濃紺の塗りつぶし＋白文字で、はっきり分かるようにする */
+  background: var(--color-party-primary);
   border-color: var(--color-party-primary);
+  color: var(--color-text-inverse);
 }
 
 .party-logo-link {
