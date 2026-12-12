@@ -9,6 +9,8 @@ export interface ConsultationWindow {
   note: string;
   /** 電話番号（単一番号がない窓口は省略） */
   phone?: string;
+  /** 受付時間（公式ページに明記がある窓口のみ。市役所共通の執務時間は一括注記で扱う） */
+  hours?: string;
   /** 公式ページURL */
   url: string;
 }
@@ -46,26 +48,30 @@ export const consultationWindowsByCategory: Record<string, ConsultationWindow[]>
       name: "健康づくり推進課（保健センター）",
       note: "健診・健康相談会など、体と健康の相談",
       phone: "072-674-8800",
+      hours: "平日 8:45〜17:15",
       url: "https://www.city.takatsuki.osaka.jp/soshiki/41/5452.html",
     },
     {
       name: "高槻市社会福祉協議会「福祉のなんでも相談」",
       note: "年齢・内容を問わない福祉の困りごとの相談",
       phone: "072-674-7494",
+      hours: "月〜金 8:45〜17:15",
       url: "https://takatsukishi.com/csw.html",
     },
   ],
   "👨‍👩‍👧 子育て": [
     {
       name: "子育て総合支援センター「カンガルーの森」",
-      note: "就学前の子育て相談（月〜土）",
+      note: "就学前の子育て相談",
       phone: "072-686-3030",
+      hours: "月〜土 9:00〜17:15",
       url: "https://www.city.takatsuki.osaka.jp/site/waiwai/3654.html",
     },
     {
       name: "子育てスマイル相談室",
       note: "妊娠中〜就学前の子育ての不安・預け先・園情報の相談",
       phone: "072-686-5055",
+      hours: "月〜金 9:00〜17:00（面談予約は16:00まで）",
       url: "https://www.city.takatsuki.osaka.jp/site/waiwai/3502.html",
     },
     {
@@ -76,14 +82,16 @@ export const consultationWindowsByCategory: Record<string, ConsultationWindow[]>
     },
     {
       name: "児童虐待の相談・通報（子育て支援課）",
-      note: "虐待が疑われる子どもを見たら。平日9:00〜17:15は市、夜間・休日は189（24時間・無料）へ",
+      note: "虐待が疑われる子どもを見たら。夜間・休日は189（24時間・無料）へ",
       phone: "072-686-5363",
+      hours: "月〜金 9:00〜17:15",
       url: "https://www.city.takatsuki.osaka.jp/site/waiwai/3569.html",
     },
     {
       name: "教育センター（電話教育相談）",
-      note: "3〜18歳の子どもと保護者の不安・不登校・発達の相談（電話相談は平日12:30〜16:30、面接予約は072-668-5855）",
+      note: "3〜18歳の子どもと保護者の不安・不登校・発達の相談（面接予約は072-668-5855）",
       phone: "072-673-0783",
+      hours: "月〜金 12:30〜16:30",
       url: "https://www.city.takatsuki.osaka.jp/soshiki/71/160567.html",
     },
   ],
@@ -92,18 +100,21 @@ export const consultationWindowsByCategory: Record<string, ConsultationWindow[]>
       name: "市民生活相談課",
       note: "弁護士の法律相談、税務・登記など無料専門相談の案内・予約",
       phone: "072-674-7130",
+      hours: "専門相談は種類ごとに日時が異なります",
       url: "https://www.city.takatsuki.osaka.jp/soshiki/21/1862.html",
     },
     {
       name: "消費生活センター",
       note: "契約トラブル・悪質商法・ネットトラブルの相談",
       phone: "072-682-0999",
+      hours: "月〜金 9:00〜12:00・13:00〜17:00",
       url: "https://www.city.takatsuki.osaka.jp/soshiki/21/5199.html",
     },
     {
       name: "くらしごとセンター（福祉相談支援課）",
       note: "生活・仕事・借金・滞納で困っている人の相談（無料）",
       phone: "072-674-7767",
+      hours: "月〜金 8:45〜17:15",
       url: "https://www.city.takatsuki.osaka.jp/soshiki/35/145003.html",
     },
     {
@@ -134,14 +145,16 @@ export const consultationWindowsByCategory: Record<string, ConsultationWindow[]>
     },
     {
       name: "防災行政無線 電話サービス",
-      note: "聞き漏らした防災放送を電話で確認できます（放送後48時間以内）",
+      note: "聞き漏らした防災放送を電話で確認できます",
       phone: "072-674-7476",
+      hours: "放送終了後48時間以内",
       url: "https://www.city.takatsuki.osaka.jp/site/bousai/1138.html",
     },
     {
       name: "救急安心センターおおさか",
-      note: "急な病気・けがで救急車を呼ぶか迷ったとき（24時間365日）。つながらない場合は06-6582-7119へ",
+      note: "急な病気・けがで救急車を呼ぶか迷ったとき。つながらない場合は06-6582-7119へ",
       phone: "#7119",
+      hours: "24時間・365日",
       url: "https://www.city.osaka.lg.jp/shobo/page/0000052526.html",
     },
   ],
@@ -151,8 +164,9 @@ export const consultationWindowsByCategory: Record<string, ConsultationWindow[]>
 export const generalConsultationWindows: ConsultationWindow[] = [
   {
     name: "高槻市コールセンター（市役所代表）",
-    note: "市の手続き・制度・施設の問い合わせ。年中無休（平日8:00〜19:00、土日祝9:00〜17:00）",
+    note: "市の手続き・制度・施設の問い合わせ",
     phone: "072-674-7111",
+    hours: "年中無休 平日8:00〜19:00／土日祝・年末年始9:00〜17:00",
     url: "https://www.city.takatsuki.osaka.jp/soshiki/21/1859.html",
   },
 ];

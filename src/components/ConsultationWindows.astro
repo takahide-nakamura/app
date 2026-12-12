@@ -39,7 +39,8 @@ const headingId = `consultation-${category ? (anchorMap[category] ?? "category")
       {!minimal && (
         <p class="consultation-lead">
           今すぐ困っている方は、高槻市などの公式窓口に直接ご相談ください。
-          制度の詳しい内容や申請方法は、各窓口の公式ページでご確認ください。
+          市役所内の窓口は原則、平日8:45〜17:15（土日祝・年末年始を除く）です。
+          受付時間が異なる窓口は、各カードに記載しています。
         </p>
       )}
       <ul class="consultation-list">
@@ -56,6 +57,7 @@ const headingId = `consultation-${category ? (anchorMap[category] ?? "category")
                 <span class="consultation-external" aria-hidden="true">↗</span>
               </a>
               <p class="consultation-note">{w.note}</p>
+              {w.hours && <p class="consultation-hours">受付：{w.hours}</p>}
             </div>
             {w.phone && (
               <a class="consultation-phone" href={`tel:${w.phone.replace(/-/g, "").replace(/#/g, "%23")}`}>
@@ -129,6 +131,12 @@ const headingId = `consultation-${category ? (anchorMap[category] ?? "category")
 .consultation-external {
   font-size: 0.85em;
   margin-left: 0.25rem;
+}
+.consultation-hours {
+  margin: 0.25rem 0 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
 }
 .consultation-note {
   margin: 0.25rem 0 0;
