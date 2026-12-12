@@ -36,3 +36,40 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # デプロイ後、IndexNowでBing等へ更新URLを即時通知する
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notify IndexNow
+        env:
+          INDEXNOW_KEY: 85fcb51393f2c71812d956d03208ff9e
+        run: |
+          # GitHub Pagesへの反映を少し待つ
+          sleep 30
+          curl -fsSL "https://takahide-nakamura.github.io/app/sitemap-0.xml" -o sitemap.xml
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+
+          with open("sitemap.xml", encoding="utf-8") as f:
+              urls = re.findall(r"<loc>([^<]+)</loc>", f.read())
+          key = os.environ["INDEXNOW_KEY"]
+          payload = {
+              "host": "takahide-nakamura.github.io",
+              "key": key,
+              "keyLocation": f"https://takahide-nakamura.github.io/app/{key}.txt",
+              "urlList": urls,
+          }
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode(),
+              headers={"Content-Type": "application/json; charset=utf-8"},
+          )
+          try:
+              with urllib.request.urlopen(req) as res:
+                  print(f"IndexNow: {res.status}, {len(urls)} URLs submitted")
+          except urllib.error.HTTPError as e:
+              # 通知失敗でデプロイ全体を失敗扱いにしない
+              print(f"IndexNow notification failed: HTTP {e.code}")
+          PY
