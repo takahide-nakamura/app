@@ -16,7 +16,7 @@ export interface ConsultationWindow {
 }
 
 /** 窓口情報を公式ページで確認した日 */
-export const consultationCheckedDate = "2026年12月12日";
+export const consultationCheckedDate = "2026年12月";
 
 /** 政策カテゴリ（policyCategories.ts の表記と一致させる）ごとの公式相談窓口 */
 export const consultationWindowsByCategory: Record<string, ConsultationWindow[]> = {
