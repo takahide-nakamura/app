@@ -270,6 +270,19 @@ section {
   color: var(--color-text);
 }
 
+/* 紺色ボタン（政策カードの「詳しく見る」用） */
+.btn-party {
+  background: var(--color-party-primary);
+  color: var(--color-text-inverse);
+  border-color: var(--color-party-primary);
+}
+
+.btn-party:hover {
+  background: var(--color-party-primary-hover);
+  border-color: var(--color-party-primary-hover);
+  color: var(--color-text-inverse);
+}
+
 .btn-secondary {
   /* 枠線は border ではなく内側シャドウで描く。
      ピル型＋border だと表示倍率によって下辺だけ消える描画問題が起きるため */
