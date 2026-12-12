@@ -1,0 +1,76 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import ConsultationWindows from "../components/ConsultationWindows.astro";
+import { policyCategories } from "../data/policyCategories";
+import { consultationCheckedDate } from "../data/consultationWindows";
+
+const title = "困ったら、まずここへ｜高槻市の相談窓口｜中村たかひで";
+const description =
+  "介護・子育て・暮らし・防災で困ったときに、まず相談できる高槻市などの公式窓口を分野ごとにまとめました。電話番号と公式ページへのリンク付きです。";
+---
+
+<Layout title={title} description={description}>
+  <Header />
+
+  <main id="main-content" tabindex="-1">
+    <section class="consultation-intro">
+      <div class="container">
+        <h1>困ったら、まずここへ</h1>
+        <p>
+          介護のこと、子育てのこと、暮らしの困りごと、災害への備え。
+          「どこに相談すればいいか分からない」ときに、まず連絡できる
+          <strong>高槻市などの公式窓口</strong>を分野ごとにまとめました。
+        </p>
+        <p>
+          ここに載せているのは公式窓口への案内です。制度の詳しい内容や申請方法は、
+          各窓口の公式ページでご確認ください。このページからの相談受付は行っていません。
+        </p>
+      </div>
+    </section>
+
+    {policyCategories.map((category) => (
+      <ConsultationWindows category={category} heading={category} minimal />
+    ))}
+
+    <ConsultationWindows heading="どこに相談すればいいか分からないとき" minimal />
+
+    <section class="consultation-outro">
+      <div class="container">
+        <p>
+          窓口情報は{consultationCheckedDate}に公式ページで確認したものです。
+          電話番号や受付時間は変更されている場合がありますので、公式ページでもご確認ください。
+        </p>
+        <p>
+          窓口に相談しても解決しなかったこと、制度の壁にぶつかったことがあれば、
+          このサイトの「市民の声」やお問い合わせから教えてください。政策づくりの材料にします。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+.consultation-intro {
+  padding: clamp(2.5rem, 6vw, 4rem) 0 0.5rem;
+}
+.consultation-intro h1 {
+  margin-bottom: 1rem;
+}
+.consultation-intro p {
+  max-width: 760px;
+  line-height: 1.9;
+  color: var(--color-text-muted);
+}
+.consultation-outro {
+  padding: clamp(2rem, 5vw, 3rem) 0;
+}
+.consultation-outro p {
+  max-width: 760px;
+  line-height: 1.9;
+  color: var(--color-text-muted);
+}
+</style>

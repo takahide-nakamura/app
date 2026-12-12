@@ -54,6 +54,18 @@ const featuredTopPolicies = featuredPolicyIds
 
     <TroubleEntry />
 
+    <section class="consultation-banner" aria-labelledby="consultation-banner-heading">
+      <div class="container consultation-banner-inner">
+        <div>
+          <h2 id="consultation-banner-heading">今、困っている方へ</h2>
+          <p>介護・子育て・暮らし・防災の相談先を、公式窓口へのリンクと電話番号でまとめました。</p>
+        </div>
+        <a class="consultation-banner-link" href={`${base}consultation/`}>
+          相談窓口を見る<span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
     <AboutSite />
 
     {featuredTopPolicies.length > 0 && (
@@ -147,6 +159,46 @@ main {
 
 .featured-more a:hover {
   border-bottom-color: var(--color-party-primary);
+  text-decoration: none;
+}
+
+/* 相談窓口への入口バナー */
+.consultation-banner {
+  padding: clamp(1.75rem, 4vw, 2.5rem) 0;
+  background: var(--color-party-primary-subtle);
+  border-top: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+.consultation-banner-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+.consultation-banner h2 {
+  margin-bottom: 0.4rem;
+  font-size: clamp(1.25rem, 3vw, 1.6rem);
+}
+.consultation-banner p {
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.8;
+}
+.consultation-banner-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--color-party-primary);
+  color: var(--color-text-inverse);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 0.8rem 1.6rem;
+  white-space: nowrap;
+}
+.consultation-banner-link:hover {
+  background: var(--color-party-primary-hover);
   text-decoration: none;
 }
 </style>

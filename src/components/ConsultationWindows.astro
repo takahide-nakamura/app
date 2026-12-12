@@ -1,0 +1,163 @@
+---
+import { getBaseUrl } from "../lib/siteUrl";
+import {
+  consultationWindowsByCategory,
+  generalConsultationWindows,
+  consultationCheckedDate,
+  type ConsultationWindow,
+} from "../data/consultationWindows";
+
+interface Props {
+  /** 政策カテゴリ（例: "🏥 医療・介護"）。指定時はその分野の窓口のみ表示 */
+  category?: string;
+  /** 見出し文言 */
+  heading?: string;
+  /** 相談窓口ページで分野ごとに並べる場合、導入文と注記を省略する */
+  minimal?: boolean;
+}
+
+const { category, heading = "困ったら、まずここへ", minimal = false } = Astro.props;
+const base = getBaseUrl();
+
+const windows: ConsultationWindow[] = category
+  ? (consultationWindowsByCategory[category] ?? [])
+  : generalConsultationWindows;
+
+const anchorMap: Record<string, string> = {
+  "🏥 医療・介護": "medical-care",
+  "👨‍👩‍👧 子育て": "childcare",
+  "🏙️ 暮らし": "living",
+  "🛡️ 防災": "disaster-prevention",
+};
+const headingId = `consultation-${category ? (anchorMap[category] ?? "category") : "general"}`;
+---
+
+{windows.length > 0 && (
+  <section class="consultation-windows" aria-labelledby={headingId}>
+    <div class="container">
+      <h2 id={headingId}>{heading}</h2>
+      {!minimal && (
+        <p class="consultation-lead">
+          今すぐ困っている方は、高槻市などの公式窓口に直接ご相談ください。
+          制度の詳しい内容や申請方法は、各窓口の公式ページでご確認ください。
+        </p>
+      )}
+      <ul class="consultation-list">
+        {windows.map((w) => (
+          <li class="consultation-item">
+            <div class="consultation-main">
+              <a
+                class="consultation-name"
+                href={w.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {w.name}
+                <span class="consultation-external" aria-hidden="true">↗</span>
+              </a>
+              <p class="consultation-note">{w.note}</p>
+            </div>
+            {w.phone && (
+              <a class="consultation-phone" href={`tel:${w.phone.replace(/-/g, "").replace(/#/g, "%23")}`}>
+                {w.phone}
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+      {!minimal && (
+        <p class="consultation-foot">
+          {category && (
+            <>
+              <a href={`${base}consultation/`}>他の分野の相談窓口も見る</a>
+              <span aria-hidden="true">｜</span>
+            </>
+          )}
+          <span>窓口情報は{consultationCheckedDate}に公式ページで確認したものです。変更されている場合があります。</span>
+        </p>
+      )}
+    </div>
+  </section>
+)}
+
+<style>
+.consultation-windows {
+  padding: clamp(2rem, 5vw, 3rem) 0;
+  background: var(--color-background-subtle);
+  border-top: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+.consultation-windows h2 {
+  margin-bottom: 0.75rem;
+}
+.consultation-lead {
+  color: var(--color-text-muted);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  max-width: 720px;
+}
+.consultation-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.consultation-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}
+.consultation-main {
+  min-width: min(100%, 320px);
+  flex: 1;
+}
+.consultation-name {
+  font-weight: 700;
+  color: var(--color-party-primary);
+  text-decoration: none;
+}
+.consultation-name:hover {
+  text-decoration: underline;
+}
+.consultation-external {
+  font-size: 0.85em;
+  margin-left: 0.25rem;
+}
+.consultation-note {
+  margin: 0.25rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.consultation-phone {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-text);
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+}
+.consultation-phone:hover {
+  border-color: var(--color-party-primary);
+  color: var(--color-party-primary);
+}
+.consultation-foot {
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--color-text-subtle);
+  line-height: 1.7;
+}
+.consultation-foot a {
+  color: var(--color-party-primary);
+  font-weight: 700;
+}
+</style>

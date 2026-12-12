@@ -13,6 +13,7 @@ import ProposalList from "../../components/policy/ProposalList.astro";
 import YouTubeLink from "../../components/policy/YouTubeLink.astro";
 import KeyPoints from "../../components/policy/KeyPoints.astro";
 import ShareButtons from "../../components/ShareButtons.astro";
+import ConsultationWindows from "../../components/ConsultationWindows.astro";
 import { getBaseUrl } from "../../lib/siteUrl";
 import { isFeaturedPolicy } from "../../data/featuredPolicies";
 import {
@@ -274,6 +275,9 @@ export async function getStaticPaths() {
 
     {/* 参考資料 ※概要版では表示しない */}
     {showDetail && <ReferenceList sources={references} />}
+
+    {/* 公式相談窓口への案内（概要版でも表示） */}
+    <ConsultationWindows category={data.category as string} />
 
     <nav class="policy-footer-nav" aria-label="関連する政策と政策一覧への案内">
       {relatedPolicies.length > 0 && (
