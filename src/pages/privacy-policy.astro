@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { SITE_NAME } from '../data/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getEntry, render } from 'astro:content';
@@ -13,7 +14,7 @@ const { Content } = await render(entry);
 ---
 
 <Layout
-  title={`${entry.data.title}｜もっと住みやすい高槻へ`}
+  title={`${entry.data.title}｜${SITE_NAME}`}
   description="「もっと住みやすい高槻へ」のプライバシーポリシーです。個人情報の取り扱い、利用目的、安全管理措置等について記載しています。"
 >
   <Header />

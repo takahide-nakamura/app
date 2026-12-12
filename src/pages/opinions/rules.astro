@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { SITE_NAME } from '../../data/site';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import OpinionSubmission from '../../components/OpinionSubmission.astro';
@@ -14,7 +15,7 @@ const { Content } = await render(entry);
 ---
 
 <Layout
-  title={`${entry.data.title}｜もっと住みやすい高槻へ`}
+  title={`${entry.data.title}｜${SITE_NAME}`}
   description="市民の声をどのように受け付け、整理し、政策につなげ、公開するかを定めた運用ルールです。"
 >
   <Header />

@@ -1,5 +1,6 @@
 ---
 import { getCollection, getEntries, render } from 'astro:content';
+import { SITE_NAME } from '../../data/site';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -29,7 +30,7 @@ const resolveImage = (src: string) =>
 ---
 
 <Layout
-  title={`${activity.data.title}｜活動｜もっと住みやすい高槻へ`}
+  title={`${activity.data.title}｜活動｜${SITE_NAME}`}
   description={activity.data.summary}
 >
   <Header />

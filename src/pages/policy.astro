@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { SITE_NAME } from '../data/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import PolicyCard from '../components/PolicyCard.astro';
@@ -112,7 +113,7 @@ const groupedPolicies = policyCategories.map((cat) => {
 ---
 
 <Layout
-  title="政策｜もっと住みやすい高槻へ"
+  title={`政策｜${SITE_NAME}`}
   description="医療・介護・子育て・まちづくりなど、高槻市をもっと住みやすくするための政策を、公開データと現場経験をもとに提案しています。"
 >
   <Header />

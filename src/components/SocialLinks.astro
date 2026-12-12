@@ -4,10 +4,9 @@ import { getBaseUrl } from "../lib/siteUrl";
 
 interface Props {
   compact?: boolean;
-  descriptions?: Partial<Record<"youtube" | "x" | "threads" | "instagram" | "note" | "line", string>>;
 }
 
-const { compact = false, descriptions } = Astro.props;
+const { compact = false } = Astro.props;
 const base = getBaseUrl();
 ---
 
@@ -29,7 +28,7 @@ const base = getBaseUrl();
             alt=""
             aria-hidden="true"
           />
-        ) : descriptions ? (
+        ) : socials.youtube.description ? (
           <span class="social-main">
             <img
               class="social-icon"
@@ -39,8 +38,8 @@ const base = getBaseUrl();
             />
             <span class="social-text">
               <span class="social-name">{socials.youtube.name}</span>
-              {descriptions.youtube && (
-                <span class="social-desc">{descriptions.youtube}</span>
+              {socials.youtube.description && (
+                <span class="social-desc">{socials.youtube.description}</span>
               )}
             </span>
           </span>
@@ -65,7 +64,7 @@ const base = getBaseUrl();
             alt=""
             aria-hidden="true"
           />
-        ) : descriptions ? (
+        ) : socials.youtube.description ? (
           <span class="social-main">
             <img
               class="social-icon"
@@ -75,8 +74,8 @@ const base = getBaseUrl();
             />
             <span class="social-text">
               <span class="social-name">{socials.x.name}</span>
-              {descriptions.x && (
-                <span class="social-desc">{descriptions.x}</span>
+              {socials.x.description && (
+                <span class="social-desc">{socials.x.description}</span>
               )}
             </span>
           </span>
@@ -101,7 +100,7 @@ const base = getBaseUrl();
             alt=""
             aria-hidden="true"
           />
-        ) : descriptions ? (
+        ) : socials.youtube.description ? (
           <span class="social-main">
             <img
               class="social-icon"
@@ -111,8 +110,8 @@ const base = getBaseUrl();
             />
             <span class="social-text">
               <span class="social-name">{socials.threads.name}</span>
-              {descriptions.threads && (
-                <span class="social-desc">{descriptions.threads}</span>
+              {socials.threads.description && (
+                <span class="social-desc">{socials.threads.description}</span>
               )}
             </span>
           </span>
@@ -137,7 +136,7 @@ const base = getBaseUrl();
             alt=""
             aria-hidden="true"
           />
-        ) : descriptions ? (
+        ) : socials.youtube.description ? (
           <span class="social-main">
             <img
               class="social-icon"
@@ -147,8 +146,8 @@ const base = getBaseUrl();
             />
             <span class="social-text">
               <span class="social-name">{socials.instagram.name}</span>
-              {descriptions.instagram && (
-                <span class="social-desc">{descriptions.instagram}</span>
+              {socials.instagram.description && (
+                <span class="social-desc">{socials.instagram.description}</span>
               )}
             </span>
           </span>
@@ -173,7 +172,7 @@ const base = getBaseUrl();
             alt=""
             aria-hidden="true"
           />
-        ) : descriptions ? (
+        ) : socials.youtube.description ? (
           <span class="social-main">
             <img
               class="social-icon"
@@ -183,8 +182,8 @@ const base = getBaseUrl();
             />
             <span class="social-text">
               <span class="social-name">{socials.note.name}</span>
-              {descriptions.note && (
-                <span class="social-desc">{descriptions.note}</span>
+              {socials.note.description && (
+                <span class="social-desc">{socials.note.description}</span>
               )}
             </span>
           </span>
@@ -209,7 +208,7 @@ const base = getBaseUrl();
             alt=""
             aria-hidden="true"
           />
-        ) : descriptions ? (
+        ) : socials.youtube.description ? (
           <span class="social-main">
             <img
               class="social-icon"
@@ -219,8 +218,8 @@ const base = getBaseUrl();
             />
             <span class="social-text">
               <span class="social-name">{socials.line.name}</span>
-              {descriptions.line && (
-                <span class="social-desc">{descriptions.line}</span>
+              {socials.line.description && (
+                <span class="social-desc">{socials.line.description}</span>
               )}
             </span>
           </span>

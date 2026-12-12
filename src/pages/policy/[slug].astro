@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { SITE_NAME } from '../../data/site';
 import { getPolicy } from "../../lib/getPolicy";
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
@@ -66,7 +67,7 @@ export async function getStaticPaths() {
 ---
 
 <Layout
-  title={`${data.title || '政策詳細'}｜もっと住みやすい高槻へ`}
+  title={`${data.title || '政策詳細'}｜${SITE_NAME}`}
   description={data.description || ''}
   policyCategory={data.category}
 >

@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { SITE_NAME } from '../data/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getCollection } from 'astro:content';
@@ -147,7 +148,7 @@ try {
 ---
 
 <Layout
-  title="市民の声・対応状況｜もっと住みやすい高槻へ"
+  title={`市民の声・対応状況｜${SITE_NAME}`}
   description="皆様から寄せられたお困りごとやご意見と、それに対する取り組みの対応状況を公開しています。"
 >
 

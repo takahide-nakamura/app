@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { SITE_NAME } from '../data/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { politicalAffiliation } from '../data/politicalAffiliation';
@@ -31,7 +32,7 @@ const initialAge = getAge(profile.birthDate);
 ---
 
 <Layout
-     title="中村たかひで｜プロフィール・経歴｜もっと住みやすい高槻へ"
+     title={`中村たかひで｜プロフィール・経歴｜${SITE_NAME}`}
      description="中村たかひで（本名：中村崇秀）の公式プロフィール。国民民主党 高槻市議会議員選挙 公認内定予定候補者。高槻市で活動する理学療法士として、医療・介護の現場経験や政策への考え方、活動の背景を紹介します。"
     >
   <Header />

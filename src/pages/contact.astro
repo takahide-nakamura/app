@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { SITE_NAME } from '../data/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SocialLinks from '../components/SocialLinks.astro';
@@ -9,7 +10,7 @@ const base = getBaseUrl();
 ---
 
 <Layout
-  title="お問い合わせ・市民の声｜もっと住みやすい高槻へ"
+  title={`お問い合わせ・市民の声｜${SITE_NAME}`}
   description="サイトや活動についてのお問い合わせ、高槻市の暮らし・地域・市政についてのご意見をお寄せいただけます。"
 >
   <Header />
@@ -76,16 +77,7 @@ const base = getBaseUrl();
         活動の様子や政策、暮らしに役立つ情報を、各SNSと公式LINEでも発信しています。
       </p>
 
-      <SocialLinks
-        descriptions={{
-          youtube: "制度や補助金のことを、動画で簡潔に説明します",
-          x: "毎日の活動の様子をお知らせします",
-          threads: "活動の様子や、政策・思いについて発信します",
-          instagram: "高槻のイベントや歴史、お店のことを紹介します",
-          note: "暮らしに役立つ情報や政策を紹介します",
-          line: "友だち追加で、活動情報やお知らせをお届けします",
-        }}
-      />
+      <SocialLinks />
     </section>
 
   </main>
