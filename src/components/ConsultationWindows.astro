@@ -16,7 +16,7 @@ interface Props {
   minimal?: boolean;
 }
 
-const { category, heading = "困ったら、まずここへ", minimal = false } = Astro.props;
+const { category, heading = "困ったら、まず市の窓口へ", minimal = false } = Astro.props;
 const base = getBaseUrl();
 
 const windows: ConsultationWindow[] = category
@@ -69,7 +69,7 @@ const headingId = `consultation-${category ? (anchorMap[category] ?? "category")
         <p class="consultation-foot">
           {category && (
             <>
-              <a href={`${base}consultation/`}>他の分野の相談窓口も見る</a>
+              <a href={`${base}consultation/`}>他の分野の市の相談窓口も見る</a>
               <span aria-hidden="true">｜</span>
             </>
           )}
