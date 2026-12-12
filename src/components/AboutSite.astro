@@ -1,8 +1,3 @@
----
-import { getBaseUrl } from "../lib/siteUrl";
-
-const base = getBaseUrl();
----
 
 <section class="about-site container">
   <h2>このサイトについて</h2>
@@ -16,10 +11,6 @@ const base = getBaseUrl();
   <p>
     このサイトでは、公開資料やデータをもとに高槻市の課題を整理し、改善策を政策として提案しています。
     市民の皆さまとの対話を重ねながら、考えたことや実際の活動も公開していきます。
-  </p>
-
-  <p class="about-link">
-    <a href={`${base}profile/`}>中村たかひでのプロフィールを見る<span aria-hidden="true">→</span></a>
   </p>
 
   <p class="note">
@@ -51,29 +42,6 @@ const base = getBaseUrl();
   color: var(--color-party-primary);
   font-weight: 800;
 }
-.about-link {
-  margin-top: 1.5rem;
-  text-align: center;
-}
-
-.about-link a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--color-party-primary);
-  font-weight: 700;
-  text-decoration: none;
-  border-bottom: 2px solid transparent;
-  padding-bottom: 0.15rem;
-  transition: border-color 0.2s ease;
-}
-
-.about-link a:hover {
-  border-bottom-color: var(--color-party-primary);
-  text-decoration: none;
-}
-
-
 .note {
   text-align: center;
   font-size: var(--text-sm);
