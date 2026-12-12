@@ -18,6 +18,7 @@ const formId = `opinion-form-${Math.random().toString(36).slice(2)}`;
     rel="noopener noreferrer"
     aria-disabled="true"
     tabindex="-1"
+    onclick="gtag('event', 'click_opinion_form', { link_location: 'opinion_rules', destination: 'opinion_form', destination_type: 'form' })"
   >
     ご意見・困りごとを送る（Googleフォーム）
   </a>

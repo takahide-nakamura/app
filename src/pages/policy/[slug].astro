@@ -67,7 +67,7 @@ export async function getStaticPaths() {
 ---
 
 <Layout
-  title={`${data.title || '政策詳細'}｜${SITE_NAME}`}
+  title={`${data.title || '政策詳細'}｜高槻市の政策｜中村たかひで｜${SITE_NAME}`}
   description={data.description || ''}
   policyCategory={data.category}
 >
@@ -131,6 +131,15 @@ export async function getStaticPaths() {
       <p class="policy-conclusion"><InlineText text={data.conclusion} /></p>
     )}
 
+    <script is:inline define:vars={{ policySlug: slug, policyCategory: data.category }}>
+      if (typeof gtag === 'function') {
+        gtag('event', 'view_policy', {
+          policy_slug: policySlug,
+          policy_category: policyCategory,
+          page_path: window.location.pathname,
+        });
+      }
+    </script>
     <ShareButtons title={data.title} url={`https://takahide-nakamura.github.io/app/policy/${slug}/`} />
 
     {/* ① 問題提起 */}
@@ -227,7 +236,7 @@ export async function getStaticPaths() {
           <a
             href={`${base}opinions/rules/`}
             class="btn btn-primary"
-            onclick="gtag('event', 'click_opinion_form', { link_location: 'policy_summary' })"
+            onclick="gtag('event', 'click_opinion_rules', { link_location: 'policy_summary', destination: 'opinion_rules', destination_type: 'page' })"
           >
             暮らしの声を送る
           </a>

@@ -6,6 +6,7 @@ import { getCanonicalUrl } from "../lib/siteUrl";
 const site = Astro.site ?? Astro.url;
 const websiteURL = getCanonicalUrl("/", site);
 const profileURL = getCanonicalUrl("profile/", site);
+const profileImageURL = getCanonicalUrl("images/profile/nakamura-takahide.jpg", site);
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -16,13 +17,23 @@ const jsonLd = {
       "url": websiteURL,
       "name": "もっと住みやすい高槻へ",
       "description": "高槻市の政策・活動・根拠を公開し、市民との対話につなげる情報プラットフォームです。",
-      "inLanguage": "ja"
+      "inLanguage": "ja",
+      "publisher": { "@id": `${profileURL}#person` }
     },
     {
       "@type": "Person",
       "@id": `${profileURL}#person`,
       "name": "中村たかひで",
-      "alternateName": "中村崇秀",
+      "alternateName": ["中村崇秀", "なかむら たかひで"],
+      "image": profileImageURL,
+      "homeLocation": {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "addressRegion": "大阪府",
+          "addressLocality": "高槻市"
+        }
+      },
       "jobTitle": politicalAffiliation.enabled ? politicalAffiliation.role : undefined,
       "url": profileURL,
       "affiliation": politicalAffiliation.enabled ? {
@@ -36,6 +47,7 @@ const jsonLd = {
         socials.threads.url,
         socials.instagram.url,
         socials.note.url,
+        socials.line.url,
       ]
     }
   ]

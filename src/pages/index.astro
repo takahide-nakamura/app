@@ -37,6 +37,7 @@ const featuredTopPolicies = featuredPolicyIds
       summary: (data.description as string) || '',
       tags: baseTags,
       href: `policy/${cleanId}/`,
+      category: data.category as string,
       available: import.meta.env.PROD ? !data.draft : true,
     };
   });
@@ -81,6 +82,7 @@ const featuredTopPolicies = featuredPolicyIds
                 summary={policy.summary}
                 tags={policy.tags}
                 href={policy.href}
+                category={policy.category}
                 available={policy.available}
               />
             ))}

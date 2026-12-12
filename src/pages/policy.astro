@@ -113,7 +113,7 @@ const groupedPolicies = policyCategories.map((cat) => {
 ---
 
 <Layout
-  title={`政策｜${SITE_NAME}`}
+  title={`高槻市の政策｜中村たかひで｜${SITE_NAME}`}
   description="医療・介護・子育て・まちづくりなど、高槻市をもっと住みやすくするための政策を、公開データと現場経験をもとに提案しています。"
 >
   <Header />
@@ -143,6 +143,7 @@ const groupedPolicies = policyCategories.map((cat) => {
               summary={policy.summary}
               tags={policy.tags}
               href={policy.href}
+              category={policy.category}
               available={policy.available}
             />
           ))}
@@ -227,6 +228,7 @@ const groupedPolicies = policyCategories.map((cat) => {
                       summary={policy.summary}
                       tags={policy.tags}
                       href={policy.href}
+                      category={policy.category}
                       available={policy.available}
                       badge={!import.meta.env.PROD && policy.isDraft ? "下書き" : undefined}
                     />

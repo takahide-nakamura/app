@@ -33,13 +33,13 @@ import { politicalAffiliation } from "../data/politicalAffiliation";
       <a href={`${base}consultation/`}>市の相談窓口</a>
       <a
         href={`${base}contact/`}
-        onclick="gtag('event', 'click_contact', { link_location: 'footer' })"
+        onclick="gtag('event', 'click_contact_page', { link_location: 'footer', destination: 'contact', destination_type: 'page' })"
       >
         お問い合わせ
       </a>
     </nav>
 
-    <SocialLinks compact />
+    <SocialLinks compact location="footer" />
 
     <nav class="legal-nav" aria-label="サイト情報">
       <a href={`${base}privacy-policy/`}>プライバシーポリシー</a>

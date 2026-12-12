@@ -4,9 +4,10 @@ import { getBaseUrl } from "../lib/siteUrl";
 
 interface Props {
   compact?: boolean;
+  location?: string;
 }
 
-const { compact = false } = Astro.props;
+const { compact = false, location = "unknown" } = Astro.props;
 const base = getBaseUrl();
 ---
 
@@ -17,6 +18,7 @@ const base = getBaseUrl();
   {socials.youtube.url && (
     <a
       href={socials.youtube.url}
+      onclick={`gtag('event', 'click_social', { link_location: '${location}', destination: 'youtube', destination_type: 'social' })`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={socials.youtube.name}
@@ -53,6 +55,7 @@ const base = getBaseUrl();
   {socials.x.url && (
     <a
       href={socials.x.url}
+      onclick={`gtag('event', 'click_social', { link_location: '${location}', destination: 'x', destination_type: 'social' })`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={socials.x.name}
@@ -89,6 +92,7 @@ const base = getBaseUrl();
     {socials.threads.url && (
     <a
       href={socials.threads.url}
+      onclick={`gtag('event', 'click_social', { link_location: '${location}', destination: 'threads', destination_type: 'social' })`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={socials.threads.name}
@@ -125,6 +129,7 @@ const base = getBaseUrl();
   {socials.instagram.url && (
     <a
       href={socials.instagram.url}
+      onclick={`gtag('event', 'click_social', { link_location: '${location}', destination: 'instagram', destination_type: 'social' })`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={socials.instagram.name}
@@ -161,6 +166,7 @@ const base = getBaseUrl();
   {socials.note.url && (
     <a
       href={socials.note.url}
+      onclick={`gtag('event', 'click_social', { link_location: '${location}', destination: 'note', destination_type: 'social' })`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={socials.note.name}
@@ -197,6 +203,7 @@ const base = getBaseUrl();
   {socials.line.url && (
     <a
       href={socials.line.url}
+      onclick={`gtag('event', 'click_line', { link_location: '${location}', destination: 'line', destination_type: 'line' })`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={socials.line.name}

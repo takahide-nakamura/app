@@ -10,6 +10,7 @@ interface Props {
   href:string;
   available:boolean;
   badge?:string;
+  category?:string;
 }
 
 const {
@@ -18,7 +19,8 @@ const {
   tags,
   href,
   available,
-  badge
+  badge,
+  category
 } = Astro.props;
 
 // tagsが配列であることを保証
@@ -26,13 +28,15 @@ const safeTags = Array.isArray(tags) ? tags : [];
 
 // リンク先URLはここで組み立てる（属性内に複雑な式を書かない）
 const url = `${base}${href.replace(/^\//, "")}`;
+const policySlug = href.replace(/^\/?policy\//, "").replace(/\/$/, "");
+const clickPolicyEvent = `gtag('event', 'click_policy', { link_location: 'policy_card', destination: 'policy', destination_type: 'policy', policy_slug: '${policySlug}', policy_category: '${category ?? ""}' })`;
 ---
 
 <article class="policy-card">
   {badge && <p class="draft-badge">{badge}</p>}
   <h3>{
     available ? (
-      <a class="card-title-link" href={url}>{title}</a>
+      <a class="card-title-link" href={url} onclick={clickPolicyEvent}>{title}</a>
     ) : (
       title
     )
@@ -55,7 +59,7 @@ const url = `${base}${href.replace(/^\//, "")}`;
   <p class="more">
     {
       available ? (
-        <a href={url} class="btn btn-party" aria-label={`「${title}」を詳しく見る`}>
+        <a href={url} class="btn btn-party" onclick={clickPolicyEvent} aria-label={`「${title}」を詳しく見る`}>
           詳しく見る
         </a>
       ) : (

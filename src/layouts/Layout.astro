@@ -69,9 +69,23 @@ const gaPolicyCategory = policyCategory ?? 'その他';
       const policyCategory =
         document.documentElement.dataset.policyCategory || 'その他';
 
-      gtag('config', 'G-VYLNP39YPT', {
-        policy_category: policyCategory
-      });
+      // 内部アクセス識別：?internal=1 で保存、?internal=0 で解除
+      let isInternal = false;
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('internal') === '1') {
+          localStorage.setItem('internal-traffic', '1');
+        } else if (params.get('internal') === '0') {
+          localStorage.removeItem('internal-traffic');
+        }
+        isInternal = localStorage.getItem('internal-traffic') === '1';
+      } catch (e) {}
+
+      const gaConfig = { policy_category: policyCategory };
+      if (isInternal) {
+        gaConfig.traffic_type = 'internal';
+      }
+      gtag('config', 'G-VYLNP39YPT', gaConfig);
     </script>
 
     <!-- JSON-LD 構造化データ -->
