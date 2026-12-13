@@ -58,7 +58,6 @@ const featuredTopPolicies = featuredPolicyIds
       <div class="container consultation-banner-inner">
         <div>
           <h2 id="consultation-banner-heading">今、困っている方へ</h2>
-          <p>介護・子育て・暮らし・防災の相談先を、高槻市の公式窓口へのリンクと電話番号でまとめました。</p>
         </div>
         <a class="consultation-banner-link" href={`${base}consultation/`}>
           市の相談窓口を見る<span aria-hidden="true">→</span>
@@ -72,9 +71,6 @@ const featuredTopPolicies = featuredPolicyIds
       <section class="featured-policies-top" aria-labelledby="featured-policies-top-heading">
         <div class="container">
           <h2 id="featured-policies-top-heading" class="section-title">まず読んでほしい政策</h2>
-          <p class="section-lead">
-            3つの柱から1件ずつ選んだ、重点政策です。
-          </p>
           <div class="policies-grid featured-grid">
             {featuredTopPolicies.map((policy) => (
               <PolicyCard
