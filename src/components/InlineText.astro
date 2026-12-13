@@ -3,9 +3,12 @@ import { glossary } from "../data/glossary";
 
 interface Props {
   text: string;
+  /** 太字を表示する上限（段落ごと）。要点では0を指定して太字なしにする */
+  maxBold?: number;
 }
-const { text } = Astro.props;
+const { text, maxBold = 1 } = Astro.props;
 // **太字** を解釈し、専門用語には言い換えの注釈を付ける。本文の文言は変えない。
+// 太字が多すぎると読まれないため、表示は段落ごとに最初の1か所までにする。
 const boldParts = text.split(/\*\*(.+?)\*\*/g);
 const terms = Object.keys(glossary).sort((a, b) => b.length - a.length);
 const seen = new Set<string>();
@@ -13,9 +16,10 @@ const seen = new Set<string>();
 type Segment = { text: string; bold: boolean; definition?: string };
 const segments: Segment[] = [];
 
+let boldCount = 0;
 for (let i = 0; i < boldParts.length; i++) {
   const part = boldParts[i];
-  const bold = i % 2 === 1;
+  const bold = i % 2 === 1 && boldCount++ < maxBold;
   let rest = part;
   while (rest.length > 0) {
     let bestTerm = "";

@@ -30,7 +30,7 @@ const points =
     <p class="keypoints-label">要点</p>
     <ul>
       {points.map((point) => (
-        <li><InlineText text={point} /></li>
+        <li><InlineText text={point} maxBold={0} /></li>
       ))}
     </ul>
   </div>
@@ -89,8 +89,4 @@ const points =
 .keypoints.tone-plain {
   background: #fff;
 }
-</style>
-
-<style>
-.keypoints li strong { color: var(--color-party-primary); font-weight: 800; }
 </style>
