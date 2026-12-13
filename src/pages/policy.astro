@@ -110,6 +110,51 @@ const groupedPolicies = policyCategories.map((cat) => {
       )
   };
 });
+
+// 「暮らし」分野は件数が多いため、小見出しで分けて表示する
+const kurashiSubthemes: { name: string; ids: string[] }[] = [
+  {
+    name: "住まい・まち・環境",
+    ids: [
+      "akiya-vacant-houses",
+      "vacant-house-ordinance",
+      "condominium-management-support",
+      "forest-management-and-pollen",
+      "garbage",
+    ],
+  },
+  {
+    name: "交通",
+    ids: ["tonda-railway-crossing", "city-bus-south-frequency"],
+  },
+  {
+    name: "経済・仕事",
+    ids: ["cost-of-living-support", "sme-promotion-ordinance"],
+  },
+  {
+    name: "行政・情報・地域",
+    ids: [
+      "support-access-and-community",
+      "community-new-residents",
+      "foreign-residents-support",
+      "large-cultural-project-verification",
+    ],
+  },
+];
+
+const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
+  if (!group.categoryName.includes("暮らし")) return null;
+  const assigned = new Set(kurashiSubthemes.flatMap((sub) => sub.ids));
+  const groups = kurashiSubthemes
+    .map((sub) => ({
+      name: sub.name,
+      items: group.items.filter((item) => sub.ids.includes(item.id)),
+    }))
+    .filter((sub) => sub.items.length > 0);
+  const rest = group.items.filter((item) => !assigned.has(item.id));
+  if (rest.length > 0) groups.push({ name: "その他", items: rest });
+  return groups;
+};
 ---
 
 <Layout
@@ -206,6 +251,33 @@ const groupedPolicies = policyCategories.map((cat) => {
           >
             <h2>{group.categoryName}</h2>
 
+            {withSubthemes(group) ? (
+              withSubthemes(group)!.map((sub) => (
+                <div class="subtheme-group">
+                  <h3 class="subtheme-heading">{sub.name}</h3>
+                  <div class="cards-grid">
+                    {sub.items.map((policy) => (
+                      <div
+                        class="policy-item"
+                        data-search={
+                          `${policy.title} ${policy.summary} ${policy.tags.join(" ")}`.toLowerCase()
+                        }
+                      >
+                        <PolicyCard
+                          title={policy.title}
+                          summary={policy.summary}
+                          tags={policy.tags}
+                          href={policy.href}
+                          category={policy.category}
+                          available={policy.available}
+                          badge={!import.meta.env.PROD && policy.isDraft ? "下書き" : undefined}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))
+            ) : (
             <div class="cards-grid">
               {
                 group.items.map((policy) => (
@@ -228,6 +300,7 @@ const groupedPolicies = policyCategories.map((cat) => {
                 ))
               }
             </div>
+            )}
           </section>
         ))
     }
@@ -280,6 +353,13 @@ const groupedPolicies = policyCategories.map((cat) => {
     policyItems.forEach((item) => {
       const shouldShow = matchesQuery(item, query);
       item.hidden = !shouldShow;
+    });
+
+    document.querySelectorAll('.subtheme-group').forEach((sub) => {
+      const hasVisible = Array.from(sub.querySelectorAll('.policy-item')).some(
+        (item) => !item.hidden
+      );
+      sub.hidden = !hasVisible;
     });
 
     categorySections.forEach((section) => {
@@ -339,6 +419,18 @@ const groupedPolicies = policyCategories.map((cat) => {
 .policy-page {
   padding-top: 2rem;
   padding-bottom: 3rem;
+}
+
+.subtheme-group {
+  margin-bottom: 1.5rem;
+}
+
+.subtheme-heading {
+  margin: 1.25rem 0 0.75rem;
+  font-size: var(--text-lg);
+  color: var(--color-party-primary);
+  border-left: 4px solid var(--color-party-accent, #f5b500);
+  padding-left: 0.6rem;
 }
 
 .hero {
