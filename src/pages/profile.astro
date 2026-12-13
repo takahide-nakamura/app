@@ -397,8 +397,9 @@ const initialAge = getAge(profile.birthDate);
 }
 @media (max-width: 700px) {
   .profile-page { padding-inline: 1rem; }
-  .profile-hero { grid-template-columns: 1fr; gap: 2rem; align-items: start; }
-  .portrait { order: -1; max-width: 17rem; }
+  .profile-hero { grid-template-columns: 1fr; gap: 1.5rem; align-items: start; }
+  /* スマホでは氏名・肩書きを先に見せ、写真はその後に置く */
+  .portrait { max-width: 15rem; }
   .profile-hero h1 { margin-bottom: 1rem; }
   .profile-list { grid-template-columns: 1fr; }
   .profile-list div { grid-template-columns: 6rem minmax(0, 1fr); }

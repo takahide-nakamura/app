@@ -636,7 +636,23 @@ const groupedPolicies = policyCategories.map((cat) => {
   }
 
   .hero {
-    margin-bottom: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  /* スマホでは導入を圧縮し、政策カードを早く見せる */
+  .hero h1 {
+    margin: 0.5rem 0;
+  }
+  .hero p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin: 0.4rem 0;
+  }
+  .featured-policies h2 {
+    font-size: var(--text-xl);
+  }
+  .featured-lead {
+    margin-bottom: 0.75rem;
+    line-height: 1.7;
   }
 }
 </style>
