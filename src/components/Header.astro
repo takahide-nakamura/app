@@ -248,7 +248,13 @@ import { politicalAffiliation } from "../data/politicalAffiliation";
   }
 
   .brand-group {
-    align-items: center;
+    /* スマホでは氏名・肩書とサイト名を1行に並べ、ヘッダーを圧縮する */
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    column-gap: 0.6rem;
+    row-gap: 0.1rem;
     text-align: center;
     width: 100%;
     min-width: 0;
@@ -273,8 +279,9 @@ import { politicalAffiliation } from "../data/politicalAffiliation";
   }
 
   .global-nav a {
-    padding: 0.45rem 0.5rem;
-    font-size: 0.92rem;
+    /* タップ領域は高さ44px程度を確保する */
+    padding: 0.65rem 0.55rem;
+    font-size: 0.95rem;
   }
 
   .header-right-group {
