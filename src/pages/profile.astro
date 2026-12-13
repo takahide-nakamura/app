@@ -41,7 +41,6 @@ const initialAge = getAge(profile.birthDate);
     <!-- ========================= Hero ========================== -->
     <section class="profile-hero" aria-labelledby="profile-heading">
       <div class="hero-copy">
-        <p class="eyebrow">プロフィール</p>
         <h1 id="profile-heading">{profile.name}</h1>
         {politicalAffiliation.enabled && (
           <p class="affiliation-line">{politicalAffiliation.displayName}</p>
@@ -49,12 +48,6 @@ const initialAge = getAge(profile.birthDate);
         {politicalAffiliation.enabled && (
           <p class="election-line">{politicalAffiliation.candidateDisplayName}</p>
         )}
-        <p class="lead">高槻で暮らす一人の市民として、<br />
-          もっと住みやすい高槻へ。
-        </p>
-        <p class="hero-description">
-          理学療法士として、病院から介護、地域・在宅まで現場を経験してきました。その経験を土台に、高槻の暮らしと市政について調べ、考え、政策として公開しています。
-        </p>
         <p class="hero-motive">
           本人や家族の努力だけではどうしようもないことを、仕組みから変えたい。それが、私が政治を志した理由です。
         </p>
@@ -89,7 +82,6 @@ const initialAge = getAge(profile.birthDate);
 
 <!-- ========================= Why Takatsuki ========================== -->
     <section class="profile-section" aria-labelledby="why-takatsuki-heading">
-      <p class="section-label">暮らしとの接点</p>
       <h2 id="why-takatsuki-heading">なぜ、高槻で活動するのか</h2>
       <div class="reading-column">
         <p>私と高槻とのご縁は、祖父母から始まっています。</p>
@@ -105,10 +97,8 @@ const initialAge = getAge(profile.birthDate);
 
 <!-- ========================= Professional Experience ========================== -->
     <section class="profile-section" aria-labelledby="therapist-heading">
-      <p class="section-label">専門経験</p>
       <h2 id="therapist-heading">理学療法士として見てきたこと</h2>
       <div class="reading-column">
-        <p>理学療法士として、回復期・療養病院で3年、急性期病院で1年、通所リハビリ・デイサービスで3年、訪問リハビリで6年働いてきました。</p>
         <p>病院から介護、地域・在宅まで、人が病気やけがをしてから、その後の生活に戻っていくまでのさまざまな現場を経験してきました。</p>
         <p>そこで感じたのは、医療や介護の力だけでは解決できない問題が、暮らしの中には数多くあるということです。</p>
         <p>必要なサービスがあっても、その存在を知らなければ利用できません。制度があっても、実際の生活の中で使いにくければ、必要な人に届きません。</p>
@@ -119,7 +109,6 @@ const initialAge = getAge(profile.birthDate);
 
 <!-- ========================= Why Municipal Politics ========================== -->
     <section class="profile-section" aria-labelledby="why-municipal-heading">
-      <p class="section-label">市政に向き合う理由</p>
       <h2 id="why-municipal-heading">なぜ、市政なのか</h2>
       <div class="section-with-photo">
         <div class="reading-column">
@@ -142,8 +131,7 @@ const initialAge = getAge(profile.birthDate);
     </section>
 
 <!-- ========================= Vision ========================== --> 
-    <section class="profile-section strengths-section" aria-labelledby="takatsuki-heading" > 
-      <p class="section-label">まちの可能性</p>
+    <section class="profile-section strengths-section" aria-labelledby="takatsuki-heading" >
       <h2 id="takatsuki-heading">目指す高槻</h2>
       <h3>活気のある、住みやすいまち</h3>
       <div class="reading-column">
@@ -157,7 +145,6 @@ const initialAge = getAge(profile.birthDate);
 
 <!-- ========================= Policy Focus ========================== -->
     <section class="profile-section focus-section" aria-labelledby="focus-heading" >
-      <p class="section-label">政策の方向性</p>
       <h2 id="focus-heading">特に取り組みたいこと</h2>
       <div class="focus-list">
         <article class="focus-item">
@@ -180,7 +167,6 @@ const initialAge = getAge(profile.birthDate);
 
 <!-- ========================= Political Approach ========================== -->
     <section class="profile-section approach-section" aria-labelledby="approach-heading">
-      <p class="section-label">判断の方法</p>
       <h2 id="approach-heading">私が大切にする政治</h2>
       <p class="approach-lead">現場の声を聞き、データで考え、解決案を提案し、結果を確かめる。</p>
       <div class="reading-column">
@@ -204,7 +190,6 @@ const initialAge = getAge(profile.birthDate);
 
 <!-- ========================= History ========================== -->
     <section class="profile-section history-section" aria-labelledby="history-heading">
-      <p class="section-label">学びと専門経験</p>
       <h2 id="history-heading">これまでの歩み</h2>
       <div class="history-grid">
         <div>
@@ -232,16 +217,7 @@ const initialAge = getAge(profile.birthDate);
     </section>
 
 <!-- ========================= Current Activity ========================== -->
-    <section class="profile-section activity-section" aria-labelledby="activity-heading">
-      <p class="section-label">公開と対話</p>
-      <h2 id="activity-heading">現在の活動</h2>
-      <div class="activity-flow">
-        <div><strong>調査</strong><span>高槻市・大阪府・国などの公開資料を調査・整理</span></div>
-        <div><strong>政策化</strong><span>現場の意見とデータから課題と解決案を考える</span></div>
-        <div><strong>公開</strong><span>政策や市政に関する情報と、その根拠を発信する</span></div>
-        <div><strong>暮らしの声</strong><span>本サイトで意見を受け取り、政策づくりにつなげる</span></div>
-        <div><strong>改善</strong><span>活動を記録し、必要に応じて政策を見直す</span></div>
-      </div>
+    <section class="profile-section activity-section">
       <div class="activity-photos">
         <figure class="activity-photo">
           <img
