@@ -208,7 +208,7 @@ try {
         <div class="opinions-list">
           {opinions.map(item => (
             <article
-              class="opinion-card"
+              class={`opinion-card${item.status === '対応完了' ? ' is-resolved' : ''}`}
               data-category={item.category}
             >
 
@@ -225,7 +225,7 @@ try {
               <div class="card-tags">
                 <span class={`status-tag status-${item.status}`}>
                   {getStatusIcon(item.status)}
-                  {item.status}
+                  {item.status === '対応完了' ? '解決済み' : item.status}
                 </span>
 
                 <span class="category-tag">
@@ -414,6 +414,24 @@ try {
    background: var(--color-success);
    color: white;
 }
+
+
+  /* 解決済み: 金色の左アクセントと淡い暖色で、主張しすぎず一目で分かる */
+  .opinion-card.is-resolved {
+    border-left: 4px solid var(--color-personal-brand);
+    background: linear-gradient(to right, rgba(208, 166, 50, 0.07), transparent 40%);
+  }
+  .opinion-card.is-resolved .status-tag {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .opinion-card.is-resolved .response-box {
+    border-left-color: var(--color-personal-brand);
+    background: rgba(208, 166, 50, 0.08);
+  }
+  .opinion-card.is-resolved .response-box strong {
+    color: var(--color-personal-brand-hover);
+  }
 
   .category-tag {
     background: var(--color-party-accent);
