@@ -1,0 +1,74 @@
+# もっと住みやすい高槻へ｜中村たかひで 公式サイト
+
+> 国民民主党 高槻市議会議員選挙 公認内定予定候補者・中村たかひで（本名：中村崇秀、なかむら たかひで）の公式サイト。大阪府高槻市の医療・介護・子育て・暮らし・防災の課題を、理学療法士としての現場経験と公開データをもとに調査・分析し、政策と活動を公開しています。
+
+## プロフィール
+
+- 氏名: 中村たかひで（本名：中村崇秀、なかむら たかひで）
+- 肩書: 国民民主党 大阪府連 政策委員（高槻市担当）、国民民主党 高槻市議会議員選挙 公認内定予定候補者
+- 職業・経験: 理学療法士。医療・介護の現場で約13年働いた経験をもとに政策を提案しています
+- 活動地域: 大阪府高槻市
+- キャッチコピー: もっと住みやすい高槻へ
+- プロフィール詳細: https://takahide-nakamura.github.io/app/profile/
+
+## 主要ページ
+
+- [トップページ](https://takahide-nakamura.github.io/app/): サイトの入口。まず読んでほしい政策と困りごとの入口
+- [プロフィール](https://takahide-nakamura.github.io/app/profile/): 経歴、考え方、活動の背景
+- [政策一覧](https://takahide-nakamura.github.io/app/policy/): 公開中の政策の一覧
+- [活動報告](https://takahide-nakamura.github.io/app/activity/): 週ごとの活動記録
+- [暮らしの声](https://takahide-nakamura.github.io/app/opinions/): 市民から寄せられた声と対応状況
+- [高槻市の相談窓口](https://takahide-nakamura.github.io/app/consultation/): 困ったときにまず連絡できる市の公式窓口一覧
+- [お問い合わせ](https://takahide-nakamura.github.io/app/contact/): 問い合わせと暮らしの声の受付
+- [公式リンク集](https://takahide-nakamura.github.io/app/links/): SNSなど公式アカウント一覧
+
+## 政策
+
+### 🏥 医療・介護
+
+- [介護保険手続きの迅速化を求めます](https://takahide-nakamura.github.io/app/policy/care-certification/): 末期がんなど心身の状態が急速に悪化する人が、主治医意見書の準備や認定手続きによって必要な介護サービスから取り残されないよう、申請後の意見書取得、優先的な認定調査、暫定ケアプランの活用などを進めるよう提案します。
+- [書類より、利用者と向き合う時間を。](https://takahide-nakamura.github.io/app/policy/care-welfare-document-burden/): 介護・障がい福祉サービスの現場から書類や行政手続きの負担を聞き取り、高槻市の独自運用や重複提出を点検します。
+- [子どもの完全医療費無償化と受診しやすい小児医療体制の両立を目指します](https://takahide-nakamura.github.io/app/policy/child-medical-expenses-policy/): 子どもの医療費完全無償化を原則維持しながら、感染症流行期の小児科の混雑と待ち時間を減らします。
+- [身寄りのない高齢者が、救急も入院も死後も、ひとりで抱え込まない仕組みを提案します](https://takahide-nakamura.github.io/app/policy/elderly-without-family-support/): 頼れる親族がいない高齢者のために、救急搬送の場面での備え、終活情報の登録、入退院時の支援、死後事務、そして判断能力が低下したときの成年後見へのつなぎを、切れ目なく支える仕組みの整備を提案します
+- [熱中症から高齢者を守る決め手は、自宅のエアコンです。ない世帯の実態を把握し、購入・設置の助成の創設を提案します](https://takahide-nakamura.github.io/app/policy/heatstroke-prevention-elderly/): 高槻市の熱中症による救急搬送は令和6年に約300人と過去最高で、高齢者が約7割を占めます。
+- [保険料がどう決まるのかを、市民に示す。国保・介護の保険料の見える化と検証を提案します](https://takahide-nakamura.github.io/app/policy/insurance-premium-transparency/): 国民健康保険料は、大阪府が算定する標準保険料率で決まり、高槻市議会は料率の数値を議決していません。
+- [定期接種の対象から外れる「谷間」のワクチンに、市の助成を提案します](https://takahide-nakamura.github.io/app/policy/vaccine-subsidy-gaps/): 肺炎は日本人の死因の第5位、帯状疱疹は80歳までに約3人に1人がかかります。
+
+### 👨‍👩‍👧 子育て
+
+- [待機児童ゼロの次へ。利用保留児童の実態を捉え、必要な保育につなぐ](https://takahide-nakamura.github.io/app/policy/childcare-mismatch-resolution/): 高槻市の令和8年4月の待機児童は国基準で0人ですが、利用保留児童は514人です。
+- [子育てで仕事と収入を諦めなくてよい高槻へ](https://takahide-nakamura.github.io/app/policy/childcare-work-support/): 人口減少が進む中、子育てによる不本意な退職や非正規雇用への転換、勤務時間の削減を減らすことを目指します。
+- [授業が成り立たない学級を担任一人に抱え込ませない ― 小学校に生徒指導の専任担当を置く](https://takahide-nakamura.github.io/app/policy/elementary-school-student-guidance/): 高槻市の小学校では、単学級の増加で人間関係を組み替えられない学級が増え、市自身が「落ち着かない学級」を生徒指導上の共通課題としています。
+- [不登校でも学びをあきらめない高槻へ](https://takahide-nakamura.github.io/app/policy/futoko-learning-support/): 不登校の子どもが学校にもフリースクールにも通えない場合でも、早期の相談、自宅からの学習支援、段階的な社会参加につながれる仕組みの整備を提案します。
+- [いじめ対応、学校だけで抱え込まない仕組みへ](https://takahide-nakamura.github.io/app/policy/ijime/): いじめを早期に認知する取組を進めながら、認知件数だけでは見えない実態や対応状況を分かりやすく公開し、学校・教育委員会・専門職が連携して子どもを守る仕組みの強化を求めます。
+- [医療的ケア児が学童保育を使えるように、放課後の看護師配置を提案します](https://takahide-nakamura.github.io/app/policy/medical-care-children-gakudo/): 高槻市の学童保育は、医療的ケア児について「基本的には利用は難しい」とされ、看護師も配置されていません。
+- [部活動の地域展開で、やりたい活動を続けられる高槻へ。人気や家庭の事情で機会が偏らない仕組みを](https://takahide-nakamura.github.io/app/policy/school-club-activities/): 中学校の部活動は、教員の働き方改革とともに休日の地域展開が進んでいます。
+
+### 🏙️ 暮らし
+
+- [空き家の早期把握と活用を、市民が毎年確認できる形に](https://takahide-nakamura.github.io/app/policy/akiya-vacant-houses/): 使える空き家が放置されて劣化する前に把握し、市街地にも、所有者と利活用希望者をつなぐ相談・マッチングの受け皿をつくるよう提案します。
+- [1時間に1本では、福祉にならない。阪急線の南側に「待っても30分台のバス」を](https://takahide-nakamura.github.io/app/policy/city-bus-south-frequency/): 阪急京都線より南側の市営バスは、昼間に1時間に1本程度の路線があります。
+- [引っ越してきた人も、地域とつながれる高槻へ](https://takahide-nakamura.github.io/app/policy/community-new-residents/): 高槻市では自治会加入率が長期的に低下し、市民意識調査でも地域活動に参加するきっかけが得られないという声があります。
+- [マンションの管理が行き詰まる前に。実態の把握と、認定・支援の実績公表を求めます](https://takahide-nakamura.github.io/app/policy/condominium-management-support/): 高槻市には分譲マンションが362棟・21,781戸あり、築41年以上が約4分の1を占めます。
+- [物価高対策は、手数料の少ない方法から。交付金の使い方に原則と検証を](https://takahide-nakamura.github.io/app/policy/cost-of-living-support/): 高槻市は物価高対策として水道基本料金の無償化とプレミアム付き商品券の両方を実施してきました。
+- [言葉の壁で、制度につながらない人をなくす。17年止まった多文化共生の指針を見直し、外国人住民への情報と相談を整える](https://takahide-nakamura.github.io/app/policy/foreign-residents-support/): 高槻市の外国人住民は5,262人（2026年1月）と増え続け、国籍構成も大きく変わっています。
+- [花粉症対策は、山から始める。スギの植替えを市の事業にし、止まったままの森林経営管理制度を動かすよう求めます](https://takahide-nakamura.github.io/app/policy/forest-management-and-pollen/): 高槻市は国のスギ人工林伐採重点区域の対象市ですが、市として花粉発生源対策はなく、議会でも議論がありません。
+- [大きな事業こそ、総額と効果を先に示す。文化・観光事業の費用対効果の検証と公表を提案します](https://takahide-nakamura.github.io/app/policy/large-cultural-project-verification/): 芥川城跡の整備は、総事業費が示されないまま用地取得が先行しています。
+- [必要な支援に迷わずつながる高槻へ](https://takahide-nakamura.github.io/app/policy/support-access-and-community/): 行政サービスが充実していても、必要な制度を知らなければ利用できません。
+- [富田西踏切の渋滞解消へ、法指定を求める。立体交差化への道筋を提案します](https://takahide-nakamura.github.io/app/policy/tonda-railway-crossing/): 国のカルテで自動車ボトルネック踏切に分類されながら、踏切道改良促進法の指定を受けていない富田西踏切について、指定基準を満たすことを確認した上で、市長から国への指定の申出を行うことを提案します。
+- [空家等対策条例を制定し、危険な空き家への緊急の措置と対策の実績公表を進める](https://takahide-nakamura.github.io/app/policy/vacant-house-ordinance/): 高槻市には空家等対策の条例がなく、措置は空家法だけで運用されています。
+
+- [中小企業振興基本条例を制定し、市内で働ける場と事業の継続を支える](https://takahide-nakamura.github.io/app/policy/sme-promotion-ordinance/): 高槻市には中小企業の振興を市の責務として定める基本条例がなく、施策はビジョンと個別の補助制度で運用されています。
+
+### 🛡️ 防災
+
+- [個別避難計画の行き先を福祉避難所に。直接避難と受入人数の見える化を提案します](https://takahide-nakamura.github.io/app/policy/welfare-evacuation-shelter/): 災害時に自力で避難することが難しい人の個別避難計画は、令和8年2月末時点で186件にとどまります。
+
+## SNS・公式アカウント
+
+- [YouTube](https://youtube.com/channel/UCrl4a5NpPIDDVdAo5mPMCrA): 制度や補助金のことを、動画で簡潔に説明します
+- [X](https://x.com/takahide_pl): 毎日の活動の様子をお知らせします
+- [Threads](https://www.threads.com/@takahide.pl): 活動の様子や、政策・思いについて発信します
+- [Instagram](https://www.instagram.com/takahide.pl/): 高槻のイベントや歴史、お店のことを紹介します
+- [note](https://note.com/takahide_pl): 暮らしに役立つ情報や政策を紹介します
+- [公式LINE](https://lin.ee/SCWJGnV): 友だち追加で、活動情報やお知らせをお届けします
