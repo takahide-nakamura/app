@@ -17,6 +17,7 @@ import ShareButtons from "../../components/ShareButtons.astro";
 import ConsultationWindows from "../../components/ConsultationWindows.astro";
 import { getBaseUrl } from "../../lib/siteUrl";
 import { isFeaturedPolicy } from "../../data/featuredPolicies";
+import { isPledgePolicy, integratedInto } from "../../data/pledgePolicies";
 import {
   resolveDisplayMode,
   shouldShowDetail,
@@ -49,7 +50,13 @@ const relatedPolicies = allPolicies
   .sort((a, b) => a.priority - b.priority || String(b.updated).localeCompare(String(a.updated)))
   .slice(0, 3);
 
-const showDetail = shouldShowDetail(data.detailRelease);
+// 公約17本以外（その他の提案）は簡素表示：位置づけの案内＋要点のみ
+const isOtherProposal = !isPledgePolicy(slug as string);
+const integratedTargetId = integratedInto[slug as string];
+const integratedTarget = integratedTargetId
+  ? allPolicies.find((p) => p.id.replace(/\.md$/, "") === integratedTargetId)
+  : undefined;
+const showDetail = !isOtherProposal && shouldShowDetail(data.detailRelease);
 const isDev = import.meta.env.DEV;
 const prodDisplayMode = resolveDisplayMode(data.detailRelease);
 
@@ -118,16 +125,29 @@ export async function getStaticPaths() {
     <nav class="policy-toc" aria-label="このページの目次">
       <span class="meta-label toc-label">目次</span>
       <a href="#problem">問題提起</a>
-      <a href="#evaluation">評価</a>
-      <a href="#issues">課題抽出</a>
+      {!isOtherProposal && <a href="#evaluation">評価</a>}
+      {!isOtherProposal && <a href="#issues">課題抽出</a>}
+      {isOtherProposal && !integratedTarget && data.proposals && <a href="#proposals">提案の要点</a>}
       {showDetail && data.proposals && <a href="#proposals">取り組むこと</a>}
       {showDetail && data.limitations && <a href="#limitations">政策の限界</a>}
-      {data.affectedPeople && <a href="#affected">影響を受ける人</a>}
+      {!isOtherProposal && data.affectedPeople && <a href="#affected">影響を受ける人</a>}
       {showDetail && data.faq && <a href="#faq">よくある質問</a>}
     </nav>
 
     {data.conclusion && (
       <p class="policy-conclusion"><InlineText text={data.conclusion} /></p>
+    )}
+
+    {isOtherProposal && (
+      <p class="other-proposal-note" role="note">
+        {integratedTarget ? (
+          <>
+            この提案は、公約「<a href={`${base}policy/${integratedTargetId}/`}>{integratedTarget.data.title}</a>」に統合しました。内容は統合先のページで扱います。このページには要点だけを残しています。
+          </>
+        ) : (
+          <>この提案は、公約17本とは別の「その他の提案」です。公約の中心には置いていませんが、暮らしを良くする提案として取り組みを続けます。このページには要点だけを示しています。</>
+        )}
+      </p>
     )}
 
     <script is:inline define:vars={{ policySlug: slug, policyCategory: data.category }}>
@@ -145,16 +165,18 @@ export async function getStaticPaths() {
     {data.problem?.paragraphs && (
       <PolicySection title="問題提起" icon="📍" id="problem" subtitle="何が起きているか">
         <KeyPoints paragraphs={data.problem.paragraphs} points={data.problem.keyPoints} />
-        <div class="policy-paragraphs">
-          {data.problem.paragraphs.map((paragraph: string) => (
-            <p><InlineText text={paragraph} /></p>
-          ))}
-        </div>
+        {!isOtherProposal && (
+          <div class="policy-paragraphs">
+            {data.problem.paragraphs.map((paragraph: string) => (
+              <p><InlineText text={paragraph} /></p>
+            ))}
+          </div>
+        )}
       </PolicySection>
     )}
 
     {/* ① 評価 (主観 / 客観) ※概要版では表示しない */}
-    {(showDetail || data.evaluation?.subjective?.paragraphs) && data.evaluation && (
+    {!isOtherProposal && (showDetail || data.evaluation?.subjective?.paragraphs) && data.evaluation && (
       <PolicySection title="評価" icon="📊" id="evaluation" subtitle="現場の声と、公的資料から分かること">
         {/* 主観的評価 */}
         {data.evaluation.subjective?.paragraphs && (
@@ -185,7 +207,7 @@ export async function getStaticPaths() {
     )}
 
     {/* ①＆③ 課題抽出 (PolicySection化 ＋ ul/liリスト化) */}
-    {data.issues && data.issues.length > 0 && (
+    {!isOtherProposal && data.issues && data.issues.length > 0 && (
       <PolicySection title="課題抽出" icon="⚠️" id="issues" subtitle="どこが詰まっているか">
         <div class="issue-grid">
           {data.issues.map((issue) => (
@@ -207,11 +229,13 @@ export async function getStaticPaths() {
     )}
 
     {/* この政策で取り組むこと */}
-    {showDetail && data.proposals && data.proposals.length > 0 && (
-      <PolicySection title="この政策で取り組むこと" icon="✅" id="proposals" subtitle="目指す変化と、進め方の原則">
+    {(showDetail || (isOtherProposal && !integratedTarget)) && data.proposals && data.proposals.length > 0 && (
+      <PolicySection title={isOtherProposal ? "提案の要点" : "この政策で取り組むこと"} icon="✅" id="proposals" subtitle="目指す変化と、進め方の原則">
+        {!isOtherProposal && (
         <p class="proposal-note">
           ここに示すのは、目指す変化と判断の原則です。具体的な実施方法は、現場の声、費用対効果、法制度、担い手の状況を確認し、最も効果的で持続可能な方法を選ぶよう提案します。方法を見直す場合も、目的と判断基準は変えず、その理由と検証結果を市民に示します。
         </p>
+        )}
         {data.proposals.map((proposal) => (
           <div class="proposal-card">
             {proposal.heading && (
@@ -227,7 +251,7 @@ export async function getStaticPaths() {
     )}
 
     {/* 概要版のときだけ出す案内（詳細では表示しない） */}
-    {!showDetail && (
+    {!isOtherProposal && !showDetail && (
       <PolicySection title="ご意見をお聞かせください" icon="✉️">
         <p>
           具体的な提案は、根拠と実現可能性を確認しながら、いま磨き上げているところです。
@@ -260,7 +284,7 @@ export async function getStaticPaths() {
       </PolicySection>
     )}
 
-    {data.affectedPeople && data.affectedPeople.length > 0 && (
+    {!isOtherProposal && data.affectedPeople && data.affectedPeople.length > 0 && (
       <PolicySection title="影響を受ける人" icon="🙋" id="affected" subtitle="この政策が関係する人">
         <ul class="affected-list">
           {data.affectedPeople.map((person) => (
@@ -335,6 +359,15 @@ export async function getStaticPaths() {
   color: var(--color-text);
 }
 
+.other-proposal-note {
+  padding: 1rem 1.25rem;
+  margin: 0 0 2rem;
+  background: var(--color-background-subtle);
+  border: 1px solid var(--color-border-strong);
+  border-left: 4px solid var(--color-personal-brand);
+  border-radius: var(--radius);
+  line-height: 1.85;
+}
 .policy-conclusion {
   font-size: clamp(1.25rem, 3vw, 1.6rem);
   font-weight: 700;
