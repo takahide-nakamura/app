@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro';
 import PolicyCard from '../components/PolicyCard.astro';
 import { policyCategories, type PolicyCategory } from "../data/policyCategories";
 import { featuredPolicyIds } from "../data/featuredPolicies";
+import { isPledgePolicy } from "../data/pledgePolicies";
 import { getCollection } from "astro:content";
 
 // Content Collections から全政策コンテンツを取得
@@ -96,12 +97,18 @@ const displayOrderIndex = (id: string) => {
   return index === -1 ? Number.MAX_SAFE_INTEGER : index;
 };
 
-// カテゴリーごとのグループ化
+// 公約17本は分野ごとに前面へ、その他は「その他の提案」へ格下げして残す
+const pledgePolicies = formattedPolicies.filter((p) => isPledgePolicy(p.id));
+const otherPolicies = formattedPolicies
+  .filter((p) => !isPledgePolicy(p.id))
+  .sort((a, b) => displayOrderIndex(a.id) - displayOrderIndex(b.id) || a.priority - b.priority);
+
+// カテゴリーごとのグループ化（公約のみ）
 const groupedPolicies = policyCategories.map((cat) => {
   return {
     categoryName: cat,
     categoryAnchor: getCategoryAnchor(cat),
-    items: formattedPolicies
+    items: pledgePolicies
       .filter((p) => p.category === cat)
       .sort(
         (a, b) =>
@@ -238,6 +245,12 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
             </a>
           ))
       }
+      {otherPolicies.length > 0 && (
+        <a class="category-chip" href="#other-policies" data-category-link="other-policies">
+          その他の提案
+          <span class="category-chip-count">{otherPolicies.length}件</span>
+        </a>
+      )}
     </nav>
 
     {
@@ -304,6 +317,33 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
           </section>
         ))
     }
+
+    {otherPolicies.length > 0 && (
+      <section id="other-policies" class="category-section other-policies" data-category="その他の提案">
+        <h2>その他の提案</h2>
+        <p class="other-lead">
+          公約の中心には置いていませんが、暮らしを良くする提案として取り組みを続けます。
+        </p>
+        <div class="cards-grid">
+          {otherPolicies.map((policy) => (
+            <div
+              class="policy-item"
+              data-search={`${policy.title} ${policy.summary} ${policy.tags.join(" ")}`.toLowerCase()}
+            >
+              <PolicyCard
+                title={policy.title}
+                summary={policy.summary}
+                tags={policy.tags}
+                href={policy.href}
+                category={policy.category}
+                available={policy.available}
+                badge={!import.meta.env.PROD && policy.isDraft ? "下書き" : undefined}
+              />
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
   </main>
 
   <Footer />
@@ -419,6 +459,11 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
 .policy-page {
   padding-top: 2rem;
   padding-bottom: 3rem;
+}
+
+.other-lead {
+  line-height: 1.8;
+  margin: 0 0 1.25rem;
 }
 
 .subtheme-group {
