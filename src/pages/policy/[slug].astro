@@ -208,7 +208,10 @@ export async function getStaticPaths() {
 
     {/* この政策で取り組むこと */}
     {showDetail && data.proposals && data.proposals.length > 0 && (
-      <PolicySection title="この政策で取り組むこと" icon="✅" id="proposals" subtitle="具体的に何をするか">
+      <PolicySection title="この政策で取り組むこと" icon="✅" id="proposals" subtitle="目指す変化と、進め方の原則">
+        <p class="proposal-note">
+          ここに示すのは、目指す変化と判断の原則です。具体的な実施方法は、現場の声、費用対効果、法制度、担い手の状況を確認し、最も効果的で持続可能な方法を選ぶよう提案します。方法を見直す場合も、目的と判断基準は変えず、その理由と検証結果を市民に示します。
+        </p>
         {data.proposals.map((proposal) => (
           <div class="proposal-card">
             {proposal.heading && (
@@ -439,6 +442,12 @@ export async function getStaticPaths() {
 }
 
 /* 政策提案カード */
+
+.proposal-note {
+  margin: 0 0 1rem;
+  line-height: 1.85;
+  color: var(--color-text-muted);
+}
 
 .proposal-card {
 
