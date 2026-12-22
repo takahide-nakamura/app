@@ -57,6 +57,19 @@ const integratedTarget = integratedTargetId
   ? allPolicies.find((p) => p.id.replace(/\.md$/, "") === integratedTargetId)
   : undefined;
 const showDetail = !isOtherProposal && shouldShowDetail(data.detailRelease);
+// その他の提案の簡素表示では提案項目を出さないため、
+// 「高槻市で取り組むこと」等の定型見出しだけが残ると空の見出しに見える。
+// 中身のある見出しだけを残し、残らなければ提案セクション自体を表示しない。
+const genericProposalHeadings = new Set([
+  "まず取り組むこと",
+  "高槻市で取り組むこと",
+  "大阪府・国へ要望すること",
+]);
+const visibleProposals = (data.proposals ?? []).filter(
+  (proposal) =>
+    !isOtherProposal ||
+    (proposal.heading && !genericProposalHeadings.has(proposal.heading.trim())),
+);
 const isDev = import.meta.env.DEV;
 const prodDisplayMode = resolveDisplayMode(data.detailRelease);
 
@@ -127,8 +140,8 @@ export async function getStaticPaths() {
       <a href="#problem">問題提起</a>
       {!isOtherProposal && <a href="#evaluation">評価</a>}
       {!isOtherProposal && <a href="#issues">課題抽出</a>}
-      {isOtherProposal && !integratedTarget && data.proposals && <a href="#proposals">提案の要点</a>}
-      {showDetail && data.proposals && <a href="#proposals">取り組むこと</a>}
+      {isOtherProposal && !integratedTarget && visibleProposals.length > 0 && <a href="#proposals">提案の要点</a>}
+      {showDetail && visibleProposals.length > 0 && <a href="#proposals">取り組むこと</a>}
       {showDetail && data.limitations && <a href="#limitations">政策の限界</a>}
       {!isOtherProposal && data.affectedPeople && <a href="#affected">影響を受ける人</a>}
       {showDetail && data.faq && <a href="#faq">よくある質問</a>}
@@ -229,14 +242,14 @@ export async function getStaticPaths() {
     )}
 
     {/* この政策で取り組むこと */}
-    {(showDetail || (isOtherProposal && !integratedTarget)) && data.proposals && data.proposals.length > 0 && (
+    {(showDetail || (isOtherProposal && !integratedTarget)) && visibleProposals.length > 0 && (
       <PolicySection title={isOtherProposal ? "提案の要点" : "この政策で取り組むこと"} icon="✅" id="proposals" subtitle="目指す変化と、進め方の原則">
         {!isOtherProposal && (
         <p class="proposal-note">
           ここに示すのは、目指す変化と判断の原則です。具体的な実施方法は、現場の声、費用対効果、法制度、担い手の状況を確認し、最も効果的で持続可能な方法を選ぶよう提案します。方法を見直す場合も、目的と判断基準は変えず、その理由と検証結果を市民に示します。
         </p>
         )}
-        {data.proposals.map((proposal) => (
+        {visibleProposals.map((proposal) => (
           <div class="proposal-card">
             {proposal.heading && (
               <h3>{proposal.heading}</h3>
