@@ -30,3 +30,17 @@ export const pledgePolicyIds = [
 
 export const isPledgePolicy = (id: string): boolean =>
   (pledgePolicyIds as readonly string[]).includes(id);
+
+/**
+ * 公約17本に統合した政策と、その統合先（公約）。
+ * 統合元のページは消さず、統合の案内と要点だけを示す簡素な表示にする
+ * （note からのリンクと先行公開の証拠を保つため）。
+ */
+export const integratedInto: Record<string, string> = {
+  "care-welfare-document-burden": "care-certification",
+  "childcare-mismatch-resolution": "childcare-work-support",
+  "ijime": "elementary-school-student-guidance",
+  "insurance-premium-transparency": "large-cultural-project-verification",
+  "foreign-residents-support": "support-access-and-community",
+  "akiya-vacant-houses": "vacant-house-ordinance",
+};
