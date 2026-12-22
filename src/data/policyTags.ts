@@ -1,4 +1,4 @@
-import { policyCategories, type PolicyCategory } from "./policyCategories";
+import type { PolicyCategory } from "./policyCategories";
 
 export interface PolicyTagMeta {
   reading: string;

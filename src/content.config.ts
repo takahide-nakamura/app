@@ -1,4 +1,5 @@
-import { defineCollection, reference, z } from "astro:content";
+import { defineCollection, reference } from "astro:content";
+import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 import { policyCategories } from "./data/policyCategories";
 
@@ -174,7 +175,7 @@ const policies = defineCollection({
     youtube: z
       .object({
         title: z.string().min(1),
-        url: z.string().url(),
+        url: z.url(),
       })
       .optional(),
 
@@ -254,10 +255,10 @@ const activities = defineCollection({
     photos: z.array(z.string()).default([]),
     periodStart: dateSchema.optional(),
     periodEnd: dateSchema.optional(),
-    xUrl: z.string().url().optional(),
-    threadsUrl: z.string().url().optional(),
-    instagramUrl: z.string().url().optional(),
-    youtubeUrl: z.string().url().optional(),
+    xUrl: z.url().optional(),
+    threadsUrl: z.url().optional(),
+    instagramUrl: z.url().optional(),
+    youtubeUrl: z.url().optional(),
   }),
 });
 
@@ -294,7 +295,7 @@ const sources = defineCollection({
     /**
      * 資料URL
      */
-    url: z.string().url(),
+    url: z.url(),
 
     /**
      * 資料の種類

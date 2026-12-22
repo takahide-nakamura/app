@@ -52,7 +52,7 @@ const getCategoryAnchor = (categoryName: string) =>
 // 旗艦3本（src/data/featuredPolicies.ts で一元管理）
 const featuredPolicies = featuredPolicyIds
   .map((id) => formattedPolicies.find((p) => p.id === id))
-  .filter((p) => p && p.available);
+  .filter((p): p is NonNullable<typeof p> => Boolean(p && p.available));
 
 // 表示順（2026-12-06 決定。priority＝本人の重要度とは分けて管理する）
 // カテゴリ内は「物語の濃さ → 対象の広がり → 検証・条例型」の順。
