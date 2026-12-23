@@ -1,13 +1,15 @@
 ---
 import { getBaseUrl } from "../../lib/siteUrl";
+import InlineText from "../InlineText.astro";
 interface Props {
   title: string;
   description: string;
+  conclusion?: string;
   updated?: string;
   category?: string;
 }
 
-const { title, description, updated, category } = Astro.props;
+const { title, description, conclusion, updated, category } = Astro.props;
 
 const base = getBaseUrl();
 
@@ -33,6 +35,10 @@ const displayDate = updated || BUILD_DATE;
     </figure>
   )}
   <h1>{title}</h1>
+
+  {conclusion && (
+    <p class="conclusion"><InlineText text={conclusion} /></p>
+  )}
 
   <p class="description">
     {description}
@@ -62,6 +68,15 @@ const displayDate = updated || BUILD_DATE;
     word-break: keep-all;
     overflow-wrap: anywhere;
     font-size: var(--text-policy-title);
+    color: var(--color-party-primary);
+  }
+
+  .conclusion {
+    max-width: 720px;
+    margin: 0 auto 0.75rem;
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+    font-weight: 700;
+    line-height: 1.65;
     color: var(--color-party-primary);
   }
 
@@ -115,11 +130,14 @@ const displayDate = updated || BUILD_DATE;
   .policy-hero h1 {
     order: 1;
   }
-  .policy-hero .description {
+  .policy-hero .conclusion {
     order: 2;
   }
-  .policy-hero-image {
+  .policy-hero .description {
     order: 3;
+  }
+  .policy-hero-image {
+    order: 4;
     margin: 1rem auto 0;
     width: 100%;
   }
@@ -128,7 +146,7 @@ const displayDate = updated || BUILD_DATE;
     object-fit: cover;
   }
   .policy-hero .updated {
-    order: 4;
+    order: 5;
   }
 }
 </style>

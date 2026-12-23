@@ -107,6 +107,7 @@ export async function getStaticPaths() {
     <PolicyHero
       title={data.heroTitle || data.title || ''}
       description={data.heroDescription || data.description || ''}
+      conclusion={data.conclusion}
       updated={data.updated}
       category={data.category}
     />
@@ -137,19 +138,15 @@ export async function getStaticPaths() {
 
     <nav class="policy-toc" aria-label="このページの目次">
       <span class="meta-label toc-label">目次</span>
-      <a href="#problem">問題提起</a>
-      {!isOtherProposal && <a href="#evaluation">評価</a>}
-      {!isOtherProposal && <a href="#issues">課題抽出</a>}
+      <a href="#problem">何が起きているか</a>
+      {!isOtherProposal && <a href="#evaluation">現場の声と数字から分かること</a>}
+      {!isOtherProposal && <a href="#issues">どこが詰まっているか</a>}
       {isOtherProposal && !integratedTarget && visibleProposals.length > 0 && <a href="#proposals">提案の要点</a>}
       {showDetail && visibleProposals.length > 0 && <a href="#proposals">取り組むこと</a>}
       {showDetail && data.limitations && <a href="#limitations">政策の限界</a>}
       {!isOtherProposal && data.affectedPeople && <a href="#affected">影響を受ける人</a>}
       {showDetail && data.faq && <a href="#faq">よくある質問</a>}
     </nav>
-
-    {data.conclusion && (
-      <p class="policy-conclusion"><InlineText text={data.conclusion} /></p>
-    )}
 
     {isOtherProposal && (
       <p class="other-proposal-note" role="note">
@@ -176,7 +173,7 @@ export async function getStaticPaths() {
 
     {/* ① 問題提起 */}
     {data.problem?.paragraphs && (
-      <PolicySection title="問題提起" icon="📍" id="problem" subtitle="何が起きているか">
+      <PolicySection title="何が起きているか" icon="📍" id="problem" subtitle="問題提起">
         <KeyPoints paragraphs={data.problem.paragraphs} points={data.problem.keyPoints} />
         {!isOtherProposal && (
           <div class="policy-paragraphs">
@@ -190,7 +187,7 @@ export async function getStaticPaths() {
 
     {/* ① 評価 (主観 / 客観) ※概要版では表示しない */}
     {!isOtherProposal && (showDetail || data.evaluation?.subjective?.paragraphs) && data.evaluation && (
-      <PolicySection title="評価" icon="📊" id="evaluation" subtitle="現場の声と、公的資料から分かること">
+      <PolicySection title="現場の声と数字から分かること" icon="📊" id="evaluation" subtitle="評価">
         {/* 主観的評価 */}
         {data.evaluation.subjective?.paragraphs && (
           <EvidenceBox type="subjective">
@@ -221,7 +218,7 @@ export async function getStaticPaths() {
 
     {/* ①＆③ 課題抽出 (PolicySection化 ＋ ul/liリスト化) */}
     {!isOtherProposal && data.issues && data.issues.length > 0 && (
-      <PolicySection title="課題抽出" icon="⚠️" id="issues" subtitle="どこが詰まっているか">
+      <PolicySection title="どこが詰まっているか" icon="⚠️" id="issues" subtitle="課題抽出">
         <div class="issue-grid">
           {data.issues.map((issue) => (
             <article class="issue-card">
@@ -380,13 +377,6 @@ export async function getStaticPaths() {
   border-left: 4px solid var(--color-personal-brand);
   border-radius: var(--radius);
   line-height: 1.85;
-}
-.policy-conclusion {
-  font-size: clamp(1.25rem, 3vw, 1.6rem);
-  font-weight: 700;
-  line-height: 1.65;
-  color: var(--color-party-primary);
-  margin: 0 0 2.5rem;
 }
 .affected-list {
   line-height: 1.85;
