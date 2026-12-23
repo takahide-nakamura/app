@@ -6,7 +6,7 @@ import Footer from '../components/Footer.astro';
 import PolicyCard from '../components/PolicyCard.astro';
 import { policyCategories, type PolicyCategory } from "../data/policyCategories";
 import { featuredPolicyIds } from "../data/featuredPolicies";
-import { isPledgePolicy, pledgePolicyIds } from "../data/pledgePolicies";
+import { isPledgePolicy } from "../data/pledgePolicies";
 import { getCollection } from "astro:content";
 
 // Content Collections から全政策コンテンツを取得
@@ -149,10 +149,6 @@ const kurashiSubthemes: { name: string; ids: string[] }[] = [
   },
 ];
 
-// 公約の全体像（件数は実データから数える）
-const pledgeTotal = pledgePolicyIds.length;
-const publishedPledgeCount = pledgePolicies.filter((p) => !p.isDraft).length;
-
 const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
   if (!group.categoryName.includes("暮らし")) return null;
   const assigned = new Set(kurashiSubthemes.flatMap((sub) => sub.ids));
@@ -200,10 +196,6 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
       </section>
     )}
 
-    <section class="pledge-overview" aria-labelledby="pledge-overview-heading">
-      <h2 id="pledge-overview-heading">公約{pledgeTotal}本</h2>
-    </section>
-
     <section class="policy-search" aria-labelledby="policy-search-heading">
       <div class="policy-search-header">
         <h2 id="policy-search-heading">政策を探す</h2>
@@ -233,15 +225,8 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
       </div>
 
       <!-- 検索結果件数 -->
-      <p
-        class="policy-search-status"
-        id="policy-search-status"
-        role="status"
-        aria-live="polite"
-        data-pledge-count={publishedPledgeCount}
-        data-other-count={otherPolicies.length}
-      >
-        公約{publishedPledgeCount}件＋その他の提案{otherPolicies.length}件
+      <p class="policy-search-status" id="policy-search-status" role="status" aria-live="polite">
+        全 {formattedPolicies.length} 件
       </p>
     </section>
 
@@ -381,7 +366,7 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
     if (query) {
      statusElement.textContent = `「${searchInput.value.trim()}」の検索結果：${visibleCount} 件`;
     } else {
-      statusElement.textContent = `公約${statusElement.dataset.pledgeCount}件＋その他の提案${statusElement.dataset.otherCount}件`;
+      statusElement.textContent = `全 ${policyItems.length} 件`;
     }
   };
 
@@ -521,17 +506,6 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
 .featured-lead {
   margin: 0 0 1.25rem;
   line-height: 1.8;
-}
-
-/* 公約の全体像 */
-.pledge-overview {
-  margin-bottom: 2rem;
-}
-
-.pledge-overview h2 {
-  margin: 0 0 0.5rem;
-  color: var(--color-party-primary);
-  font-size: var(--text-2xl);
 }
 
 .policy-search {
@@ -802,12 +776,8 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
     line-height: 1.7;
     margin: 0.4rem 0;
   }
-  .featured-policies h2,
-  .pledge-overview h2 {
+  .featured-policies h2 {
     font-size: var(--text-xl);
-  }
-  .pledge-overview {
-    margin-bottom: 1.25rem;
   }
   .featured-lead {
     margin-bottom: 0.75rem;
