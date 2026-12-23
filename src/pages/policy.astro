@@ -149,10 +149,9 @@ const kurashiSubthemes: { name: string; ids: string[] }[] = [
   },
 ];
 
-// 公約の全体像（下書きは公開扱いにしない。件数は実データから数える）
+// 公約の全体像（件数は実データから数える）
 const pledgeTotal = pledgePolicyIds.length;
 const publishedPledgeCount = pledgePolicies.filter((p) => !p.isDraft).length;
-const preparingPledgeCount = pledgeTotal - publishedPledgeCount;
 
 const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
   if (!group.categoryName.includes("暮らし")) return null;
@@ -202,13 +201,8 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
     )}
 
     <section class="pledge-overview" aria-labelledby="pledge-overview-heading">
-      <h2 id="pledge-overview-heading">公約{pledgeTotal}本（分野別）</h2>
-      <p class="pledge-overview-lead">
-        公約は全部で{pledgeTotal}本です。いま読めるのは{publishedPledgeCount}本で、
-        {preparingPledgeCount > 0 && <>残り{preparingPledgeCount}本（上下水道）は準備中です。</>}
-        分野別（公開分）は、{groupedPolicies.filter((g) => g.items.length > 0).map((g) => `${g.categoryName} ${g.items.length}本`).join("／")}です。
-        これとは別に「その他の提案」が{otherPolicies.length}件あります。
-      </p>
+      <h2 id="pledge-overview-heading">公約{pledgeTotal}本</h2>
+      <p class="pledge-overview-lead">公約は全部で{pledgeTotal}本です。</p>
     </section>
 
     <section class="policy-search" aria-labelledby="policy-search-heading">
