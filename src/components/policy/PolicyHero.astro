@@ -9,7 +9,7 @@ interface Props {
   category?: string;
 }
 
-const { title, description, conclusion, updated, category } = Astro.props;
+const { title, conclusion, updated, category } = Astro.props;
 
 const base = getBaseUrl();
 
@@ -40,9 +40,6 @@ const displayDate = updated || BUILD_DATE;
     <p class="conclusion"><InlineText text={conclusion} /></p>
   )}
 
-  <p class="description">
-    {description}
-  </p>
 
   {
     displayDate && (
@@ -77,16 +74,13 @@ const displayDate = updated || BUILD_DATE;
     font-size: clamp(1.25rem, 3vw, 1.6rem);
     font-weight: 700;
     line-height: 1.65;
-    color: var(--color-party-primary);
+    color: var(--color-text);
+    padding: 0.9rem 1.1rem;
+    background: color-mix(in srgb, var(--color-personal-brand) 12%, white);
+    border: 2px solid var(--color-personal-brand);
+    border-radius: var(--radius);
   }
 
-  .description {
-    max-width: 720px;
-    margin: 0 auto;
-    line-height: 1.8;
-    color: var(--color-text);
-    font-size: var(--text-base);
-  }
 
   .updated {
     font-size: var(--text-sm);
@@ -132,9 +126,6 @@ const displayDate = updated || BUILD_DATE;
   }
   .policy-hero .conclusion {
     order: 2;
-  }
-  .policy-hero .description {
-    order: 3;
   }
   .policy-hero-image {
     order: 4;
