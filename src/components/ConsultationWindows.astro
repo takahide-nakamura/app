@@ -119,6 +119,10 @@ const headingId = `consultation-${category ? (anchorMap[category] ?? "category")
   flex: 1;
 }
 .consultation-name {
+  /* 主利用者が困っている高齢者のため、タップ高さ44pxを確保する */
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-weight: 700;
   color: var(--color-party-primary);
   text-decoration: none;
@@ -143,6 +147,9 @@ const headingId = `consultation-${category ? (anchorMap[category] ?? "category")
   line-height: 1.7;
 }
 .consultation-phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-weight: 700;
   font-size: 1.05rem;
   color: var(--color-text);

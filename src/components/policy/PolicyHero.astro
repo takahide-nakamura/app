@@ -12,11 +12,12 @@ const { title, conclusion, updated, category } = Astro.props;
 
 const base = getBaseUrl();
 
-const categoryImages: Record<string, { src: string; alt: string }> = {
-  "🏥 医療・介護": { src: "images/policy-categories/medical-care.jpg", alt: "医療・介護の政策イメージイラスト" },
-  "👨‍👩‍👧 子育て": { src: "images/policy-categories/childcare.jpg", alt: "子育ての政策イメージイラスト" },
-  "🏙️ 暮らし": { src: "images/policy-categories/living.jpg", alt: "暮らしの政策イメージイラスト" },
-  "🛡️ 防災": { src: "images/policy-categories/disaster-prevention.jpg", alt: "防災の政策イメージイラスト" },
+// 横1120pxのWebP（最大表示560pxの2倍）。width/heightはレイアウトシフト防止用
+const categoryImages: Record<string, { src: string; alt: string; width: number; height: number }> = {
+  "🏥 医療・介護": { src: "images/policy-categories/medical-care.webp", alt: "医療・介護の政策イメージイラスト", width: 1120, height: 583 },
+  "👨‍👩‍👧 子育て": { src: "images/policy-categories/childcare.webp", alt: "子育ての政策イメージイラスト", width: 1120, height: 492 },
+  "🏙️ 暮らし": { src: "images/policy-categories/living.webp", alt: "暮らしの政策イメージイラスト", width: 1120, height: 492 },
+  "🛡️ 防災": { src: "images/policy-categories/disaster-prevention.webp", alt: "防災の政策イメージイラスト", width: 1120, height: 492 },
 };
 const categoryImage = category ? categoryImages[category] : undefined;
 
@@ -30,7 +31,7 @@ const displayDate = updated || BUILD_DATE;
 <section class="policy-hero">
   {categoryImage && (
     <figure class="policy-hero-image">
-      <img src={`${base}${categoryImage.src}`} alt={categoryImage.alt} />
+      <img src={`${base}${categoryImage.src}`} alt={categoryImage.alt} width={categoryImage.width} height={categoryImage.height} decoding="async" />
     </figure>
   )}
   <h1>{title}</h1>

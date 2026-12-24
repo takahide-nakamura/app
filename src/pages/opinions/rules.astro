@@ -5,10 +5,11 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import OpinionSubmission from '../../components/OpinionSubmission.astro';
 import { getEntry, render } from 'astro:content';
+import { getBaseUrl } from '../../lib/siteUrl';
 
 const entry = await getEntry('pages', 'opinions-rules');
 if (!entry) {
-  return Astro.redirect('/404');
+  return Astro.redirect(`${getBaseUrl()}404/`);
 }
 
 const { Content } = await render(entry);
@@ -22,6 +23,7 @@ const { Content } = await render(entry);
 
   <main class="opinion-rules-page page-content" id="main-content" tabindex="-1">
     <div class="content-inner document-content">
+      <h1 class="rules-page-title">{entry.data.title}</h1>
       <div class="rules-intro" aria-labelledby="rules-intro-heading">
         <p id="rules-intro-heading" class="rules-intro-heading">送信前に特にご確認ください</p>
         <ul>
@@ -43,6 +45,15 @@ const { Content } = await render(entry);
 </Layout>
 
 <style is:global>
+  .opinion-rules-page .rules-page-title {
+    color: var(--color-party-primary);
+  }
+
+  /* 本文Markdown先頭の題名は上部の可視h1と重複するため隠す（h1は1つに保つ） */
+  .opinion-rules-page .rules-markdown > h1:first-child {
+    display: none;
+  }
+
   .opinion-rules-page .rules-intro {
     margin: 0 0 2.5rem;
     padding: 1.25rem 1.5rem 0.75rem;

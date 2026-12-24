@@ -712,7 +712,8 @@ export async function getStaticPaths() {
   font-size: var(--text-xs);
   padding: 0.25rem 0.7rem;
   background: var(--color-personal-brand);
-  color: #fff;
+  /* 白文字は2.29:1で基準不足のため濃色文字（約7:1） */
+  color: var(--color-text);
   border-radius: var(--radius-full);
   font-weight: 700;
 }
