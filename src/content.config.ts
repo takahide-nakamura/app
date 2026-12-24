@@ -88,8 +88,21 @@ const policies = defineCollection({
 
     description: z.string().min(1),
 
-    heroTitle: z.string().min(1),
+    /**
+     * 詳細ページ冒頭の見出し（任意）
+     *
+     * title とほぼ同じ場合は書かない（表示側で title を使う）。
+     * title より短い見出しや、日常の場面・対比を効かせた見出しに
+     * する場合だけ書く。
+     */
+    heroTitle: z.string().min(1).optional(),
 
+    /**
+     * 旧・冒頭の説明文（任意、現在は表示しない）
+     *
+     * 冒頭の説明は conclusion（結論の一文）が担うため、原則書かない。
+     * description は検索結果・一覧用として残す。
+     */
     heroDescription: z.string().min(1).optional(),
 
     /**
