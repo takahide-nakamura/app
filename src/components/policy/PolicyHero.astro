@@ -78,10 +78,10 @@ const displayDate = updated || BUILD_DATE;
     font-weight: 700;
     line-height: 1.65;
     color: var(--color-text);
-    text-decoration: underline;
-    text-decoration-color: var(--color-personal-brand);
-    text-decoration-thickness: 0.18em;
-    text-underline-offset: 0.18em;
+    padding: 0.9rem 1.1rem;
+    background: color-mix(in srgb, var(--color-personal-brand) 12%, white);
+    border: 2px solid var(--color-personal-brand);
+    border-radius: var(--radius);
   }
 
   .description {
