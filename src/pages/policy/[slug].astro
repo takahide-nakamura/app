@@ -146,6 +146,7 @@ export async function getStaticPaths() {
       {showDetail && data.limitations && <a href="#limitations">政策の限界</a>}
       {!isOtherProposal && data.affectedPeople && <a href="#affected">影響を受ける人</a>}
       {showDetail && data.faq && <a href="#faq">よくある質問</a>}
+      {references.length > 0 && <a href="#references">根拠・出典</a>}
     </nav>
 
     {isOtherProposal && (
@@ -323,8 +324,8 @@ export async function getStaticPaths() {
         />
       )}
 
-    {/* 参考資料 ※概要版では表示しない */}
-    {showDetail && <ReferenceList sources={references} />}
+    {/* 根拠・出典（折りたたみ。概要版でも表示） */}
+    <ReferenceList sources={references} />
 
     {/* 公式相談窓口への案内（概要版でも表示） */}
     <ConsultationWindows category={data.category as string} />
