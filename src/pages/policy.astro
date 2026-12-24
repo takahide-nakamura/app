@@ -7,6 +7,7 @@ import PolicyCard from '../components/PolicyCard.astro';
 import { policyCategories, type PolicyCategory } from "../data/policyCategories";
 import { featuredPolicyIds } from "../data/featuredPolicies";
 import { isPledgePolicy } from "../data/pledgePolicies";
+import { policySearchKeywords } from "../data/policySearchKeywords";
 import { getCollection } from "astro:content";
 
 // Content Collections から全政策コンテンツを取得
@@ -32,6 +33,7 @@ const formattedPolicies = allPolicies.map((entry) => {
     title: data.title || "",
     summary: data.description || "",
     tags: tagsList,
+    searchKeywords: policySearchKeywords[cleanId] ?? [],
     href: `policy/${cleanId}/`,
     available: import.meta.env.PROD ? !data.draft : true,
     isDraft: data.draft,
@@ -228,6 +230,10 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
       <p class="policy-search-status" id="policy-search-status" role="status" aria-live="polite">
         全 {formattedPolicies.length} 件
       </p>
+      <div class="policy-search-empty" id="policy-search-empty" hidden>
+        <p>見つかりませんでした。言葉を短くするか、別の言い方で探してみてください。</p>
+        <button id="policy-search-empty-clear" type="button">検索を解除してすべて見る</button>
+      </div>
     </section>
 
     <nav class="category-nav" aria-label="分野から政策を探す">
@@ -273,7 +279,7 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
                       <div
                         class="policy-item"
                         data-search={
-                          `${policy.title} ${policy.summary} ${policy.tags.join(" ")}`.toLowerCase()
+                          `${policy.title} ${policy.summary} ${policy.tags.join(" ")} ${policy.searchKeywords.join(" ")}`.toLowerCase()
                         }
                       >
                         <PolicyCard
@@ -297,7 +303,7 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
                   <div
                     class="policy-item"
                     data-search={
-                      `${policy.title} ${policy.summary} ${policy.tags.join(" ")}`.toLowerCase()
+                      `${policy.title} ${policy.summary} ${policy.tags.join(" ")} ${policy.searchKeywords.join(" ")}`.toLowerCase()
                     }
                   >
                     <PolicyCard
@@ -328,7 +334,7 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
           {otherPolicies.map((policy) => (
             <div
               class="policy-item"
-              data-search={`${policy.title} ${policy.summary} ${policy.tags.join(" ")}`.toLowerCase()}
+              data-search={`${policy.title} ${policy.summary} ${policy.tags.join(" ")} ${policy.searchKeywords.join(" ")}`.toLowerCase()}
             >
               <PolicyCard
                 title={policy.title}
@@ -353,6 +359,8 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
   const searchInput = document.getElementById('policy-search-input');
   const clearKeywordButton = document.getElementById('policy-search-clear');
   const statusElement = document.getElementById('policy-search-status');
+  const emptyElement = document.getElementById('policy-search-empty');
+  const emptyClearButton = document.getElementById('policy-search-empty-clear');
 
   const policyItems = Array.from(document.querySelectorAll('.policy-item'));
   const categorySections = Array.from(document.querySelectorAll('.category-section'));
@@ -362,6 +370,8 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
   const updateStatus = () => {
    const visibleCount = policyItems.filter((item) => !item.hidden).length;
    const query = normalize(searchInput.value);
+
+    if (emptyElement) emptyElement.hidden = !(query && visibleCount === 0);
 
     if (query) {
      statusElement.textContent = `「${searchInput.value.trim()}」の検索結果：${visibleCount} 件`;
@@ -444,6 +454,16 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
     syncChips();
     searchInput.focus();
   });
+
+  // 0件表示からの解除
+  if (emptyClearButton) {
+    emptyClearButton.addEventListener('click', () => {
+      searchInput.value = '';
+      filterPolicies();
+      syncChips();
+      searchInput.focus();
+    });
+  }
 
   // キーワード検索
   searchInput.addEventListener('input', () => {
@@ -623,6 +643,36 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
   background: var(--color-party-primary);
   color: #fff;
   border-color: var(--color-party-primary);
+}
+
+/* 検索0件表示 */
+.policy-search-empty {
+  margin-top: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md, 8px);
+  background: var(--color-party-primary-subtle);
+}
+
+.policy-search-empty p {
+  margin: 0 0 0.75rem;
+  line-height: 1.7;
+}
+
+.policy-search-empty button {
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--color-party-primary);
+  border-radius: 999px;
+  background: var(--color-background);
+  color: var(--color-party-primary);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.policy-search-empty button:focus-visible {
+  outline: 2px solid var(--color-party-primary);
+  outline-offset: 2px;
 }
 
 /* 検索ステータス */
