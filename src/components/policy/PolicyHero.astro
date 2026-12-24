@@ -9,7 +9,7 @@ interface Props {
   category?: string;
 }
 
-const { title, description, conclusion, updated, category } = Astro.props;
+const { title, conclusion, updated, category } = Astro.props;
 
 const base = getBaseUrl();
 
@@ -28,11 +28,7 @@ const BUILD_DATE = new Date().toISOString().split("T")[0];
 const displayDate = updated || BUILD_DATE;
 ---
 
-<section class="policy-hero" id="policy-hero">
-  <script is:inline>
-    const v = new URLSearchParams(location.search).get('hero');
-    if (v) document.getElementById('policy-hero')?.setAttribute('data-hero', v);
-  </script>
+<section class="policy-hero">
   {categoryImage && (
     <figure class="policy-hero-image">
       <img src={`${base}${categoryImage.src}`} alt={categoryImage.alt} />
@@ -85,19 +81,6 @@ const displayDate = updated || BUILD_DATE;
     border-radius: var(--radius);
   }
 
-  .description {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 0.9rem 1.1rem;
-    background: var(--color-background-subtle);
-    border-left: 4px solid var(--color-personal-brand);
-    border-radius: var(--radius);
-    line-height: 1.9;
-    color: var(--color-text);
-    font-size: var(--text-lg);
-    font-weight: 500;
-    text-align: left;
-  }
 
   .updated {
     font-size: var(--text-sm);
@@ -144,9 +127,6 @@ const displayDate = updated || BUILD_DATE;
   .policy-hero .conclusion {
     order: 2;
   }
-  .policy-hero .description {
-    order: 3;
-  }
   .policy-hero-image {
     order: 4;
     margin: 1rem auto 0;
@@ -160,21 +140,4 @@ const displayDate = updated || BUILD_DATE;
     order: 5;
   }
 }
-  /* 結論文デザイン候補（?hero=b / c / d で切替、無指定は現行の金の枠） */
-  .policy-hero[data-hero="b"] .conclusion {
-    background: var(--color-party-primary);
-    border-color: var(--color-personal-brand);
-    color: #fff;
-  }
-  .policy-hero[data-hero="c"] .conclusion {
-    background: color-mix(in srgb, var(--color-personal-brand) 10%, white);
-    border: none;
-    border-left: 6px solid var(--color-personal-brand);
-    text-align: left;
-  }
-  .policy-hero[data-hero="d"] .conclusion {
-    background: white;
-    border: 2px solid var(--color-party-primary);
-    box-shadow: 6px 6px 0 color-mix(in srgb, var(--color-personal-brand) 55%, white);
-  }
 </style>
