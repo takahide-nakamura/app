@@ -12,10 +12,10 @@ relatedActivities: []
 references:
   - takatsuki-vacant-house-plan-2nd
   - takatsuki-akiya-plan-public-comment-2026
-  - takatsuki-akiya-council-2026
-  - suita-akiya-ordinance-2023
   - mlit-akiya-guideline
+  - takatsuki-akiya-council-2026
   - mlit-akiya-act-status-2025
+  - suita-akiya-ordinance-2023
 
 problem:
   keyPoints:

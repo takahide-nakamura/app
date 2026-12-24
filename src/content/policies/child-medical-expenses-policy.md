@@ -18,15 +18,15 @@ relatedActivities: []
 references:
   - child-medical-subsidy-notice
   - child-medical-info
-  - takatsuki-shimamoto-emergency-clinic
-  - child-emergency-web
-  - child-healthcare-subsidy-survey-2025
-  - impact-of-infant-medical-subsidy-on-child-health
-  - takatsuki-budget-fy2025
   - osaka-infant-medical-subsidy
-  - osaka-pediatric-emergency-tel
+  - takatsuki-budget-fy2025
   - takatsuki-child-medical-refund
   - takatsuki-child-medical-council-2026
+  - takatsuki-shimamoto-emergency-clinic
+  - osaka-pediatric-emergency-tel
+  - child-emergency-web
+  - impact-of-infant-medical-subsidy-on-child-health
+  - child-healthcare-subsidy-survey-2025
 
 problem:
   keyPoints:

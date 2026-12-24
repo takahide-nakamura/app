@@ -10,14 +10,14 @@ tags: ["防災", "避難", "福祉避難所", "情報発信"]
 updated: "2026-12-22"
 relatedActivities: []
 references:
-  - cabinet-office-welfare-shelter-guideline-2021
-  - takatsuki-designated-shelters
-  - cabinet-office-welfare-shelter-materials-2020
   - takatsuki-individual-evacuation-council-2026
-  - takatsuki-evacuation-ict-plan
+  - takatsuki-designated-shelters
+  - cabinet-office-welfare-shelter-guideline-2021
   - national-individual-evacuation-status-2026
-  - takatsuki-disaster-support-program
   - fdma-evacuation-survey-2026
+  - takatsuki-evacuation-ict-plan
+  - cabinet-office-welfare-shelter-materials-2020
+  - takatsuki-disaster-support-program
 
 problem:
   keyPoints:

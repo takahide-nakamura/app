@@ -17,19 +17,19 @@ tags: ["富田", "踏切", "渋滞", "交通", "阪急京都線", "暮らし"]
 relatedActivities: []
 
 references:
-  - "takatsuki-administrative-policy-2026"
-  - "tonda-basic-concept"
   - "kinki-railway-crossing-safety-card-tonda-west"
-  - "crossing-improvement-promotion-act"
-  - "crossing-improvement-promotion-act-rules"
-  - "mlit-crossing-measures-current-issues"
-  - "mlit-smart-crossing"
   - "mlit-bottleneck-crossing-definition"
+  - "crossing-improvement-promotion-act-rules"
+  - "crossing-improvement-promotion-act"
+  - "takatsuki-administrative-policy-2026"
+  - "takatsuki-tonda-council-2026"
+  - "mlit-smart-crossing"
+  - "road-traffic-law-article-33"
   - "mlit-crossing-signal-case-studies"
   - "successful-case-kurosawa-akita-crossing"
-  - "road-traffic-law-article-33"
+  - "tonda-basic-concept"
+  - "mlit-crossing-measures-current-issues"
   - "house-question-2018-crossing-stop"
-  - "takatsuki-tonda-council-2026"
 
 
 problem:

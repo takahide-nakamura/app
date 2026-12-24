@@ -10,14 +10,14 @@ category: "🏥 医療・介護"
 tags: ["医療・介護", "高齢者", "介護保険", "要介護認定", "末期がん", "行政サービス"]
 
 references:
-  - takatsuki-audit-2025
   - takatsuki-care-application-process
-  - takatsuki-cancer-opinion-letter
   - mhlw-care-opinion-letter-2025
+  - takatsuki-cancer-opinion-letter
+  - takatsuki-mynaportal-care-renewal
   - mhlw-cancer-care-2024
+  - takatsuki-audit-2025
   - mhlw-certification-period-publication
   - mhlw-care-insurance-council-137
-  - takatsuki-mynaportal-care-renewal
 
 problem:
   keyPoints:

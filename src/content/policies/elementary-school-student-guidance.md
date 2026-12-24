@@ -10,19 +10,19 @@ tags: ["学校教育", "生徒指導", "いじめ", "子育て", "情報発信"]
 updated: "2026-12-22"
 relatedActivities: []
 references:
-  - takatsuki-ijime-status
   - takatsuki-council-elementary-guidance-2026
   - takatsuki-school-class-count-2026
+  - takatsuki-ijime-status
   - takatsuki-teacher-work-management-plan
-  - takatsuki-education-council-2025
   - mext-cocolo
   - mext-cocolo-progress-2025
   - mext-student-support-additional-staffing
   - osaka-staffing-allocation-policy
-  - 20251029-student-guidance-survey-results-and-measures
   - minoh-student-guidance-dedicated-teacher
   - yokohama-child-support-dedicated-teacher
   - kawanishi-support-room
+  - takatsuki-education-council-2025
+  - 20251029-student-guidance-survey-results-and-measures
 
 problem:
   keyPoints:

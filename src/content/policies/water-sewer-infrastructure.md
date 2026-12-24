@@ -10,11 +10,11 @@ tags: ["上下水道", "生活インフラ", "耐震化", "情報発信"]
 updated: "2026-12-22"
 relatedActivities: []
 references:
-  - takatsuki-water-sewer-seismic-plan-2025
   - takatsuki-water-basic-plan-implementation
-  - takatsuki-sewer-stock-management-plan
   - takatsuki-sewer-annual-report-2024
   - osaka-management-comparison-2024
+  - takatsuki-water-sewer-seismic-plan-2025
+  - takatsuki-sewer-stock-management-plan
 
 problem:
   paragraphs:

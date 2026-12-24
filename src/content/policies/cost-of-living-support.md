@@ -12,13 +12,13 @@ tags: ["物価高対策", "地域経済", "上下水道", "情報発信"]
 relatedActivities: []
 
 references:
-  - takatsuki-water-rate-council-2023
   - takatsuki-water-waiver-2026
   - takatsuki-voucher-seventh-2025
-  - hirakata-price-measures-2026
-  - takatsuki-industry-vision-plan-2024
   - takatsuki-cost-council-2026
   - osaka-municipal-finance-database-2026
+  - hirakata-price-measures-2026
+  - takatsuki-water-rate-council-2023
+  - takatsuki-industry-vision-plan-2024
 
 problem:
   keyPoints:

@@ -14,10 +14,10 @@ references:
   - takatsuki-medical-care-children-support
   - medical-care-children-support-act
   - cfa-medical-care-children-measures-2024
+  - takatsuki-medical-care-council-2025
   - suita-medical-care-nurse-dispatch-spec
   - suita-medical-care-nurse-recruitment-2026
   - fuchu-gakudo-medical-care-2027
-  - takatsuki-medical-care-council-2025
 
 problem:
   keyPoints:

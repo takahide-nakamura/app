@@ -11,11 +11,11 @@ tags: ["財政", "文化財", "情報発信"]
 relatedActivities: []
 references:
   - akutagawa-castle-preservation-plan
-  - takatsuki-historic-sites-committee-2026
   - takatsuki-budget-fy2026-release
+  - takatsuki-greenery-council-2024
   - takatsuki-history-museum-visitors-2025
   - takatsuki-comprehensive-plan-6-indicators
-  - takatsuki-greenery-council-2024
+  - takatsuki-historic-sites-committee-2026
   - osaka-municipal-finance-database-2026
 
 problem:

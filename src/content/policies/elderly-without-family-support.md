@@ -10,16 +10,16 @@ tags: ["高齢者", "終活", "成年後見", "情報発信"]
 updated: "2026-12-22"
 relatedActivities: []
 references:
+  - takatsuki-fire-annual-report-2025
+  - takatsuki-elderly-welfare-council-2025
   - mhlw-rights-advocacy-model-project
   - mhlw-budget-fy2026-rights-advocacy
   - mhlw-social-welfare-law-revision-2026
   - mhlw-hirakata-ending-support
-  - takatsuki-elderly-welfare-council-2025
-  - takatsuki-ending-support-council-2026
-  - takatsuki-guardianship-council-2024
-  - suita-corporate-guardianship-survey
   - neyagawa-family-like-support
-  - takatsuki-fire-annual-report-2025
+  - takatsuki-ending-support-council-2026
+  - suita-corporate-guardianship-survey
+  - takatsuki-guardianship-council-2024
 
 problem:
   keyPoints:
