@@ -18,6 +18,7 @@ import ConsultationWindows from "../../components/ConsultationWindows.astro";
 import { getBaseUrl, getCanonicalUrl } from "../../lib/siteUrl";
 import { isFeaturedPolicy } from "../../data/featuredPolicies";
 import { isPledgePolicy, integratedInto } from "../../data/pledgePolicies";
+import { policyOverviews } from "../../data/policyOverviews";
 import {
   resolveDisplayMode,
   shouldShowDetail,
@@ -72,6 +73,9 @@ const visibleProposals = (data.proposals ?? []).filter(
     !isOtherProposal ||
     (proposal.heading && !genericProposalHeadings.has(proposal.heading.trim())),
 );
+const overview = !isOtherProposal ? policyOverviews[slug as string] : undefined;
+// 詳細公開時は本文を概要（全17本でA4・20ページ程度）とし、細部は折りたたみへ
+const useOverview = showDetail && Boolean(overview);
 const isDev = import.meta.env.DEV;
 const prodDisplayMode = resolveDisplayMode(data.detailRelease);
 
@@ -147,13 +151,16 @@ export async function getStaticPaths() {
     <nav class="policy-toc" aria-label="このページの目次">
       <span class="meta-label toc-label">目次</span>
       <a href="#problem">何が起きているか</a>
-      {!isOtherProposal && <a href="#evaluation">現場の声と数字から分かること</a>}
-      {!isOtherProposal && <a href="#issues">どこが詰まっているか</a>}
+      {useOverview && <a href="#overview-proposals">提案</a>}
+      {useOverview && <a href="#overview-change">変わる暮らし</a>}
+      {useOverview && <a href="#detail">詳しく知りたい人へ</a>}
+      {!useOverview && !isOtherProposal && <a href="#evaluation">現場の声と数字から分かること</a>}
+      {!useOverview && !isOtherProposal && <a href="#issues">どこが詰まっているか</a>}
       {isOtherProposal && !integratedTarget && visibleProposals.length > 0 && <a href="#proposals">提案の要点</a>}
-      {showDetail && visibleProposals.length > 0 && <a href="#proposals">取り組むこと</a>}
-      {showDetail && data.limitations && <a href="#limitations">政策の限界</a>}
-      {!isOtherProposal && data.affectedPeople && <a href="#affected">影響を受ける人</a>}
-      {showDetail && data.faq && <a href="#faq">よくある質問</a>}
+      {!useOverview && showDetail && visibleProposals.length > 0 && <a href="#proposals">取り組むこと</a>}
+      {!useOverview && showDetail && data.limitations && <a href="#limitations">政策の限界</a>}
+      {!useOverview && !isOtherProposal && data.affectedPeople && <a href="#affected">影響を受ける人</a>}
+      {!useOverview && showDetail && data.faq && <a href="#faq">よくある質問</a>}
       {references.length > 0 && <a href="#references">根拠・出典</a>}
     </nav>
 
@@ -180,9 +187,32 @@ export async function getStaticPaths() {
     </script>
     <ShareButtons title={data.title} url={shareUrl} />
 
+    {useOverview && overview && (
+      <>
+        <PolicySection title="何が起きているか" icon="📍" id="problem">
+          <p class="overview-now">{overview.now}</p>
+        </PolicySection>
+        <PolicySection title="提案" icon="✅" id="overview-proposals" subtitle="目指す変化と、進め方の原則">
+          <ul class="overview-proposals">
+            {overview.proposals.map((item) => <li>{item}</li>)}
+          </ul>
+          <p class="proposal-note">
+            具体的な実施方法は、現場の声、費用対効果、法制度、担い手の状況を確認し、最も効果的で持続可能な方法を選ぶよう提案します。方法を見直す場合も、目的と判断基準は変えず、その理由と検証結果を市民に示します。
+          </p>
+        </PolicySection>
+        <PolicySection title="変わる暮らし" icon="🌱" id="overview-change">
+          <p class="overview-change">{overview.change}</p>
+        </PolicySection>
+      </>
+    )}
+
+    {useOverview && (
+      <Fragment set:html={'<details class="policy-detail-fold" id="detail"><summary>詳しく知りたい人へ<span class="fold-note">数字の根拠・課題の分析・政策の限界・よくある質問</span></summary>'} />
+    )}
+
     {/* ① 問題提起 */}
     {data.problem?.paragraphs && (
-      <PolicySection title="何が起きているか" icon="📍" id="problem" subtitle="問題提起">
+      <PolicySection title="何が起きているか" icon="📍" id={useOverview ? "problem-detail" : "problem"} subtitle="問題提起">
         <KeyPoints paragraphs={data.problem.paragraphs} points={data.problem.keyPoints} />
         {!isOtherProposal && (
           <div class="policy-paragraphs">
@@ -324,6 +354,8 @@ export async function getStaticPaths() {
       </PolicySection>
     )}
 
+    {useOverview && <Fragment set:html={'</details>'} />}
+
     {/* YouTube */}
       {data.youtube && (
         <YouTubeLink
@@ -392,6 +424,13 @@ export async function getStaticPaths() {
   line-height: 1.7;
   color: var(--color-text);
 }
+
+.overview-now, .overview-change { line-height: 1.9; margin: 0; }
+.overview-proposals { line-height: 1.85; margin: 0 0 1rem; padding-left: 1.4rem; }
+.overview-proposals li { margin-bottom: 0.5rem; }
+.policy-detail-fold { border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1rem 1.25rem; margin: 0 0 2rem; }
+.policy-detail-fold > summary { cursor: pointer; font-weight: 700; color: var(--color-party-primary); font-size: var(--text-lg); padding: 0.5rem 0; }
+.fold-note { display: block; font-weight: 400; font-size: var(--text-sm); color: var(--color-text-muted); margin-top: 0.25rem; }
 
 .other-proposal-note {
   padding: 1rem 1.25rem;
