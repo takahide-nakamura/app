@@ -153,6 +153,7 @@ export async function getStaticPaths() {
       <a href="#problem">何が起きているか</a>
       {useOverview && <a href="#overview-proposals">提案</a>}
       {useOverview && <a href="#overview-change">変わる暮らし</a>}
+      {useOverview && data.faq && <a href="#faq">よくある質問</a>}
       {useOverview && <a href="#detail">詳しく知りたい人へ</a>}
       {!useOverview && !isOtherProposal && <a href="#evaluation">現場の声と数字から分かること</a>}
       {!useOverview && !isOtherProposal && <a href="#issues">どこが詰まっているか</a>}
@@ -206,8 +207,19 @@ export async function getStaticPaths() {
       </>
     )}
 
+    {useOverview && data.faq && data.faq.length > 0 && (
+      <PolicySection title="よくある質問" icon="❓" id="faq" subtitle="想定される疑問への答え">
+        {data.faq.map((item) => (
+          <div class="faq-item">
+            <h3>Q. {item.question}</h3>
+            <p>A. <InlineText text={item.answer} /></p>
+          </div>
+        ))}
+      </PolicySection>
+    )}
+
     {useOverview && (
-      <Fragment set:html={'<details class="policy-detail-fold" id="detail"><summary>詳しく知りたい人へ<span class="fold-note">数字の根拠・課題の分析・政策の限界・よくある質問</span></summary>'} />
+      <Fragment set:html={'<details class="policy-detail-fold" id="detail"><summary>詳しく知りたい人へ<span class="fold-note">数字の根拠・課題の分析・政策の限界</span></summary>'} />
     )}
 
     {/* ① 問題提起 */}
@@ -343,7 +355,7 @@ export async function getStaticPaths() {
       </PolicySection>
     )}
 
-    {showDetail && data.faq && data.faq.length > 0 && (
+    {showDetail && !useOverview && data.faq && data.faq.length > 0 && (
       <PolicySection title="よくある質問" icon="❓" id="faq" subtitle="想定される疑問への答え">
         {data.faq.map((item) => (
           <div class="faq-item">
