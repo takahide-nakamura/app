@@ -274,7 +274,7 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
               withSubthemes(group)!.map((sub) => (
                 <div class="subtheme-group">
                   <h3 class="subtheme-heading">{sub.name}</h3>
-                  <div class="cards-grid">
+                  <div class="policy-list">
                     {sub.items.map((policy) => (
                       <div
                         class="policy-item"
@@ -290,6 +290,7 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
                           category={policy.category}
                           available={policy.available}
                           badge={!import.meta.env.PROD && policy.isDraft ? "下書き" : undefined}
+                          variant="list"
                         />
                       </div>
                     ))}
@@ -297,7 +298,7 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
                 </div>
               ))
             ) : (
-            <div class="cards-grid">
+            <div class="policy-list">
               {
                 group.items.map((policy) => (
                   <div
@@ -314,6 +315,7 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
                       category={policy.category}
                       available={policy.available}
                       badge={!import.meta.env.PROD && policy.isDraft ? "下書き" : undefined}
+                      variant="list"
                     />
                   </div>
                 ))
@@ -330,7 +332,7 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
         <p class="other-lead">
           公約の中心には置いていませんが、暮らしを良くする提案として取り組みを続けます。
         </p>
-        <div class="cards-grid">
+        <div class="policy-list">
           {otherPolicies.map((policy) => (
             <div
               class="policy-item"
@@ -344,6 +346,7 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
                 category={policy.category}
                 available={policy.available}
                 badge={!import.meta.env.PROD && policy.isDraft ? "下書き" : undefined}
+                variant="list"
               />
             </div>
           ))}
@@ -487,15 +490,23 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
 }
 
 .subtheme-group {
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.subtheme-group:last-child {
+  margin-bottom: 0;
 }
 
 .subtheme-heading {
-  margin: 1.25rem 0 0.75rem;
+  margin: 1.75rem 0 1rem;
   font-size: var(--text-lg);
   color: var(--color-party-primary);
   border-left: 4px solid var(--color-party-accent, #f5b500);
   padding-left: 0.6rem;
+}
+
+.subtheme-group:first-of-type .subtheme-heading {
+  margin-top: 0;
 }
 
 .hero {
@@ -746,7 +757,7 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
 
 .category-section h2 {
   color: var(--color-party-primary);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
   padding-bottom: 0.6rem;
   font-size: var(--text-2xl);
   border-bottom: 2px solid var(--color-border);
@@ -764,14 +775,27 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
   border-radius: var(--radius-full);
 }
 
-.cards-grid > * {
+.cards-grid > *,
+.policy-list > * {
   min-width: 0;
 }
 
+/* まず読んでほしい政策（3件）は横並びで見せる */
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 1.5rem;
+}
+
+/* 政策一覧は1行1列。題名と要点を横に長く読めるようにする */
+.policy-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.policy-list .policy-item {
+  min-width: 0;
 }
 
 .pc-br {
@@ -786,7 +810,8 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
 
 /* スマホではカード間隔と見出しを詰めてスクロール量を減らす */
 @media (max-width: 767px) {
-  .cards-grid {
+  .cards-grid,
+  .policy-list {
     grid-template-columns: 1fr;
     gap: 0.75rem;
   }

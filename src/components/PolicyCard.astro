@@ -11,6 +11,7 @@ interface Props {
   available:boolean;
   badge?:string;
   category?:string;
+  variant?:"card" | "list";
 }
 
 const {
@@ -20,7 +21,8 @@ const {
   href,
   available,
   badge,
-  category
+  category,
+  variant = "card"
 } = Astro.props;
 
 // tagsが配列であることを保証
@@ -31,7 +33,7 @@ const url = `${base}${href.replace(/^\//, "")}`;
 const policySlug = href.replace(/^\/?policy\//, "").replace(/\/$/, "");
 ---
 
-<article class="policy-card">
+<article class:list={["policy-card", variant === "list" && "policy-card--list"]}>
   {badge && <p class="draft-badge">{badge}</p>}
   <h3>{
     available ? (
@@ -181,6 +183,49 @@ const policySlug = href.replace(/^\/?policy\//, "").replace(/\/$/, "");
 
 .card-title-link:hover {
   text-decoration: underline;
+}
+
+/* 一覧用（横長リスト）：題名は1〜2行、要約は読みやすい行長に抑え、ボタンは右側に置く */
+@media (min-width: 768px) {
+  .policy-card--list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    height: auto;
+  }
+
+  .policy-card--list .draft-badge,
+  .policy-card--list h3 {
+    grid-column: 1 / -1;
+  }
+
+  .policy-card--list h3 {
+    margin-bottom: 0.5rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .policy-card--list .summary {
+    grid-column: 1 / -1;
+    max-width: 46em;
+    line-height: 1.75;
+    margin-bottom: 0.75rem;
+  }
+
+  .policy-card--list .tags {
+    grid-column: 1;
+    align-self: center;
+    margin-bottom: 0;
+  }
+
+  .policy-card--list .more {
+    grid-column: 2;
+    align-self: center;
+    justify-self: end;
+    margin: 0;
+    white-space: nowrap;
+  }
 }
 
 /* スマホではリスト型：要約は2行まで、「詳しく見る」ボタンは省き（カード全体がリンク）、右端に「›」を表示 */
