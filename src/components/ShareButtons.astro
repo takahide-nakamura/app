@@ -10,9 +10,9 @@ const encodedUrl = encodeURIComponent(url);
 
 <div class="share-buttons">
   <span class="share-label">家族や知人に送る</span>
-  <a class="share-btn share-line" href={`https://social-plugins.line.me/lineit/share?url=${encodedUrl}`} target="_blank" rel="noopener noreferrer">LINEで送る</a>
-  <a class="share-btn share-x" href={`https://twitter.com/intent/tweet?text=${text}&url=${encodedUrl}`} target="_blank" rel="noopener noreferrer">Xで共有</a>
-  <button type="button" class="share-btn share-copy" data-copy-url={url}>リンクをコピー</button>
+  <a class="share-btn share-line" href={`https://social-plugins.line.me/lineit/share?url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" data-ga-event="click_share" data-ga-location="share_buttons" data-ga-destination="line" data-ga-destination-type="share">LINEで送る</a>
+  <a class="share-btn share-x" href={`https://twitter.com/intent/tweet?text=${text}&url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" data-ga-event="click_share" data-ga-location="share_buttons" data-ga-destination="x" data-ga-destination-type="share">Xで共有</a>
+  <button type="button" class="share-btn share-copy" data-copy-url={url} data-ga-event="click_share" data-ga-location="share_buttons" data-ga-destination="copy_link" data-ga-destination-type="share">リンクをコピー</button>
 </div>
 
 <script>
@@ -54,6 +54,7 @@ const encodedUrl = encodeURIComponent(url);
   cursor: pointer;
 }
 .share-btn:hover { text-decoration: none; box-shadow: var(--shadow-sm); }
-.share-line { background: #06c755; border-color: #06c755; color: #fff; }
+/* 白文字はLINEグリーン上で2.26:1のため濃色文字（約7:1） */
+.share-line { background: #06c755; border-color: #06c755; color: var(--color-text); }
 .share-x { background: #000; border-color: #000; color: #fff; }
 </style>

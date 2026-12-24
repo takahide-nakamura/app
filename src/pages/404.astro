@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE_NAME } from '../data/site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getBaseUrl } from '../lib/siteUrl';
+
+const base = getBaseUrl();
+---
+
+<Layout
+  title={`ページが見つかりません｜${SITE_NAME}`}
+  description="お探しのページは見つかりませんでした。トップページ、政策一覧、相談窓口からお探しください。"
+  noindex
+>
+  <Header />
+
+  <main class="not-found-page page-content" id="main-content" tabindex="-1">
+    <div class="content-inner">
+      <h1>ページが見つかりません</h1>
+      <p>
+        お探しのページは、移動したか、削除された可能性があります。
+        アドレスの入力間違いがないかご確認のうえ、次のページからお探しください。
+      </p>
+      <ul class="not-found-links">
+        <li><a class="btn btn-primary" href={base}>トップページへ</a></li>
+        <li><a class="btn btn-secondary" href={`${base}policy/`}>政策一覧へ</a></li>
+        <li><a class="btn btn-secondary" href={`${base}consultation/`}>相談窓口へ</a></li>
+      </ul>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .not-found-page h1 {
+    color: var(--color-party-primary);
+  }
+
+  .not-found-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+  }
+</style>

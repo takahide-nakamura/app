@@ -5,8 +5,8 @@
  */
 export const policySearchKeywords: Record<string, string[]> = {
   // 🏥 医療・介護
-  "care-certification": ["親の介護", "認定が遅い", "主治医の書類", "介護申請"],
-  "elderly-without-family-support": ["身寄り", "ひとり暮らし", "終活", "成年後見"],
+  "care-certification": ["親の介護", "認定が遅い", "主治医の書類", "介護申請", "認知症"],
+  "elderly-without-family-support": ["身寄り", "ひとり暮らし", "終活", "成年後見", "認知症"],
   "heatstroke-prevention-elderly": ["暑さ", "エアコン", "救急搬送"],
   "vaccine-subsidy-gaps": ["予防接種", "帯状疱疹", "肺炎球菌"],
   "child-medical-expenses-policy": ["子どもの医療費", "小児科", "病院代"],

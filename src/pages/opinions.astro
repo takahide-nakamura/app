@@ -495,7 +495,8 @@ const categoryCounts = new Map(
     background: rgba(208, 166, 50, 0.08);
   }
   .opinion-card.is-resolved .response-box strong {
-    color: var(--color-personal-brand-hover);
+    /* 白背景で基準を満たす濃い金色（.btn-secondaryと同色） */
+    color: color-mix(in srgb, var(--color-personal-brand) 62%, black);
   }
 
   .category-tag {

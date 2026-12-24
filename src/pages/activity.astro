@@ -127,7 +127,7 @@ if (months.length > 0) {
                   .map((item) => (
                     <article class="activity-card" data-month={item.month}>
                       {item.thumbnail ? (
-                        <img class="card-thumbnail" src={item.thumbnail} alt={item.title} />
+                        <img class="card-thumbnail" src={item.thumbnail} alt={item.title} loading="lazy" decoding="async" />
                       ) : (
                         <div class="card-placeholder" aria-hidden="true">活動記録</div>
                       )}
