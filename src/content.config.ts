@@ -3,6 +3,12 @@ import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 import { policyCategories } from "./data/policyCategories";
 
+/**
+ * スキーマはすべて strictObject（未知キーはエラー）。
+ * `draf: true` のようなキー名のタイプミスが黙って捨てられ、
+ * 下書きが本番公開される事故を防ぐため。
+ */
+
 const dateSchema = z
   .string()
   .regex(
@@ -13,7 +19,7 @@ const dateSchema = z
 /**
  * 政策本文内の「段落」の共通構造
  */
-const paragraphsSchema = z.object({
+const paragraphsSchema = z.strictObject({
   keyPoints: z.array(z.string().min(1)).optional(),
   paragraphs: z.array(z.string().min(1)),
 });
@@ -27,9 +33,9 @@ const paragraphsSchema = z.object({
  * objective:
  *   公的資料・統計・制度等に基づく客観的評価
  */
-const evaluationSchema = z.object({
+const evaluationSchema = z.strictObject({
   subjective: z
-    .object({
+    .strictObject({
       heading: z.string(),
       keyPoints: z.array(z.string().min(1)).optional(),
       paragraphs: z.array(z.string().min(1)),
@@ -37,7 +43,7 @@ const evaluationSchema = z.object({
     .optional(),
 
   objective: z
-    .object({
+    .strictObject({
       heading: z.string(),
       keyPoints: z.array(z.string().min(1)).optional(),
       paragraphs: z.array(z.string().min(1)),
@@ -48,7 +54,7 @@ const evaluationSchema = z.object({
 /**
  * 課題1件の構造
  */
-const issueSchema = z.object({
+const issueSchema = z.strictObject({
   title: z.string().min(1),
   description: z.string().min(1),
 });
@@ -56,7 +62,7 @@ const issueSchema = z.object({
 /**
  * 政策提案1ブロックの構造
  */
-const proposalSchema = z.object({
+const proposalSchema = z.strictObject({
   heading: z.string().min(1),
   items: z.array(z.string().min(1)),
 });
@@ -64,7 +70,7 @@ const proposalSchema = z.object({
 /**
  * 制約・限界の構造
  */
-const limitationsSchema = z.object({
+const limitationsSchema = z.strictObject({
   keyPoints: z.array(z.string().min(1)).optional(),
   paragraphs: z.array(z.string().min(1)),
 });
@@ -80,7 +86,7 @@ const policies = defineCollection({
     base: "./src/content/policies",
   }),
 
-  schema: z.object({
+  schema: z.strictObject({
     /**
      * 基本情報
      */
@@ -110,7 +116,7 @@ const policies = defineCollection({
      *
      * src/data/policyCategories.ts と同じ定義を使用する。
      */
-    category: z.enum(policyCategories).optional(),
+    category: z.enum(policyCategories),
 
     /**
      * 検索・分類用タグ
@@ -186,7 +192,7 @@ const policies = defineCollection({
      * YouTube動画
      */
     youtube: z
-      .object({
+      .strictObject({
         title: z.string().min(1),
         url: z.url(),
       })
@@ -227,7 +233,7 @@ const policies = defineCollection({
      */
     affectedPeople: z
       .array(
-        z.object({
+        z.strictObject({
           label: z.string().min(1),
           description: z.string().min(1),
         })
@@ -239,7 +245,7 @@ const policies = defineCollection({
      */
     faq: z
       .array(
-        z.object({
+        z.strictObject({
           question: z.string().min(1),
           answer: z.string().min(1),
         })
@@ -258,7 +264,7 @@ const activities = defineCollection({
     pattern: "**/*.md",
     base: "./src/content/activities",
   }),
-  schema: z.object({
+  schema: z.strictObject({
     title: z.string().min(1),
     summary: z.string().min(1),
     date: dateSchema,
@@ -286,7 +292,7 @@ const sources = defineCollection({
     base: "./src/content/sources",
   }),
 
-  schema: z.object({
+  schema: z.strictObject({
     /**
      * 資料タイトル
      */
@@ -385,7 +391,7 @@ const pages = defineCollection({
     pattern: "**/*.md",
     base: "./src/content/pages",
   }),
-  schema: z.object({
+  schema: z.strictObject({
     title: z.string(),
     draft: z.boolean().optional().default(false),
     updated: dateSchema.optional(),
