@@ -3,7 +3,6 @@ import { getBaseUrl } from "../lib/siteUrl";
 
 const base = getBaseUrl();
 import { politicalAffiliation } from "../data/politicalAffiliation";
-import SocialLinks from "./SocialLinks.astro";
 ---
 <header class="site-header">
   <div class="header-inner container">
@@ -50,7 +49,6 @@ import SocialLinks from "./SocialLinks.astro";
           />
        </a>
      )}
-        <SocialLinks compact location="header" />
     </div>
   </div>
 </header>
@@ -200,8 +198,7 @@ import SocialLinks from "./SocialLinks.astro";
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.5rem 1rem;
+  gap: 1rem;
 }
 .global-nav {
   display: flex;
@@ -269,23 +266,12 @@ import SocialLinks from "./SocialLinks.astro";
     gap: 0.4rem;
   }
 
-  /*
-   * ナビはスライドさせず、折り返して全部見せる。
-   * display: contents でナビのリンクを右側グループの折り返しに直接流し、
-   * SNS（スマホはLINEとnote）がナビ2行目の空きに入るようにして、
-   * ヘッダーの行数を増やさない。
-   */
+  /* ナビはスライドさせず、折り返して全部見せる */
   .global-nav {
-    display: contents;
-  }
-
-  /* 見た目の順序：ナビ → SNS → 文字大（文字大は従来どおり最後の行） */
-  :global(.site-header .social-links--compact) {
-    order: 1;
-  }
-
-  .font-size-toggle {
-    order: 2;
+    justify-content: center;
+    gap: 0.15rem 0.35rem;
+    flex-wrap: wrap;
+    max-width: 100%;
   }
 
   .global-nav a {

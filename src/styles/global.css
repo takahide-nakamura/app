@@ -447,9 +447,8 @@ article:focus-within {
 .site-header .social-links--compact {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
-  flex-wrap: wrap;
-  justify-content: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
   margin: 0;
 }
 
@@ -457,9 +456,8 @@ article:focus-within {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  /* タップ領域44pxを確保する */
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 1.75rem;
+  height: 1.75rem;
   color: var(--color-text);
   text-decoration: none;
 }
@@ -516,13 +514,6 @@ article:focus-within {
   .social-links--compact a {
     width: 2.75rem;
     height: 2.75rem;
-  }
-
-  /* ヘッダーは公式LINEとnoteだけ表示する（他はフッター等で表示） */
-  .site-header
-    .social-links--compact
-    a:not([aria-label="note"]):not([aria-label="公式LINE"]) {
-    display: none;
   }
 }
 
