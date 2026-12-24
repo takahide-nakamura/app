@@ -42,6 +42,9 @@ const entries = [
               src={`${base}images/social/${key}.svg`}
               alt=""
               aria-hidden="true"
+              width="24"
+              height="24"
+              loading="lazy"
             />
           ) : social.description ? (
             <span class="social-main">
@@ -50,6 +53,9 @@ const entries = [
                 src={`${base}images/social/${key}.svg`}
                 alt=""
                 aria-hidden="true"
+                width="22"
+                height="22"
+                loading="lazy"
               />
               <span class="social-text">
                 <span class="social-name">{social.name}</span>
