@@ -1,6 +1,5 @@
 ---
 import { getCollection } from "astro:content";
-import { SITE_NAME } from '../../data/site';
 import { getPolicy } from "../../lib/getPolicy";
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
@@ -14,6 +13,7 @@ import ProposalList from "../../components/policy/ProposalList.astro";
 import YouTubeLink from "../../components/policy/YouTubeLink.astro";
 import KeyPoints from "../../components/policy/KeyPoints.astro";
 import ShareButtons from "../../components/ShareButtons.astro";
+import BreadcrumbJsonLd from "../../components/BreadcrumbJsonLd.astro";
 import ConsultationWindows from "../../components/ConsultationWindows.astro";
 import { getBaseUrl, getCanonicalUrl } from "../../lib/siteUrl";
 import { isFeaturedPolicy } from "../../data/featuredPolicies";
@@ -30,6 +30,7 @@ const shareUrl = getCanonicalUrl(Astro.url.pathname, Astro.site ?? Astro.url).to
 const {
   content: data,
   references,
+  relatedActivities,
 } = await getPolicy(slug as string);
 
 // 詳細表示の判定（開発時は常に詳細表示、本番は policyDisplay.ts の設定に従う）
@@ -87,11 +88,17 @@ export async function getStaticPaths() {
 ---
 
 <Layout
-  title={`${data.title || '政策詳細'}｜高槻市の政策｜中村たかひで｜${SITE_NAME}`}
+  title={`${data.title || '政策詳細'}｜高槻市の政策・中村たかひで`}
   description={data.description || ''}
   policyCategory={data.category}
 >
   <Header />
+  <BreadcrumbJsonLd items={[
+    { name: "ホーム", path: "/" },
+    { name: "政策", path: "policy/" },
+    ...(categoryAnchor ? [{ name: data.category as string, path: `policy/#${categoryAnchor}` }] : []),
+    { name: data.title as string, path: Astro.url.pathname },
+  ]} />
 
   <main class="policy-detail page-content" id="main-content" tabindex="-1">
     <nav class="breadcrumb" aria-label="パンくずリスト">
@@ -332,6 +339,21 @@ export async function getStaticPaths() {
     <ConsultationWindows category={data.category as string} />
 
     <nav class="policy-footer-nav" aria-label="関連する政策と政策一覧への案内">
+      {relatedActivities.length > 0 && (
+        <div class="related-policies">
+          <h2>この政策に関連する活動</h2>
+          <ul class="related-list">
+            {relatedActivities.map((activity) => (
+              <li>
+                <a class="related-link" href={`${base}${activity.href.replace(/^\//, "")}`}>
+                  <span>{activity.title}</span>
+                  <span class="related-arrow" aria-hidden="true">›</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {relatedPolicies.length > 0 && (
         <div class="related-policies">
           <h2>同じ分野の政策</h2>
