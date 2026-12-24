@@ -5,6 +5,7 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { getBaseUrl } from '../../lib/siteUrl';
+import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd.astro';
 
 const base = getBaseUrl();
 
@@ -34,6 +35,11 @@ const resolveImage = (src: string) =>
   description={activity.data.summary}
 >
   <Header />
+  <BreadcrumbJsonLd items={[
+    { name: "ホーム", path: "/" },
+    { name: "活動", path: "activity/" },
+    { name: activity.data.title, path: Astro.url.pathname },
+  ]} />
 
   <main class="activity-detail container" id="main-content" tabindex="-1">
     <nav class="breadcrumb" aria-label="パンくずリスト">
