@@ -28,7 +28,11 @@ const BUILD_DATE = new Date().toISOString().split("T")[0];
 const displayDate = updated || BUILD_DATE;
 ---
 
-<section class="policy-hero">
+<section class="policy-hero" id="policy-hero">
+  <script is:inline>
+    const v = new URLSearchParams(location.search).get('hero');
+    if (v) document.getElementById('policy-hero')?.setAttribute('data-hero', v);
+  </script>
   {categoryImage && (
     <figure class="policy-hero-image">
       <img src={`${base}${categoryImage.src}`} alt={categoryImage.alt} />
@@ -159,4 +163,21 @@ const displayDate = updated || BUILD_DATE;
     order: 5;
   }
 }
+  /* 結論文デザイン候補（?hero=b / c / d で切替、無指定は現行の金の枠） */
+  .policy-hero[data-hero="b"] .conclusion {
+    background: var(--color-party-primary);
+    border-color: var(--color-personal-brand);
+    color: #fff;
+  }
+  .policy-hero[data-hero="c"] .conclusion {
+    background: color-mix(in srgb, var(--color-personal-brand) 10%, white);
+    border: none;
+    border-left: 6px solid var(--color-personal-brand);
+    text-align: left;
+  }
+  .policy-hero[data-hero="d"] .conclusion {
+    background: white;
+    border: 2px solid var(--color-party-primary);
+    box-shadow: 6px 6px 0 color-mix(in srgb, var(--color-personal-brand) 55%, white);
+  }
 </style>
