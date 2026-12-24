@@ -76,6 +76,8 @@ const visibleProposals = (data.proposals ?? []).filter(
 const overview = !isOtherProposal ? policyOverviews[slug as string] : undefined;
 // 詳細公開時は本文を概要（全17本でA4・20ページ程度）とし、細部は折りたたみへ
 const useOverview = showDetail && Boolean(overview);
+// サマリー版（詳細公開前）は概要版より短く：何が起きているか＋課題の見出し＋ご意見案内
+const useSummarySlim = !isOtherProposal && !showDetail && Boolean(overview);
 const isDev = import.meta.env.DEV;
 const prodDisplayMode = resolveDisplayMode(data.detailRelease);
 
@@ -155,12 +157,12 @@ export async function getStaticPaths() {
       {useOverview && <a href="#overview-change">変わる暮らし</a>}
       {useOverview && data.faq && <a href="#faq">よくある質問</a>}
       {useOverview && <a href="#detail">詳しく知りたい人へ</a>}
-      {!useOverview && !isOtherProposal && <a href="#evaluation">現場の声と数字から分かること</a>}
+      {!useOverview && !useSummarySlim && !isOtherProposal && <a href="#evaluation">現場の声と数字から分かること</a>}
       {!useOverview && !isOtherProposal && <a href="#issues">どこが詰まっているか</a>}
       {isOtherProposal && !integratedTarget && visibleProposals.length > 0 && <a href="#proposals">提案の要点</a>}
       {!useOverview && showDetail && visibleProposals.length > 0 && <a href="#proposals">取り組むこと</a>}
       {!useOverview && showDetail && data.limitations && <a href="#limitations">政策の限界</a>}
-      {!useOverview && !isOtherProposal && data.affectedPeople && <a href="#affected">影響を受ける人</a>}
+      {!useOverview && !useSummarySlim && !isOtherProposal && data.affectedPeople && <a href="#affected">影響を受ける人</a>}
       {!useOverview && showDetail && data.faq && <a href="#faq">よくある質問</a>}
       {references.length > 0 && <a href="#references">根拠・出典</a>}
     </nav>
@@ -225,19 +227,25 @@ export async function getStaticPaths() {
     {/* ① 問題提起 */}
     {data.problem?.paragraphs && (
       <PolicySection title="何が起きているか" icon="📍" id={useOverview ? "problem-detail" : "problem"} subtitle="問題提起">
-        <KeyPoints paragraphs={data.problem.paragraphs} points={data.problem.keyPoints} />
-        {!isOtherProposal && (
-          <div class="policy-paragraphs">
-            {data.problem.paragraphs.map((paragraph: string) => (
-              <p><InlineText text={paragraph} /></p>
-            ))}
-          </div>
+        {useSummarySlim && overview ? (
+          <p class="overview-now">{overview.now}</p>
+        ) : (
+          <>
+            <KeyPoints paragraphs={data.problem.paragraphs} points={data.problem.keyPoints} />
+            {!isOtherProposal && (
+              <div class="policy-paragraphs">
+                {data.problem.paragraphs.map((paragraph: string) => (
+                  <p><InlineText text={paragraph} /></p>
+                ))}
+              </div>
+            )}
+          </>
         )}
       </PolicySection>
     )}
 
     {/* ① 評価 (主観 / 客観) ※概要版では表示しない */}
-    {!isOtherProposal && (showDetail || data.evaluation?.subjective?.paragraphs) && data.evaluation && (
+    {!isOtherProposal && !useSummarySlim && (showDetail || data.evaluation?.subjective?.paragraphs) && data.evaluation && (
       <PolicySection title="現場の声と数字から分かること" icon="📊" id="evaluation" subtitle="評価">
         {/* 主観的評価 */}
         {data.evaluation.subjective?.paragraphs && (
@@ -278,7 +286,7 @@ export async function getStaticPaths() {
               )}
 
               {/* 課題の説明文は概要版でも表示する（問題の分析は公開し、対策の設計は詳細に残す） */}
-              {issue?.description && (
+              {!useSummarySlim && issue?.description && (
                 <p><InlineText text={issue.description} /></p>
               )}
             </article>
@@ -345,7 +353,7 @@ export async function getStaticPaths() {
       </PolicySection>
     )}
 
-    {!isOtherProposal && data.affectedPeople && data.affectedPeople.length > 0 && (
+    {!isOtherProposal && !useSummarySlim && data.affectedPeople && data.affectedPeople.length > 0 && (
       <PolicySection title="影響を受ける人" icon="🙋" id="affected" subtitle="この政策が関係する人">
         <ul class="affected-list">
           {data.affectedPeople.map((person) => (
