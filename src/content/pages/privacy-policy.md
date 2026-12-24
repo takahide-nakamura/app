@@ -86,9 +86,9 @@ Googleフォームを利用して、以下の情報を取得します。
 * 個人の特定：お名前や連絡先などは取得しません。個人を特定する目的では利用せず、暮らしの声・お問い合わせフォームに入力された情報と結び付けて利用することもありません。
 * 広告への不使用：広告配信、リマーケティング、広告のパーソナライズには利用しません。
 * 保持期間：14か月
-* 停止の方法：ブラウザのCookie設定を変更する、または「Google アナリティクス オプトアウト アドオン」（https://tools.google.com/dlpage/gaoptout） を利用することで、情報の取得を停止できます。停止しても、本サイトはご利用いただけます。
+* 停止の方法：ブラウザのCookie設定を変更する、または「Google アナリティクス オプトアウト アドオン」（[https://tools.google.com/dlpage/gaoptout](https://tools.google.com/dlpage/gaoptout)） を利用することで、情報の取得を停止できます。停止しても、本サイトはご利用いただけます。
 
-Googleによる情報の取扱いについては、Googleが公開している「Googleのサービスを使用するサイトやアプリからの情報のGoogleによる使用」（https://policies.google.com/technologies/partner-sites） をご覧ください。
+Googleによる情報の取扱いについては、Googleが公開している「Googleのサービスを使用するサイトやアプリからの情報のGoogleによる使用」（[https://policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites)） をご覧ください。
 
 ### （6）要配慮個人情報について
 
