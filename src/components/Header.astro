@@ -25,7 +25,7 @@ import { politicalAffiliation } from "../data/politicalAffiliation";
           <a href={`${base}opinions/`}>暮らしの声</a>
           <a
             href={`${base}contact/`}
-            onclick="gtag('event', 'click_contact_page', { link_location: 'header', destination: 'contact', destination_type: 'page' })"
+            data-ga-event="click_contact_page" data-ga-location="header" data-ga-destination="contact" data-ga-destination-type="page"
           >
             お問い合わせ
           </a>
