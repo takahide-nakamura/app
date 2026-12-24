@@ -279,7 +279,7 @@ export async function getStaticPaths() {
     {!isOtherProposal && data.issues && data.issues.length > 0 && (
       <PolicySection title="どこが詰まっているか" icon="⚠️" id="issues" subtitle="課題抽出">
         <div class="issue-grid">
-          {data.issues.map((issue) => (
+          {(useSummarySlim ? data.issues.slice(0, 3) : data.issues).map((issue) => (
             <article class="issue-card">
               {issue?.title && (
                 <h3>{issue.title}</h3>
