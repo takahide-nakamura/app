@@ -1,4 +1,5 @@
 import { getCollection, getEntries } from "astro:content";
+import { getBaseUrl } from "./siteUrl";
 
 export async function getPolicy(slug: string) {
   const allPolicies = await getCollection("policies", ({ data }) => {
@@ -23,7 +24,7 @@ export async function getPolicy(slug: string) {
   const relatedActivities = activityEntries.map((activity) => ({
     title: activity.data.title,
     summary: activity.data.summary,
-    href: `/activity/${activity.id}/`,
+    href: `${getBaseUrl()}activity/${activity.id.replace(/\.md$/, "")}/`,
   }));
 
   // 参考資料データを参照から取得

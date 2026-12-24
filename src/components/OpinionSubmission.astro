@@ -1,39 +1,44 @@
 ---
 import { opinionFormUrl } from "../data/opinionForm";
-
-const formId = `opinion-form-${Math.random().toString(36).slice(2)}`;
 ---
 
 <div class="opinion-submission">
   <h2>ご意見を送る前に</h2>
-  <label class="confirmation-label" for={formId}>
-    <input id={formId} type="checkbox" />
+  <label class="confirmation-label">
+    <input type="checkbox" />
     <span>暮らしの声の運用ルールを確認しました</span>
   </label>
 
-  <a
-    class="submission-button is-disabled"
-    href={opinionFormUrl}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-disabled="true"
-    tabindex="-1"
-    onclick="gtag('event', 'click_opinion_form', { link_location: 'opinion_rules', destination: 'opinion_form', destination_type: 'form' })"
+  <button
+    type="button"
+    class="submission-button"
+    data-opinion-form-url={opinionFormUrl}
+    disabled
   >
     ご意見・困りごとを送る（Googleフォーム）
-  </a>
+  </button>
 </div>
 
 <script>
   const submission = document.querySelector<HTMLElement>(".opinion-submission");
   const checkbox = submission?.querySelector<HTMLInputElement>("input[type='checkbox']");
-  const button = submission?.querySelector<HTMLAnchorElement>(".submission-button");
+  const button = submission?.querySelector<HTMLButtonElement>(".submission-button");
 
   checkbox?.addEventListener("change", () => {
-    const enabled = checkbox.checked;
-    button?.classList.toggle("is-disabled", !enabled);
-    button?.setAttribute("aria-disabled", String(!enabled));
-    button?.setAttribute("tabindex", enabled ? "0" : "-1");
+    if (button) button.disabled = !checkbox.checked;
+  });
+
+  button?.addEventListener("click", () => {
+    const gtag = (window as typeof window & {
+      gtag?: (...args: unknown[]) => void;
+    }).gtag;
+    gtag?.("event", "click_opinion_form", {
+      link_location: "opinion_rules",
+      destination: "opinion_form",
+      destination_type: "form",
+    });
+    const url = button.dataset.opinionFormUrl;
+    if (url) window.open(url, "_blank", "noopener,noreferrer");
   });
 </script>
 
@@ -71,21 +76,23 @@ const formId = `opinion-form-${Math.random().toString(36).slice(2)}`;
     display: inline-block;
     margin-top: 1.5rem;
     padding: 0.9rem 1.5rem;
+    border: none;
     border-radius: var(--radius-md);
     background: var(--color-party-primary);
     color: var(--color-text-inverse);
+    font: inherit;
     font-weight: 700;
     text-decoration: none;
+    cursor: pointer;
   }
 
   .submission-button:hover {
     background: var(--color-party-primary-hover);
   }
 
-  .submission-button.is-disabled {
+  .submission-button:disabled {
     background: var(--color-border-strong);
     color: var(--color-text-muted);
     cursor: not-allowed;
-    pointer-events: none;
   }
 </style>

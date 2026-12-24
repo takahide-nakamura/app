@@ -134,6 +134,10 @@ export const policyTags: Record<string, PolicyTagMeta> = {
   reading: "せいねんこうけん",
   category: "🏥 医療・介護",
   },
+  "熱中症": {
+    reading: "ねっちゅうしょう",
+    category: "🏥 医療・介護",
+  },
   "予防接種": {
   reading: "よぼうせっしゅ",
   category: "🏥 医療・介護",
@@ -433,6 +437,10 @@ export const policyTags: Record<string, PolicyTagMeta> = {
   },
   "耐震化": {
     reading: "たいしんか",
+    category: "🏙️ 暮らし",
+  },
+  "マンション": {
+    reading: "まんしょん",
     category: "🏙️ 暮らし",
   },
   "空き家": {
