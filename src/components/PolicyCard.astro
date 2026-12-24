@@ -29,14 +29,13 @@ const safeTags = Array.isArray(tags) ? tags : [];
 // リンク先URLはここで組み立てる（属性内に複雑な式を書かない）
 const url = `${base}${href.replace(/^\//, "")}`;
 const policySlug = href.replace(/^\/?policy\//, "").replace(/\/$/, "");
-const clickPolicyEvent = `gtag('event', 'click_policy', { link_location: 'policy_card', destination: 'policy', destination_type: 'policy', policy_slug: '${policySlug}', policy_category: '${category ?? ""}' })`;
 ---
 
 <article class="policy-card">
   {badge && <p class="draft-badge">{badge}</p>}
   <h3>{
     available ? (
-      <a class="card-title-link" href={url} onclick={clickPolicyEvent}>{title}</a>
+      <a class="card-title-link" href={url} data-policy-slug={policySlug} data-policy-category={category ?? ""}>{title}</a>
     ) : (
       title
     )
@@ -59,7 +58,7 @@ const clickPolicyEvent = `gtag('event', 'click_policy', { link_location: 'policy
   <p class="more">
     {
       available ? (
-        <a href={url} class="btn btn-party" onclick={clickPolicyEvent} aria-label={`「${title}」を詳しく見る`}>
+        <a href={url} class="btn btn-party" data-policy-slug={policySlug} data-policy-category={category ?? ""} aria-label={`「${title}」を詳しく見る`}>
           詳しく見る
         </a>
       ) : (
@@ -70,6 +69,30 @@ const clickPolicyEvent = `gtag('event', 'click_policy', { link_location: 'policy
     }
   </p>
 </article>
+
+<script>
+  // PolicyCardは一覧で複数使われるため、委譲リスナは一度だけ登録する
+  const policyCardWindow = window as typeof window & {
+    __policyCardClickBound?: boolean;
+    gtag?: (...args: unknown[]) => void;
+  };
+  if (!policyCardWindow.__policyCardClickBound) {
+    policyCardWindow.__policyCardClickBound = true;
+    document.addEventListener("click", (event) => {
+      const link = (event.target as Element | null)?.closest<HTMLAnchorElement>(
+        "a[data-policy-slug]"
+      );
+      if (!link) return;
+      policyCardWindow.gtag?.("event", "click_policy", {
+        link_location: "policy_card",
+        destination: "policy",
+        destination_type: "policy",
+        policy_slug: link.dataset.policySlug ?? "",
+        policy_category: link.dataset.policyCategory ?? "",
+      });
+    });
+  }
+</script>
 
 <style>
 .policy-card {
