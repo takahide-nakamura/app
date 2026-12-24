@@ -22,7 +22,10 @@ export async function getStaticPaths() {
 
 const { activity } = Astro.props;
 const { Content } = await render(activity);
-const relatedPolicies = await getEntries(activity.data.relatedPolicies);
+// 本番では下書き政策へのリンク（タイトル表示＋404）を出さない
+const relatedPolicies = (await getEntries(activity.data.relatedPolicies)).filter(
+  (policy) => !import.meta.env.PROD || !policy.data.draft
+);
 const hasSocialLinks = Boolean(
   activity.data.xUrl || activity.data.threadsUrl || activity.data.instagramUrl || activity.data.youtubeUrl
 );

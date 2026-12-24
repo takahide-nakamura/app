@@ -6,7 +6,7 @@ import Footer from '../components/Footer.astro';
 import PolicyCard from '../components/PolicyCard.astro';
 import { policyCategories, type PolicyCategory } from "../data/policyCategories";
 import { featuredPolicyIds } from "../data/featuredPolicies";
-import { isPledgePolicy } from "../data/pledgePolicies";
+import { isPledgePolicy, pledgePolicyIds, integratedInto } from "../data/pledgePolicies";
 import { policySearchKeywords } from "../data/policySearchKeywords";
 import { getCollection } from "astro:content";
 
@@ -14,6 +14,13 @@ import { getCollection } from "astro:content";
 const allPolicies = await getCollection("policies", ({ data }) => {
   return import.meta.env.PROD ? !data.draft : true;
 });
+
+// slugタイプミスの検知用（下書き含む全政策ID）
+const allPolicyIds = new Set(
+  (await getCollection("policies")).map((entry) =>
+    entry.id.replace(/\.md$/, "")
+  )
+);
 
 // キーワード検索のチップ（タップで絞り込み）
 const keywordChips = ["介護", "保育", "防災", "踏切", "空き家", "バス", "ワクチン", "不登校"];
@@ -98,6 +105,28 @@ const displayOrderIndex = (id: string) => {
   const index = displayOrder.indexOf(id);
   return index === -1 ? Number.MAX_SAFE_INTEGER : index;
 };
+
+// 旗艦・公約・統合先・表示順のslugが実在しない場合は、
+// 無言で消えずにビルドを止めて気付けるようにする
+const referencedPolicyIds = [
+  ...featuredPolicyIds,
+  ...pledgePolicyIds,
+  ...Object.keys(integratedInto),
+  ...Object.values(integratedInto),
+  ...displayOrder,
+];
+const missingPolicyIds = [...new Set(referencedPolicyIds)].filter(
+  (id) => !allPolicyIds.has(id)
+);
+if (missingPolicyIds.length > 0) {
+  throw new Error(
+    `政策slugが見つかりません（タイプミスの可能性）: ${missingPolicyIds.join(", ")}`
+  );
+}
+// 旗艦3本が本番で下書きになっている場合も無言で消えるため止める
+if (import.meta.env.PROD && featuredPolicies.length !== featuredPolicyIds.length) {
+  throw new Error("旗艦政策が本番で表示できません（draft: true になっていないか確認してください）");
+}
 
 // 公約17本は分野ごとに前面へ、その他は「その他の提案」へ格下げして残す
 const pledgePolicies = formattedPolicies.filter((p) => isPledgePolicy(p.id));

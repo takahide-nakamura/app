@@ -7,6 +7,7 @@ import Hero from '../components/Hero.astro';
 import PolicyCard from '../components/PolicyCard.astro';
 import { featuredPolicyIds } from '../data/featuredPolicies';
 import { getBaseUrl } from '../lib/siteUrl';
+import { politicalAffiliation } from '../data/politicalAffiliation';
 
 const base = getBaseUrl();
 import TroubleEntry from '../components/TroubleEntry.astro';
@@ -41,11 +42,18 @@ const featuredTopPolicies = featuredPolicyIds
       available: import.meta.env.PROD ? !data.draft : true,
     };
   });
+
+// 旗艦slugのタイプミスや下書き化で無言で消えないよう、ビルドを止める
+if (featuredTopPolicies.length !== featuredPolicyIds.length) {
+  throw new Error(
+    '旗艦政策が見つかりません（featuredPolicies.ts のslugのタイプミス、または draft: true の可能性）'
+  );
+}
 ---
 
 <Layout
   title={`中村たかひで｜${SITE_NAME}`}
-  description="国民民主党 高槻市議会議員選挙 公認内定予定候補者・中村たかひでの公式サイト。高槻市の医療・介護・子育て・暮らし・防災の課題を、理学療法士としての現場経験と公開データをもとに調査・分析し、政策や活動を発信しています。"
+  description={`${politicalAffiliation.candidateDisplayName}・中村たかひでの公式サイト。高槻市の医療・介護・子育て・暮らし・防災の課題を、理学療法士としての現場経験と公開データをもとに調査・分析し、政策や活動を発信しています。`}
 >
   <Header />
 
