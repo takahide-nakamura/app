@@ -3,6 +3,7 @@ import { getBaseUrl } from "../lib/siteUrl";
 
 const base = getBaseUrl();
 import { politicalAffiliation } from "../data/politicalAffiliation";
+import SocialLinks from "./SocialLinks.astro";
 ---
 <header class="site-header">
   <div class="header-inner container">
@@ -49,6 +50,7 @@ import { politicalAffiliation } from "../data/politicalAffiliation";
           />
        </a>
      )}
+        <SocialLinks compact location="header" />
     </div>
   </div>
 </header>
@@ -198,7 +200,8 @@ import { politicalAffiliation } from "../data/politicalAffiliation";
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1rem;
+  justify-content: flex-end;
+  gap: 0.5rem 1rem;
 }
 .global-nav {
   display: flex;

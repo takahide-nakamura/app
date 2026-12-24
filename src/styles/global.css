@@ -447,8 +447,9 @@ article:focus-within {
 .site-header .social-links--compact {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  flex-shrink: 0;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  justify-content: center;
   margin: 0;
 }
 
@@ -456,8 +457,9 @@ article:focus-within {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
+  /* タップ領域44pxを確保する */
+  width: 2.75rem;
+  height: 2.75rem;
   color: var(--color-text);
   text-decoration: none;
 }
