@@ -9,233 +9,60 @@ interface Props {
 
 const { compact = false, location = "unknown" } = Astro.props;
 const base = getBaseUrl();
+
+// 表示順とGA4イベント名。説明文は各SNS自身のものを参照する。
+const entries = [
+  { key: "youtube", event: "click_social", destinationType: "social" },
+  { key: "x", event: "click_social", destinationType: "social" },
+  { key: "threads", event: "click_social", destinationType: "social" },
+  { key: "instagram", event: "click_social", destinationType: "social" },
+  { key: "note", event: "click_social", destinationType: "social" },
+  { key: "line", event: "click_line", destinationType: "line" },
+] as const;
 ---
 
 <nav
   class:list={["social-links", { "social-links--compact": compact }]}
   aria-label="SNS"
 >
-  {socials.youtube.url && (
-    <a
-      href={socials.youtube.url}
-      onclick={`gtag('event', 'click_social', { link_location: '${location}', destination: 'youtube', destination_type: 'social' })`}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={socials.youtube.name}
-    >
-      {
-        compact ? (
-          <img
-            src={`${base}images/social/youtube.svg`}
-            alt=""
-            aria-hidden="true"
-          />
-        ) : socials.youtube.description ? (
-          <span class="social-main">
+  {
+    entries.map(({ key, event, destinationType }) => {
+      const social = socials[key];
+      if (!social.url) return null;
+      return (
+        <a
+          href={social.url}
+          onclick={`gtag('event', '${event}', { link_location: '${location}', destination: '${key}', destination_type: '${destinationType}' })`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={social.name}
+        >
+          {compact ? (
             <img
-              class="social-icon"
-              src={`${base}images/social/youtube.svg`}
+              src={`${base}images/social/${key}.svg`}
               alt=""
               aria-hidden="true"
             />
-            <span class="social-text">
-              <span class="social-name">{socials.youtube.name}</span>
-              {socials.youtube.description && (
-                <span class="social-desc">{socials.youtube.description}</span>
-              )}
+          ) : social.description ? (
+            <span class="social-main">
+              <img
+                class="social-icon"
+                src={`${base}images/social/${key}.svg`}
+                alt=""
+                aria-hidden="true"
+              />
+              <span class="social-text">
+                <span class="social-name">{social.name}</span>
+                <span class="social-desc">{social.description}</span>
+              </span>
             </span>
-          </span>
-        ) : (
-          socials.youtube.name
-        )
-      }
-    </a>
-  )}
-
-  {socials.x.url && (
-    <a
-      href={socials.x.url}
-      onclick={`gtag('event', 'click_social', { link_location: '${location}', destination: 'x', destination_type: 'social' })`}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={socials.x.name}
-    >
-      {
-        compact ? (
-          <img
-            src={`${base}images/social/x.svg`}
-            alt=""
-            aria-hidden="true"
-          />
-        ) : socials.youtube.description ? (
-          <span class="social-main">
-            <img
-              class="social-icon"
-              src={`${base}images/social/x.svg`}
-              alt=""
-              aria-hidden="true"
-            />
-            <span class="social-text">
-              <span class="social-name">{socials.x.name}</span>
-              {socials.x.description && (
-                <span class="social-desc">{socials.x.description}</span>
-              )}
-            </span>
-          </span>
-        ) : (
-          socials.x.name
-        )
-      }
-    </a>
-  )}
-
-    {socials.threads.url && (
-    <a
-      href={socials.threads.url}
-      onclick={`gtag('event', 'click_social', { link_location: '${location}', destination: 'threads', destination_type: 'social' })`}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={socials.threads.name}
-    >
-      {
-        compact ? (
-          <img
-            src={`${base}images/social/threads.svg`}
-            alt=""
-            aria-hidden="true"
-          />
-        ) : socials.youtube.description ? (
-          <span class="social-main">
-            <img
-              class="social-icon"
-              src={`${base}images/social/threads.svg`}
-              alt=""
-              aria-hidden="true"
-            />
-            <span class="social-text">
-              <span class="social-name">{socials.threads.name}</span>
-              {socials.threads.description && (
-                <span class="social-desc">{socials.threads.description}</span>
-              )}
-            </span>
-          </span>
-        ) : (
-          socials.threads.name
-        )
-      }
-    </a>
-  )}
-
-  {socials.instagram.url && (
-    <a
-      href={socials.instagram.url}
-      onclick={`gtag('event', 'click_social', { link_location: '${location}', destination: 'instagram', destination_type: 'social' })`}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={socials.instagram.name}
-    >
-      {
-        compact ? (
-          <img
-            src={`${base}images/social/instagram.svg`}
-            alt=""
-            aria-hidden="true"
-          />
-        ) : socials.youtube.description ? (
-          <span class="social-main">
-            <img
-              class="social-icon"
-              src={`${base}images/social/instagram.svg`}
-              alt=""
-              aria-hidden="true"
-            />
-            <span class="social-text">
-              <span class="social-name">{socials.instagram.name}</span>
-              {socials.instagram.description && (
-                <span class="social-desc">{socials.instagram.description}</span>
-              )}
-            </span>
-          </span>
-        ) : (
-          socials.instagram.name
-        )
-      }
-    </a>
-  )}
-
-  {socials.note.url && (
-    <a
-      href={socials.note.url}
-      onclick={`gtag('event', 'click_social', { link_location: '${location}', destination: 'note', destination_type: 'social' })`}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={socials.note.name}
-    >
-      {
-        compact ? (
-          <img
-            src={`${base}images/social/note.svg`}
-            alt=""
-            aria-hidden="true"
-          />
-        ) : socials.youtube.description ? (
-          <span class="social-main">
-            <img
-              class="social-icon"
-              src={`${base}images/social/note.svg`}
-              alt=""
-              aria-hidden="true"
-            />
-            <span class="social-text">
-              <span class="social-name">{socials.note.name}</span>
-              {socials.note.description && (
-                <span class="social-desc">{socials.note.description}</span>
-              )}
-            </span>
-          </span>
-        ) : (
-          socials.note.name
-        )
-      }
-    </a>
-  )}
-
-  {socials.line.url && (
-    <a
-      href={socials.line.url}
-      onclick={`gtag('event', 'click_line', { link_location: '${location}', destination: 'line', destination_type: 'line' })`}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={socials.line.name}
-    >
-      {
-        compact ? (
-          <img
-            src={`${base}images/social/line.svg`}
-            alt=""
-            aria-hidden="true"
-          />
-        ) : socials.youtube.description ? (
-          <span class="social-main">
-            <img
-              class="social-icon"
-              src={`${base}images/social/line.svg`}
-              alt=""
-              aria-hidden="true"
-            />
-            <span class="social-text">
-              <span class="social-name">{socials.line.name}</span>
-              {socials.line.description && (
-                <span class="social-desc">{socials.line.description}</span>
-              )}
-            </span>
-          </span>
-        ) : (
-          socials.line.name
-        )
-      }
-    </a>
-  )}
+          ) : (
+            social.name
+          )}
+        </a>
+      );
+    })
+  }
 </nav>
 <style>
   .social-main {

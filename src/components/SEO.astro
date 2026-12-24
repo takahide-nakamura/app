@@ -1,5 +1,6 @@
 ---
 import { getBaseUrl, getCanonicalUrl } from "../lib/siteUrl";
+import { SITE_NAME, DEFAULT_OG_IMAGE } from "../data/site";
 interface Props {
   title: string;
   description?: string;
@@ -10,7 +11,7 @@ interface Props {
 const {
   title,
   description = "高槻市の医療・介護・子育て・暮らし・防災の課題を調べ、根拠に基づく政策を考え、発信する中村たかひでの政治プラットフォームです。",
-  image = "/ogp.png",
+  image = DEFAULT_OG_IMAGE,
   noindex = false,
 } = Astro.props;
 
@@ -35,7 +36,7 @@ const baseUrl = getBaseUrl();
 
 <!-- OGP -->
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="もっと住みやすい高槻へ" />
+<meta property="og:site_name" content={SITE_NAME} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalURL} />
