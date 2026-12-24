@@ -193,6 +193,7 @@ export async function getStaticPaths() {
     {useOverview && overview && (
       <>
         <PolicySection title="何が起きているか" icon="📍" id="problem">
+          <p class="overview-scene">{overview.scene}</p>
           <p class="overview-now">{overview.now}</p>
         </PolicySection>
         <PolicySection title="提案" icon="✅" id="overview-proposals" subtitle="目指す変化と、進め方の原則">
@@ -445,6 +446,7 @@ export async function getStaticPaths() {
   color: var(--color-text);
 }
 
+.overview-scene { line-height: 1.9; margin: 0 0 0.75rem; }
 .overview-now, .overview-change { line-height: 1.9; margin: 0; }
 .overview-proposals { line-height: 1.85; margin: 0 0 1rem; padding-left: 1.4rem; }
 .overview-proposals li { margin-bottom: 0.5rem; }

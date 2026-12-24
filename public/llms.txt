@@ -29,7 +29,7 @@
 ### 🏥 医療・介護
 
 - [介護保険手続きの迅速化を求めます](https://takahide-nakamura.github.io/app/policy/care-certification/): 末期がんなど心身の状態が急速に悪化する人が、主治医意見書の準備や認定手続きによって必要な介護サービスから取り残されないよう、申請後の意見書取得、優先的な認定調査、暫定ケアプランの活用などを進めるよう提案します。
-- [身寄りのない高齢者が、救急も入院も死後も、ひとりで抱え込まない仕組みを提案します](https://takahide-nakamura.github.io/app/policy/elderly-without-family-support/): 頼れる親族がいない高齢者のために、救急搬送の場面での備え、終活情報の登録、入退院時の支援、死後事務、そして判断能力が低下したときの成年後見へのつなぎを、切れ目なく支える仕組みの整備を提案します
+- [頼れる人が近くにいない高齢者が、救急も入院もその後の手続きも、一人で抱え込まなくてよい仕組みを提案します](https://takahide-nakamura.github.io/app/policy/elderly-without-family-support/): 頼れる人が近くにいない高齢者のために、救急搬送の場面での備え、終活情報の登録、入退院時の支援、死後事務、そして判断能力が低下したときの成年後見へのつなぎを、切れ目なく支える仕組みの整備を提案します
 - [熱中症から高齢者を守る決め手は、自宅のエアコンです。ない世帯の実態を把握し、購入・設置の助成の創設を提案します](https://takahide-nakamura.github.io/app/policy/heatstroke-prevention-elderly/): 高槻市の熱中症による救急搬送は令和6年に約300人と過去最高で、高齢者が約7割を占めます。
 - [定期接種の対象から外れる「谷間」のワクチンに、市の助成を提案します](https://takahide-nakamura.github.io/app/policy/vaccine-subsidy-gaps/): 肺炎は日本人の死因の第5位、帯状疱疹は80歳までに約3人に1人がかかります。
 - [子どもの完全医療費無償化と受診しやすい小児医療体制の両立を目指します](https://takahide-nakamura.github.io/app/policy/child-medical-expenses-policy/): 子どもの医療費完全無償化を原則維持しながら、感染症流行期の小児科の混雑と待ち時間を減らします。
@@ -39,7 +39,7 @@
 - [子育てで仕事と収入を諦めなくてよい高槻へ](https://takahide-nakamura.github.io/app/policy/childcare-work-support/): 人口減少が進む中、子育てによる不本意な退職や非正規雇用への転換、勤務時間の削減を減らすことを目指します。
 - [医療的ケア児が学童保育を使えるように、放課後の看護師配置を提案します](https://takahide-nakamura.github.io/app/policy/medical-care-children-gakudo/): 高槻市の学童保育は、医療的ケア児について「基本的には利用は難しい」とされ、看護師も配置されていません。
 - [不登校でも学びをあきらめない高槻へ](https://takahide-nakamura.github.io/app/policy/futoko-learning-support/): 不登校の子どもが学校にもフリースクールにも通えない場合でも、早期の相談、自宅からの学習支援、段階的な社会参加につながれる仕組みの整備を提案します。
-- [授業が成り立たない学級を担任一人に抱え込ませない ― 小学校に生徒指導の専任担当を置く](https://takahide-nakamura.github.io/app/policy/elementary-school-student-guidance/): 高槻市の小学校では、単学級の増加で人間関係を組み替えられない学級が増え、市自身が「落ち着かない学級」を生徒指導上の共通課題としています。
+- [授業が進めにくい学級を、担任一人で抱えなくてよいように ― 小学校に生徒指導の専任担当を置く](https://takahide-nakamura.github.io/app/policy/elementary-school-student-guidance/): 高槻市の小学校では、単学級の増加で人間関係を組み替えられない学級が増え、市自身が「落ち着かない学級」を生徒指導上の共通課題としています。
 
 ### 🏙️ 暮らし
 
@@ -62,9 +62,9 @@
 
 - [書類より、利用者と向き合う時間を。](https://takahide-nakamura.github.io/app/policy/care-welfare-document-burden/): 公約「介護保険手続きの迅速化を求めます」に統合しました。
 - [待機児童ゼロの次へ。利用保留児童の実態を捉え、必要な保育につなぐ](https://takahide-nakamura.github.io/app/policy/childcare-mismatch-resolution/): 公約「子育てで仕事と収入を諦めなくてよい高槻へ」に統合しました。
-- [いじめ対応、学校だけで抱え込まない仕組みへ](https://takahide-nakamura.github.io/app/policy/ijime/): 公約「授業が成り立たない学級を担任一人に抱え込ませない ― 小学校に生徒指導の専任担当を置く」に統合しました。
+- [いじめ対応、学校だけで抱えなくてよい仕組みへ](https://takahide-nakamura.github.io/app/policy/ijime/): 公約「授業が進めにくい学級を、担任一人で抱えなくてよいように ― 小学校に生徒指導の専任担当を置く」に統合しました。
 - [保険料がどう決まるのかを、市民に示す。国保・介護の保険料の見える化と検証を提案します](https://takahide-nakamura.github.io/app/policy/insurance-premium-transparency/): 公約「大きな事業こそ、総額と効果を先に示す。文化・観光事業の費用対効果の検証と公表を提案します」に統合しました。
-- [言葉の壁で、制度につながらない人をなくす。17年止まった多文化共生の指針を見直し、外国人住民への情報と相談を整える](https://takahide-nakamura.github.io/app/policy/foreign-residents-support/): 公約「必要な支援に迷わずつながる高槻へ」に統合しました。
+- [言葉の壁があっても、制度につながれるように。17年止まった多文化共生の指針を見直し、外国人住民への情報と相談を整える](https://takahide-nakamura.github.io/app/policy/foreign-residents-support/): 公約「必要な支援に迷わずつながる高槻へ」に統合しました。
 - [空き家の早期把握と活用を、市民が毎年確認できる形に](https://takahide-nakamura.github.io/app/policy/akiya-vacant-houses/): 公約「空家等対策条例を制定し、危険な空き家への緊急の措置と対策の実績公表を進める」に統合しました。
 
 ### その他の提案
