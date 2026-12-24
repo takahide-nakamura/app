@@ -58,6 +58,8 @@ function resolvePolicyLink(policyId: string): { href: string; label: string } | 
 
 
 let opinions: Opinion[] = [];
+// CSV取得失敗と「0件」を表示で区別するためのフラグ
+let fetchFailed = false;
 
 // 引用符内の改行・カンマ・二重引用符に対応するCSVパーサー（RFC 4180準拠）
 function parseCSV(text: string): string[][] {
@@ -106,6 +108,7 @@ try {
   const res = await fetch(CSV_URL);
 
   if (!res.ok) {
+    fetchFailed = true;
     console.warn(
       `[警告] 暮らしの声CSVの取得に失敗しました（HTTP ${res.status}）。` +
         '公開データが表示されない状態でビルドを続行します。スプレッドシートの公開設定を確認してください。'
@@ -131,12 +134,22 @@ try {
       .filter((item) => item.text);
   }
 } catch (e) {
+  fetchFailed = true;
   console.warn(
     '[警告] 暮らしの声CSVの取得に失敗しました。' +
       '公開データが表示されない状態でビルドを続行します。',
     e
   );
 }
+
+// 絞り込みボタンの分類と件数
+const filterCategories = ['医療・介護', '子育て', '暮らし', '防災', 'その他'];
+const categoryCounts = new Map(
+  filterCategories.map((category) => [
+    category,
+    opinions.filter((item) => item.category === category).length,
+  ])
+);
 ---
 
 <Layout
@@ -166,33 +179,22 @@ try {
         </div>
 
       <!-- カテゴリフィルター -->
-      <div class="category-filter">
-        <button type="button" data-category="all" class="filter-btn active">
-         すべて
+      <div class="category-filter" role="group" aria-label="カテゴリで絞り込む">
+        <button type="button" data-category="all" class="filter-btn active" aria-pressed="true">
+          すべて（{opinions.length}件）
         </button>
-
-        <button type="button" data-category="医療・介護" class="filter-btn">
-         医療・介護
-        </button>
-
-        <button type="button" data-category="子育て" class="filter-btn">
-         子育て
-        </button>
-
-        <button type="button" data-category="暮らし" class="filter-btn">
-         暮らし
-        </button>
-
-        <button type="button" data-category="防災" class="filter-btn">
-         防災
-        </button>
-
-        <button type="button" data-category="その他" class="filter-btn">
-         その他
-        </button>
+        {filterCategories.map((category) => (
+          <button type="button" data-category={category} class="filter-btn" aria-pressed="false">
+            {category}（{categoryCounts.get(category)}件）
+          </button>
+        ))}
       </div>
 
-      {opinions.length === 0 ? (
+      {fetchFailed ? (
+        <div class="empty-state" role="alert">
+          ご意見・対応状況のデータを読み込めませんでした。時間をおいて、もう一度ご覧ください。
+        </div>
+      ) : opinions.length === 0 ? (
         <div class="empty-state">
           現在、表示できるご意見・ご要望はありません。
         </div>
@@ -547,9 +549,11 @@ try {
 
       filterButtons.forEach((btn) => {
         btn.classList.remove('active');
+        btn.setAttribute('aria-pressed', 'false');
       });
 
       button.classList.add('active');
+      button.setAttribute('aria-pressed', 'true');
 
       opinionCards.forEach((card) => {
         if (

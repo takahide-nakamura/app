@@ -91,9 +91,15 @@
   --radius-lg: 16px;
   --radius-full: 999px;
 
+  /* Webフォントは読み込まず、端末に入っている書体を使う。
+     Android等はNoto Sans JP、iPhone/Macはヒラギノ、WindowsはBIZ UDPゴシック等 */
   --font-base:
     "Noto Sans JP",
+    "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans",
     "BIZ UDPゴシック",
+    "Yu Gothic",
+    "Meiryo",
     sans-serif;
 
   --space-xxs: 0.5rem;
