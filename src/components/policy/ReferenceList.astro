@@ -1,7 +1,4 @@
 ---
-import PolicySection from "../PolicySection.astro";
-import SourceCard from "../SourceCard.astro";
-
 interface Source {
   title: string;
   publisher: string;
@@ -17,29 +14,98 @@ interface Props {
 }
 
 const { sources = [] } = Astro.props as Props;
+const visibleSources = sources.filter((source) => source.status !== "archived");
 ---
 
 {
-  sources.length > 0 && (
-    <PolicySection
-      title="参考資料"
-      icon="📚"
-    >
-      {
-        sources
-          .filter((source) => source.status !== "archived")
-          .map((source) => (
-            <SourceCard
-              title={source.title}
-              publisher={source.publisher}
-              year={source.year}
-              url={source.url}
-              type={source.type}
-              status={source.status}
-              checked={source.checked}
-            />
-          ))
-      }
-    </PolicySection>
+  visibleSources.length > 0 && (
+    <details class="reference-details" id="references">
+      <summary>
+        <span>根拠・出典（{visibleSources.length}件）</span>
+        <span class="reference-toggle" aria-hidden="true"></span>
+      </summary>
+      <ul class="reference-list">
+        {visibleSources.map((source) => (
+          <li>
+            {source.url ? (
+              <a href={source.url} target="_blank" rel="noopener noreferrer">
+                {source.title}
+              </a>
+            ) : (
+              <span class="reference-title">{source.title}</span>
+            )}
+            <span class="reference-meta">
+              {source.publisher}
+              {source.year && `（${source.year}）`}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </details>
   )
 }
+
+<style>
+.reference-details {
+  margin: 2.5rem 0 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  background: var(--color-background-subtle);
+}
+
+.reference-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  padding: 0.8rem 1.25rem;
+  color: var(--color-party-primary);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.reference-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.reference-toggle::before {
+  content: "＋";
+  font-weight: 700;
+}
+
+.reference-details[open] .reference-toggle::before {
+  content: "−";
+}
+
+.reference-list {
+  margin: 0;
+  padding: 0 1.25rem 1rem 2.5rem;
+  line-height: 1.7;
+}
+
+.reference-list li {
+  margin-bottom: 0.6rem;
+  overflow-wrap: anywhere;
+}
+
+.reference-list li:last-child {
+  margin-bottom: 0;
+}
+
+.reference-list a {
+  color: var(--color-party-primary);
+  font-weight: 600;
+}
+
+.reference-title {
+  font-weight: 600;
+}
+
+.reference-meta {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+</style>
