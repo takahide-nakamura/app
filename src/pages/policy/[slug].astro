@@ -397,7 +397,7 @@ export async function getStaticPaths() {
           <ul class="related-list">
             {relatedActivities.map((activity) => (
               <li>
-                <a class="related-link" href={`${base}${activity.href.replace(/^\//, "")}`}>
+                <a class="related-link" href={activity.href}>
                   <span>{activity.title}</span>
                   <span class="related-arrow" aria-hidden="true">›</span>
                 </a>

@@ -25,7 +25,7 @@ references:
 - takatsuki-multilayer-support-2026
 - takatsuki-juso-council-2026
 - takatsuki-council-2025
-- takatsuki-mayoral-policy-2026
+- takatsuki-administrative-policy-2026
 - takatsuki-feedback-form
 - takatsuki-ict-strategy-2026
 - takatsuki-simple-application
