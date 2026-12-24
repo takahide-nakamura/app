@@ -517,6 +517,13 @@ article:focus-within {
     width: 2.75rem;
     height: 2.75rem;
   }
+
+  /* ヘッダーは公式LINEとnoteだけ表示する（他はフッター等で表示） */
+  .site-header
+    .social-links--compact
+    a:not([aria-label="note"]):not([aria-label="公式LINE"]) {
+    display: none;
+  }
 }
 
 /* ==========================================================================
