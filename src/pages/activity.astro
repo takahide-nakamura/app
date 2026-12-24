@@ -85,7 +85,7 @@ if (months.length > 0) {
       <nav class="month-index" aria-label="月ごとの活動記録">
         <h2 class="month-index-title">月ごとの記録</h2>
         <div class="month-chips">
-          <button type="button" class="month-chip is-active" data-filter-month="">
+          <button type="button" class="month-chip is-active" data-filter-month="" aria-pressed="true">
             すべて
           </button>
           {monthRange.map((m) => (
@@ -93,6 +93,7 @@ if (months.length > 0) {
               type="button"
               class={`month-chip ${m.count > 0 ? 'has-record' : 'no-record'}`}
               data-filter-month={m.value}
+              aria-pressed="false"
             >
               {m.count > 0 ? '● ' : ''}{m.label}
             </button>
@@ -100,18 +101,6 @@ if (months.length > 0) {
         </div>
         <p class="month-index-note">● は記録がある月です</p>
       </nav>
-    )}
-
-    {months.length > 0 && (
-      <div class="month-filter">
-        <label for="month-select">年月で選ぶ</label>
-        <select id="month-select">
-          <option value="">すべての年月</option>
-          {months.map((m) => (
-            <option value={m.value}>{m.label}</option>
-          ))}
-        </select>
-      </div>
     )}
 
     {
@@ -161,7 +150,6 @@ if (months.length > 0) {
 </Layout>
 
 <script>
-  const select = document.getElementById('month-select') as HTMLSelectElement | null;
   const chips = document.querySelectorAll('.month-chip[data-filter-month]');
   const sections = document.querySelectorAll('[data-month-section]');
   const noMatch = document.getElementById('no-match');
@@ -173,12 +161,12 @@ if (months.length > 0) {
       if (show) visible++;
     });
     if (noMatch) noMatch.hidden = visible !== 0;
-    if (select) select.value = value;
     chips.forEach((chip) => {
-      chip.classList.toggle('is-active', (chip as HTMLElement).dataset.filterMonth === value);
+      const isActive = (chip as HTMLElement).dataset.filterMonth === value;
+      chip.classList.toggle('is-active', isActive);
+      chip.setAttribute('aria-pressed', String(isActive));
     });
   };
-  select?.addEventListener('change', () => applyFilter(select.value));
   chips.forEach((chip) => {
     chip.addEventListener('click', () => applyFilter((chip as HTMLElement).dataset.filterMonth ?? ''));
   });
@@ -200,9 +188,6 @@ if (months.length > 0) {
 .month-section { margin-bottom: 2.5rem; }
 .month-heading { font-size: var(--text-2xl); color: var(--color-party-primary); border-bottom: 2px solid var(--color-border); padding-bottom: 0.6rem; margin: 0 0 1.25rem; position: relative; }
 .month-heading::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 3.5rem; height: 3px; background: var(--color-party-accent); border-radius: var(--radius-full); }
-.month-filter { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-bottom: 2rem; flex-wrap: wrap; }
-.month-filter label { font-weight: 700; }
-.month-filter select { padding: 0.6rem 1rem; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-background); color: var(--color-text); font-size: var(--text-base); min-height: 44px; }
 .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.5rem; }
 .activity-card { display: flex; flex-direction: column; justify-content: space-between; background: var(--color-background); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 1.75rem; box-shadow: var(--shadow-sm); transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
 .card-thumbnail, .card-placeholder { width: calc(100% + 3.5rem); margin: -1.75rem -1.75rem 1.5rem; border-radius: var(--radius) var(--radius) 0 0; }

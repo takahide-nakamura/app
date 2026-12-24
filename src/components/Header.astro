@@ -139,9 +139,10 @@ function ariaCurrent(href: string): "page" | "true" | undefined {
 
 .identity-row {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.15rem 0.5rem;
+  max-width: 100%;
 }
 
 /* 名前（中村たかひで）：すっきりした可読性を確保 */
@@ -293,10 +294,15 @@ function ariaCurrent(href: string): "page" | "true" | undefined {
   .brand-link {
     font-size: 1.15rem;
     margin-top: 0;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
   }
 
   .identity-row {
-    gap: 0.4rem;
+    justify-content: center;
+    gap: 0.1rem 0.4rem;
+    text-align: center;
   }
 
   /* ナビはスライドさせず、折り返して全部見せる */

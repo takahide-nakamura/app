@@ -133,18 +133,19 @@ const base = getBaseUrl();
   align-self: stretch;
   margin-top: auto;
   text-align: center;
-  white-space: nowrap;
 }
 
 /* フォーム送信ボタンのスタイル */
 .form-btn {
   display: inline-block;
+  max-width: 100%;
   background: var(--color-party-primary);
   color: var(--color-text-inverse);
   padding: 1rem 1.8rem;
   border-radius: var(--radius-md);
   font-weight: bold;
   text-decoration: none;
+  overflow-wrap: break-word;
   transition: background 0.2s ease;
   min-height: 2.75rem;
 }
@@ -156,13 +157,16 @@ const base = getBaseUrl();
 /* 対応状況ページリンクボタンのスタイル */
 .opinions-btn {
   display: inline-block;
+  max-width: 100%;
   background: var(--color-party-primary-subtle);
   color: var(--color-party-primary);
   border: 2px solid var(--color-party-primary);
   padding: 0.8rem 1.5rem;
   border-radius: var(--radius-md);
   font-weight: bold;
+  text-align: center;
   text-decoration: none;
+  overflow-wrap: break-word;
   transition: all 0.2s ease;
 }
 
@@ -174,6 +178,17 @@ const base = getBaseUrl();
 @media (max-width: 700px) {
   .intake-grid {
     grid-template-columns: 1fr;
+  }
+
+  .intake-card,
+  .opinions-link-section,
+  .sns {
+    padding: 1.25rem;
+  }
+
+  .form-btn,
+  .opinions-btn {
+    padding-inline: 1rem;
   }
 }
 </style>
