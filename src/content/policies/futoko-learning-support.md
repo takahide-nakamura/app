@@ -19,18 +19,17 @@ tags:
 relatedActivities: []
 references:
 - takatsuki-esperanza
-- takatsuki-children-plan-futoko
-- mext-futoko-survey-r6
-- mext-futoko-analysis-2024
-- mext-futoko-followup-2014
-- mext-cocolo
-- mext-futoko-support-notice-r6
-- mext-futoko-free-school-subsidy-resolution
+- takatsuki-futoko-council-2026
 - mext-school-grade-policy
+- mext-futoko-survey-r6
+- mext-cocolo
 - osaka-futoko-support-maido
 - osaka-laco-somei
 - mext-attendance-leaflet-2026
-- takatsuki-futoko-council-2026
+- takatsuki-children-plan-futoko
+- mext-futoko-analysis-2024
+- mext-futoko-followup-2014
+- mext-futoko-free-school-subsidy-resolution
 problem:
   keyPoints:
     - "怠慢と決めつけず休養も必要だが、学びや相談が途切れると遅れや進路の不利益につながる。"

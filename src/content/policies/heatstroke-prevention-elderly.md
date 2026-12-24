@@ -12,8 +12,8 @@ relatedActivities: []
 references:
   - takatsuki-heatstroke-transport-2024
   - takatsuki-cooling-shelter
-  - env-heatstroke-plan-2023
   - izumisano-aircon-subsidy
+  - env-heatstroke-plan-2023
   - takatsuki-heatstroke-council-2026
 
 problem:

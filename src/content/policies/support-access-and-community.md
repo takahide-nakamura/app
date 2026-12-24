@@ -22,22 +22,21 @@ relatedActivities: []
 references:
 - takatsuki-callcenter-2026
 - takatsuki-consultation-2026
-- takatsuki-council-2025
-- takatsuki-multilayer-support-2026
-- takatsuki-ict-strategy-2026
-- takatsuki-mayoral-policy-2026
-- takatsuki-region-council-2026
-- takatsuki-feedback-form
-- takatsuki-juso-council-2026
 - osaka-noise-handbook
 - osaka-noise-consultation-windows
-- takatsuki-ict-strategy
+- takatsuki-multilayer-support-2026
+- takatsuki-juso-council-2026
+- takatsuki-council-2025
+- takatsuki-mayoral-policy-2026
+- takatsuki-feedback-form
+- takatsuki-ict-strategy-2026
+- takatsuki-simple-application
+- takatsuki-digital-council-2026
 - takatsuki-open-data
 - takatsuki-statistical-yearbook-2025
+- takatsuki-region-council-2026
 - digital-agency-standards
-- takatsuki-simple-application
 - osaka-web-accessibility
-- takatsuki-digital-council-2026
 problem:
   keyPoints:
     - "分野別案内のため、複数の困りごとを抱える人ほど制度や相談先を探しにくい。"

@@ -12,14 +12,14 @@ priority: 2
 relatedActivities: []
 
 references:
-  - takatsuki-citybus-buslocation
   - takatsuki-citybus-timetable-revision-2026
-  - takatsuki-kashiraku-demand-bus
   - takatsuki-kashida-demand-transport
+  - takatsuki-kashiraku-demand-bus
+  - takatsuki-kashiraku-council-2026
+  - mlit-regional-public-transport-act-revision
+  - takatsuki-citybus-buslocation
   - takatsuki-citybus-strategy-2026
   - takatsuki-transport-strategy-2026
-  - mlit-regional-public-transport-act-revision
-  - takatsuki-kashiraku-council-2026
 
 problem:
   keyPoints:

@@ -11,13 +11,13 @@ updated: "2026-12-22"
 relatedActivities: []
 references:
 
-- mhlw-system-changes-2025
 - mhlw-vital-statistics-2024
-- takatsuki-shingles-vaccination-2026
-- takatsuki-shingles-council-2026
+- mhlw-system-changes-2025
 - takatsuki-child-vaccination-overview
 - amagasaki-shingles-subsidy-2025
 - neyagawa-children-plan-vaccination
+- takatsuki-shingles-vaccination-2026
+- takatsuki-shingles-council-2026
 - kokubunji-pneumococcal-subsidy-rules
 
 problem:
