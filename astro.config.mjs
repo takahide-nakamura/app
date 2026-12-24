@@ -9,6 +9,10 @@ export default defineConfig({
   base: '/app',
   
   integrations: [sitemap()],
+  build: {
+    // 暮らしの声ページの外部CSV取得待ちを他ページ生成と重ねる
+    concurrency: 4,
+  },
   server: {
   allowedHosts: [
     'mixer-premises-literacy-cooking.trycloudflare.com',
