@@ -15,7 +15,7 @@ import YouTubeLink from "../../components/policy/YouTubeLink.astro";
 import KeyPoints from "../../components/policy/KeyPoints.astro";
 import ShareButtons from "../../components/ShareButtons.astro";
 import ConsultationWindows from "../../components/ConsultationWindows.astro";
-import { getBaseUrl } from "../../lib/siteUrl";
+import { getBaseUrl, getCanonicalUrl } from "../../lib/siteUrl";
 import { isFeaturedPolicy } from "../../data/featuredPolicies";
 import { isPledgePolicy, integratedInto } from "../../data/pledgePolicies";
 import {
@@ -25,6 +25,7 @@ import {
 
 const { slug } = Astro.params;
 const base = getBaseUrl();
+const shareUrl = getCanonicalUrl(Astro.url.pathname, Astro.site ?? Astro.url).toString();
 
 const {
   content: data,
@@ -170,7 +171,7 @@ export async function getStaticPaths() {
         });
       }
     </script>
-    <ShareButtons title={data.title} url={`https://takahide-nakamura.github.io/app/policy/${slug}/`} />
+    <ShareButtons title={data.title} url={shareUrl} />
 
     {/* ① 問題提起 */}
     {data.problem?.paragraphs && (
