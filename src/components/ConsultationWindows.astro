@@ -38,9 +38,7 @@ const headingId = `consultation-${category ? (anchorMap[category] ?? "category")
       <h2 id={headingId}>{heading}</h2>
       {!minimal && (
         <p class="consultation-lead">
-          今すぐ困っている方は、高槻市などの公式窓口に直接ご相談ください。
-          市役所内の窓口は原則、平日8:45〜17:15（土日祝・年末年始を除く）です。
-          受付時間が異なる窓口は、各カードに記載しています。
+          今すぐ困っている方は、公式窓口へ直接ご相談ください（市役所内は原則、平日8:45〜17:15）。
         </p>
       )}
       <ul class="consultation-list">
@@ -84,18 +82,18 @@ const headingId = `consultation-${category ? (anchorMap[category] ?? "category")
 
 <style>
 .consultation-windows {
-  padding: clamp(2rem, 5vw, 3rem) 0;
+  padding: 1.25rem 0;
   background: var(--color-background-subtle);
   border-top: 1px solid var(--color-border-subtle);
   border-bottom: 1px solid var(--color-border-subtle);
 }
 .consultation-windows h2 {
-  margin-bottom: 0.75rem;
+  margin: 0 0 0.4rem; font-size: var(--text-xl);
 }
 .consultation-lead {
   color: var(--color-text-muted);
   line-height: 1.8;
-  margin-bottom: 1.5rem;
+  margin: 0 0 0.75rem;
   max-width: 720px;
 }
 .consultation-list {
@@ -103,7 +101,7 @@ const headingId = `consultation-${category ? (anchorMap[category] ?? "category")
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.75rem;
+  gap: 0.45rem;
 }
 .consultation-item {
   display: flex;
@@ -113,8 +111,8 @@ const headingId = `consultation-${category ? (anchorMap[category] ?? "category")
   gap: 0.5rem 1.5rem;
   background: var(--color-background);
   border: 1px solid var(--color-border);
-  border-radius: 12px;
-  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  padding: 0.55rem 0.9rem;
 }
 .consultation-main {
   min-width: min(100%, 320px);
@@ -152,14 +150,14 @@ const headingId = `consultation-${category ? (anchorMap[category] ?? "category")
   white-space: nowrap;
   border: 1px solid var(--color-border-strong);
   border-radius: 999px;
-  padding: 0.45rem 1rem;
+  padding: 0.3rem 0.8rem;
 }
 .consultation-phone:hover {
   border-color: var(--color-party-primary);
   color: var(--color-party-primary);
 }
 .consultation-foot {
-  margin-top: 1.25rem;
+  margin-top: 0.6rem;
   font-size: 0.9rem;
   color: var(--color-text-subtle);
   line-height: 1.7;
