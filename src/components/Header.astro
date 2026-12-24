@@ -3,6 +3,34 @@ import { getBaseUrl } from "../lib/siteUrl";
 
 const base = getBaseUrl();
 import { politicalAffiliation } from "../data/politicalAffiliation";
+
+// 現在地表示（aria-current）用に、baseを除いたパスで判定する
+const currentPath = Astro.url.pathname.startsWith(base)
+  ? Astro.url.pathname.slice(base.length)
+  : Astro.url.pathname.replace(/^\/+/, "");
+const navItems = [
+  { href: "", label: "ホーム" },
+  { href: "profile/", label: "プロフィール" },
+  { href: "policy/", label: "政策" },
+  { href: "activity/", label: "活動" },
+  { href: "opinions/", label: "暮らしの声" },
+  {
+    href: "contact/",
+    label: "お問い合わせ",
+    ga: {
+      "data-ga-event": "click_contact_page",
+      "data-ga-location": "header",
+      "data-ga-destination": "contact",
+      "data-ga-destination-type": "page",
+    },
+  },
+];
+function ariaCurrent(href: string): "page" | "true" | undefined {
+  if (href === "") return currentPath === "" ? "page" : undefined;
+  if (currentPath === href) return "page";
+  // 政策の個別ページなど、同じ分類の下のページでは現在地として示す
+  return currentPath.startsWith(href) ? "true" : undefined;
+}
 ---
 <header class="site-header">
   <div class="header-inner container">
@@ -18,17 +46,15 @@ import { politicalAffiliation } from "../data/politicalAffiliation";
 
     <div class="header-right-group">
         <nav class="global-nav" aria-label="主要ナビゲーション">
-          <a href={`${base}`}>ホーム</a>
-          <a href={`${base}profile/`}>プロフィール</a>
-          <a href={`${base}policy/`}>政策</a>
-          <a href={`${base}activity/`}>活動</a>
-          <a href={`${base}opinions/`}>暮らしの声</a>
-          <a
-            href={`${base}contact/`}
-            data-ga-event="click_contact_page" data-ga-location="header" data-ga-destination="contact" data-ga-destination-type="page"
-          >
-            お問い合わせ
-          </a>
+          {navItems.map((item) => (
+            <a
+              href={`${base}${item.href}`}
+              aria-current={ariaCurrent(item.href)}
+              {...("ga" in item ? item.ga : {})}
+            >
+              {item.label}
+            </a>
+          ))}
        </nav>
         <button type="button" class="font-size-toggle" id="font-size-toggle" aria-pressed="false" aria-label="文字を大きくする">
           文字<span class="font-size-toggle-large">大</span>
@@ -221,6 +247,13 @@ import { politicalAffiliation } from "../data/politicalAffiliation";
 
 .global-nav a:hover {
   color: var(--color-primary);
+}
+
+.global-nav a[aria-current] {
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
 }
 
 .pc-br {

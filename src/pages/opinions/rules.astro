@@ -30,12 +30,12 @@ const { Content } = await render(entry);
           <li>緊急通報等の窓口ではありません。</li>
         </ul>
       </div>
+      <OpinionSubmission />
       <section class="terms-box" tabindex="0" aria-label="暮らしの声の運用ルール本文">
         <div class="rules-markdown">
           <Content />
         </div>
       </section>
-      <OpinionSubmission />
     </div>
   </main>
 
@@ -65,6 +65,12 @@ const { Content } = await render(entry);
     margin-bottom: 0.5rem;
   }
 
+  .opinion-rules-page .content-inner .opinion-submission {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
   .opinion-rules-page .terms-box {
     margin: 2rem 0 0;
     border: 2px solid var(--color-party-primary);
@@ -86,7 +92,13 @@ const { Content } = await render(entry);
   }
 
   @media (max-width: 600px) {
-    .opinion-rules-page .terms-box {
+    .opinion-rules-page .content-inner .opinion-submission {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .opinion-rules-page .terms-box {
       max-height: 60vh;
     }
 

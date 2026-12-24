@@ -117,7 +117,7 @@ main {
 .featured-policies-top .section-lead {
   max-width: 720px;
   margin: 0 auto 2rem;
-  color: var(--color-text-secondary);
+  color: var(--color-text-muted);
   line-height: 1.8;
 }
 
@@ -165,7 +165,9 @@ main {
   white-space: nowrap;
 }
 .consultation-banner-link:hover {
-  background: var(--color-personal-brand-hover);
+  /* --color-personal-brand-hover（#A88220）は濃色文字とのコントラストが4.45:1で
+     基準4.5:1に届かないため、少し明るい色にして5.09:1を確保する */
+  background: color-mix(in srgb, var(--color-personal-brand) 85%, black);
   text-decoration: none;
 }
 </style>
