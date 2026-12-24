@@ -331,7 +331,7 @@ export async function getStaticPaths() {
           <a
             href={`${base}opinions/rules/`}
             class="btn btn-primary"
-            onclick="gtag('event', 'click_opinion_rules', { link_location: 'policy_summary', destination: 'opinion_rules', destination_type: 'page' })"
+            data-ga-event="click_opinion_rules" data-ga-location="policy_summary" data-ga-destination="opinion_rules" data-ga-destination-type="page"
           >
             暮らしの声を送る
           </a>

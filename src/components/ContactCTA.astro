@@ -12,7 +12,7 @@ const base = getBaseUrl();
     <a
      href={`${base}opinions/rules/`}
      class="btn btn-primary"
-     onclick="gtag('event', 'click_opinion_rules', { link_location: 'contact_cta', destination: 'opinion_rules', destination_type: 'page' })"
+     data-ga-event="click_opinion_rules" data-ga-location="contact_cta" data-ga-destination="opinion_rules" data-ga-destination-type="page"
     >
       暮らしの声を送る
     </a>

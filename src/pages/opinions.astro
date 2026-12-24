@@ -5,6 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getCollection } from 'astro:content';
 import { opinionPublicCsvUrl } from '../data/opinionForm';
+import { resolveOpinionStatus } from '../data/opinionStatus';
 import { getBaseUrl } from '../lib/siteUrl';
 
 const CSV_URL = opinionPublicCsvUrl;
@@ -53,97 +54,88 @@ function resolvePolicyLink(policyId: string): { href: string; label: string } | 
   return categoryPolicyLinks[policyId] ?? null;
 }
 
-function getStatusIcon(status: string) {
-  switch (status) {
-    case "受付済み":
-      return "📩";
-
-    case "確認中":
-      return "🔎";
-
-    case "調査・検討中":
-      return "📝";
-
-    case "対応中":
-      return "🔧";
-
-    case "対応完了":
-      return "✅";
-
-    case "対応困難":
-      return "⚠️";
-
-    default:
-      return "📌";
-  }
-}
 
 
 
 let opinions: Opinion[] = [];
 
-// CSVを正しく読み込むための簡易パーサー
-function parseCSVLine(line: string): string[] {
-  const result: string[] = [];
+// 引用符内の改行・カンマ・二重引用符に対応するCSVパーサー（RFC 4180準拠）
+function parseCSV(text: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
   let current = '';
   let inQuotes = false;
 
-  for (let i = 0; i < line.length; i++) {
-    const char = line[i];
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
 
-    if (char === '"') {
-      if (inQuotes && line[i + 1] === '"') {
-        current += '"';
-        i++;
+    if (inQuotes) {
+      if (char === '"') {
+        if (text[i + 1] === '"') {
+          current += '"';
+          i++;
+        } else {
+          inQuotes = false;
+        }
       } else {
-        inQuotes = !inQuotes;
+        current += char;
       }
-    } else if (char === ',' && !inQuotes) {
-      result.push(current.trim());
+    } else if (char === '"' && current === '') {
+      inQuotes = true;
+    } else if (char === ',') {
+      row.push(current.trim());
       current = '';
+    } else if (char === '\n' || char === '\r') {
+      if (char === '\r' && text[i + 1] === '\n') i++;
+      row.push(current.trim());
+      current = '';
+      rows.push(row);
+      row = [];
     } else {
       current += char;
     }
   }
-
-  result.push(current.trim());
-
-  return result;
+  if (current !== '' || row.length > 0) {
+    row.push(current.trim());
+    rows.push(row);
+  }
+  return rows.filter((r) => r.some((cell) => cell !== ''));
 }
 
 try {
   const res = await fetch(CSV_URL);
 
-  if (res.ok) {
-    const csvText = await res.text();
-
-    const lines = csvText
-      .split(/\r?\n/)
-      .filter(line => line.trim() !== '');
+  if (!res.ok) {
+    console.warn(
+      `[警告] 暮らしの声CSVの取得に失敗しました（HTTP ${res.status}）。` +
+        '公開データが表示されない状態でビルドを続行します。スプレッドシートの公開設定を確認してください。'
+    );
+  } else {
+    const rows = parseCSV(await res.text());
 
     // 1行目はヘッダー
-    opinions = lines
+    opinions = rows
       .slice(1)
-      .map(line => {
-        const cols = parseCSVLine(line);
-
-        return {
-         id: cols[0] || '',
-         date: cols[1] || '',
-         category: cols[2] || 'その他',
-         area: cols[3] || '高槻市内',
-         text: cols[4] || '',
-         status: cols[5] || '受付済み',
-         summary: cols[6] || '',
-         comment: cols[7] || '',
-         policyId: cols[8] || '',
-         policyLink: resolvePolicyLink(cols[8] || '')
-        };
-      })
-      .filter(item => item.text);
+      .map((cols) => ({
+        id: cols[0] || '',
+        date: cols[1] || '',
+        category: cols[2] || 'その他',
+        area: cols[3] || '高槻市内',
+        text: cols[4] || '',
+        status: cols[5] || '受付済み',
+        summary: cols[6] || '',
+        comment: cols[7] || '',
+        policyId: cols[8] || '',
+        policyLink: resolvePolicyLink(cols[8] || ''),
+      }))
+      .filter((item) => item.text);
   }
 } catch (e) {
-  console.error('暮らしの声データ取得エラー:', e);
+  console.warn(
+    '[警告] 暮らしの声CSVの取得に失敗しました。' +
+      '公開データが表示されない状態でビルドを続行します。',
+    e
+  );
 }
 ---
 
@@ -208,7 +200,7 @@ try {
         <div class="opinions-list">
           {opinions.map(item => (
             <article
-              class={`opinion-card${item.status === '対応完了' ? ' is-resolved' : ''}`}
+              class={`opinion-card${resolveOpinionStatus(item.status).resolved ? ' is-resolved' : ''}`}
               data-category={item.category}
             >
 
@@ -223,9 +215,9 @@ try {
               </div>
 
               <div class="card-tags">
-                <span class={`status-tag status-${item.status}`}>
-                  {getStatusIcon(item.status)}
-                  {item.status === '対応完了' ? '解決済み' : item.status}
+                <span class={`status-tag status-${resolveOpinionStatus(item.status).className}`}>
+                  {resolveOpinionStatus(item.status).icon}
+                  {resolveOpinionStatus(item.status).label}
                 </span>
 
                 <span class="category-tag">
@@ -363,7 +355,7 @@ try {
     font-size: var(--text-sm);
   }
 
-  .status-受付済み {
+  .status-received {
    background: var(--color-party-primary);
    color: white;
  }
@@ -395,26 +387,51 @@ try {
     color: var(--color-text-inverse);
   }
 
-  .status-確認中 {
+  .status-checking {
    background: var(--color-party-accent);
    color: var(--color-text);
   }
 
-  .status-調査・検討中 {
+  .status-considering {
    background: var(--color-text-subtle);
    color: white;
   }
 
-  .status-対応中 {
+  .status-in-progress {
    background: var(--color-success);
    color: white;
   }
 
-  .status-対応完了 {
+  .status-resolved {
    background: var(--color-success);
    color: white;
 }
 
+
+  .status-city-checked {
+   background: var(--color-party-primary);
+   color: white;
+  }
+
+  .status-city-planned {
+   background: var(--color-success);
+   color: white;
+  }
+
+  .status-continued {
+   background: var(--color-text-subtle);
+   color: white;
+  }
+
+  .status-difficult {
+   background: var(--color-party-accent);
+   color: var(--color-text);
+  }
+
+  .status-other {
+   background: var(--color-background-subtle);
+   color: var(--color-text);
+  }
 
   /* 解決済み: 金色の左アクセントと淡い暖色で、主張しすぎず一目で分かる */
   .opinion-card.is-resolved {

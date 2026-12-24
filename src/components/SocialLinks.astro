@@ -32,7 +32,7 @@ const entries = [
       return (
         <a
           href={social.url}
-          onclick={`gtag('event', '${event}', { link_location: '${location}', destination: '${key}', destination_type: '${destinationType}' })`}
+          data-ga-event={event} data-ga-location={location} data-ga-destination={key} data-ga-destination-type={destinationType}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={social.name}

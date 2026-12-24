@@ -120,5 +120,22 @@ const gaPolicyCategory = policyCategory ?? 'その他';
 
     <slot />
     <BackToTop />
+    <script>
+      // GA4クリック計測は data-ga-* 属性＋委譲リスナに統一（onclick文字列埋め込みを使わない）
+      const gaWindow = window as typeof window & {
+        gtag?: (...args: unknown[]) => void;
+      };
+      document.addEventListener("click", (event) => {
+        const link = (event.target as Element | null)?.closest<HTMLElement>(
+          "[data-ga-event]"
+        );
+        if (!link) return;
+        gaWindow.gtag?.("event", link.dataset.gaEvent ?? "", {
+          link_location: link.dataset.gaLocation ?? "",
+          destination: link.dataset.gaDestination ?? "",
+          destination_type: link.dataset.gaDestinationType ?? "",
+        });
+      });
+    </script>
   </body>
 </html>
