@@ -246,9 +246,9 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
 
     {featuredPolicies.length > 0 && (
       <section class="featured-policies" id="featured-policies" aria-labelledby="featured-heading">
-        <h2 id="featured-heading">まず読んでほしい政策</h2>
+        <h2 id="featured-heading">重点政策</h2>
         <p class="featured-lead">
-          まずは、3つの柱から1件ずつ選んだこの3件から読んでください。
+          3つの柱から1件ずつ選んだ政策です。
         </p>
         <div class="cards-grid">
           {featuredPolicies.map((policy) => (
@@ -809,7 +809,7 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
   min-width: 0;
 }
 
-/* まず読んでほしい政策（3件）は横並びで見せる */
+/* 重点政策（3件）は横並びで見せる */
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
