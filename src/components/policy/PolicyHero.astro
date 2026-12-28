@@ -29,15 +29,16 @@ const displayDate = updated || BUILD_DATE;
 ---
 
 <section class="policy-hero">
-  {categoryImage && (
-    <figure class="policy-hero-image">
-      <img src={`${base}${categoryImage.src}`} alt={categoryImage.alt} width={categoryImage.width} height={categoryImage.height} decoding="async" />
-    </figure>
-  )}
   <h1>{title}</h1>
 
   {conclusion && (
     <p class="conclusion"><InlineText text={conclusion} /></p>
+  )}
+
+  {categoryImage && (
+    <figure class="policy-hero-image">
+      <img src={`${base}${categoryImage.src}`} alt={categoryImage.alt} width={categoryImage.width} height={categoryImage.height} decoding="async" />
+    </figure>
   )}
 
 
@@ -116,28 +117,16 @@ const displayDate = updated || BUILD_DATE;
 /* スマホではタイトルを先に見せ、画像はその後に小さく置く */
 @media (max-width: 767px) {
   .policy-hero {
-    display: flex;
-    flex-direction: column;
     padding: 0.5rem 0;
     margin-bottom: 1rem;
   }
-  .policy-hero h1 {
-    order: 1;
-  }
-  .policy-hero .conclusion {
-    order: 2;
-  }
   .policy-hero-image {
-    order: 4;
     margin: 1rem auto 0;
     width: 100%;
   }
   .policy-hero-image img {
     max-height: 180px;
     object-fit: cover;
-  }
-  .policy-hero .updated {
-    order: 5;
   }
 }
 </style>

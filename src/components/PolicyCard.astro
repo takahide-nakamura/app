@@ -10,6 +10,7 @@ interface Props {
   href:string;
   available:boolean;
   badge?:string;
+  featured?:boolean;
   category?:string;
   variant?:"card" | "list";
 }
@@ -21,6 +22,7 @@ const {
   href,
   available,
   badge,
+  featured,
   category,
   variant = "card"
 } = Astro.props;
@@ -34,6 +36,7 @@ const policySlug = href.replace(/^\/?policy\//, "").replace(/\/$/, "");
 ---
 
 <article class:list={["policy-card", variant === "list" && "policy-card--list"]}>
+  {featured && <p class="featured-badge">重点政策</p>}
   {badge && <p class="draft-badge">{badge}</p>}
   <h3>{
     available ? (
@@ -109,6 +112,17 @@ const policySlug = href.replace(/^\/?policy\//, "").replace(/\/$/, "");
   background: var(--color-background);
   box-sizing: border-box;
   height: 100%;
+}
+
+.featured-badge {
+  align-self: flex-start;
+  margin: 0 0 0.6rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+  background: var(--color-personal-brand);
+  color: #1a1a1a;
+  font-size: var(--text-xs);
+  font-weight: 700;
 }
 
 .draft-badge {
