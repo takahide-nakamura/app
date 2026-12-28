@@ -41,7 +41,7 @@ const formattedPolicies = allPolicies.map((entry) => {
     title: data.title || "",
     summary: data.description || "",
     tags: tagsList,
-    searchKeywords: policySearchKeywords[cleanId] ?? [],
+    searchKeywords: [...(policySearchKeywords[cleanId] ?? []), policyShortName(cleanId) ?? ""],
     href: `policy/${cleanId}/`,
     available: import.meta.env.PROD ? !data.draft : true,
     isDraft: data.draft,

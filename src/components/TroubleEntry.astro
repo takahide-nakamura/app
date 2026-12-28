@@ -1,19 +1,16 @@
 ---
 import { getBaseUrl } from "../lib/siteUrl";
+import { policyShortName } from "../data/policyShortNames";
 const base = getBaseUrl();
 
 // 市民の困りごとの言葉から、該当する政策へ案内する入口
 const troubles = [
-  { label: "親の介護が大変で、仕事を続けられるか不安", slug: "care-certification" },
-  { label: "頼れる家族がいない。入院や死後のことが心配", slug: "elderly-without-family-support" },
-  { label: "保育園・学童の預け先がなく、働き方を変えた", slug: "childcare-work-support" },
-  { label: "子どもが病気のとき、預け先が見つからない", slug: "childcare-mismatch-resolution" },
-  { label: "災害のとき、自力で避難できない家族がいる", slug: "welfare-evacuation-shelter" },
-  { label: "富田西踏切の渋滞で毎日待たされる", slug: "tonda-railway-crossing" },
-  { label: "近所の空き家が放置されて心配", slug: "akiya-vacant-houses" },
-  { label: "バスが1時間に1本で、移動が不便", slug: "city-bus-south-frequency" },
-  { label: "子どもが学校に行けていない", slug: "futoko-learning-support" },
-  { label: "物価高で家計が苦しい", slug: "cost-of-living-support" },
+  { label: "親の介護が大変で、仕事を続けられるか不安", slug: "care-certification", tone: "medical" },
+  { label: "頼れる家族がいない。入院や死後のことが心配", slug: "elderly-without-family-support", tone: "medical" },
+  { label: "保育園・学童の預け先がなく、働き方を変えた", slug: "childcare-work-support", tone: "childcare" },
+  { label: "災害のとき、自力で避難できない家族がいる", slug: "welfare-evacuation-shelter", tone: "disaster" },
+  { label: "富田西踏切の渋滞で毎日待たされる", slug: "tonda-railway-crossing", tone: "living" },
+  { label: "物価高で家計が苦しい", slug: "cost-of-living-support", tone: "living" },
 ];
 ---
 
@@ -24,12 +21,18 @@ const troubles = [
       {troubles.map((t) => (
         <li>
           <a href={`${base}policy/${t.slug}/`}>
-            <span>{t.label}</span>
+            <span class="trouble-body">
+              <span class:list={["trouble-label", `trouble-label--${t.tone}`]}>{policyShortName(t.slug)}</span>
+              <span>{t.label}</span>
+            </span>
             <span class="trouble-arrow" aria-hidden="true">›</span>
           </a>
         </li>
       ))}
     </ul>
+    <p class="trouble-more">
+      <a href={`${base}policy/`}>すべての政策を見る<span aria-hidden="true">→</span></a>
+    </p>
   </div>
 </section>
 
@@ -76,6 +79,31 @@ const troubles = [
   border-color: var(--color-party-primary);
   box-shadow: var(--shadow-md);
   text-decoration: none;
+}
+.trouble-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+.trouble-label {
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  background: var(--color-party-primary-subtle);
+  color: var(--color-party-primary);
+}
+.trouble-label--medical { background: #e6f4f1; color: #0b5c53; }
+.trouble-label--childcare { background: #fdf2f8; color: #9d174d; }
+.trouble-label--living { background: var(--color-party-primary-subtle); color: var(--color-party-primary); }
+.trouble-label--disaster { background: #fef2f2; color: #991b1b; }
+.trouble-more {
+  text-align: center;
+  margin: 1.25rem 0 0;
+}
+.trouble-more a {
+  font-weight: 700;
 }
 .trouble-arrow {
   color: var(--color-party-primary);
