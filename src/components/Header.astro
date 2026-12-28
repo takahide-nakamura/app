@@ -9,11 +9,10 @@ const currentPath = Astro.url.pathname.startsWith(base)
   ? Astro.url.pathname.slice(base.length)
   : Astro.url.pathname.replace(/^\/+/, "");
 const navItems = [
-  { href: "", label: "ホーム" },
-  { href: "profile/", label: "プロフィール" },
   { href: "policy/", label: "政策" },
   { href: "activity/", label: "活動" },
   { href: "opinions/", label: "暮らしの声" },
+  { href: "profile/", label: "プロフィール" },
   {
     href: "contact/",
     label: "お問い合わせ",
