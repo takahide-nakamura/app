@@ -5,6 +5,7 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import PolicyHero from '../../components/policy/PolicyHero.astro';
+import PolicyContrast from "../../components/policy/PolicyContrast.astro";
 import ReferenceList from "../../components/policy/ReferenceList.astro";
 import InlineText from '../../components/InlineText.astro';
 import PolicySection from "../../components/PolicySection.astro";
@@ -198,6 +199,7 @@ export async function getStaticPaths() {
         <PolicySection title="何が起きているか" icon="📍" id="problem">
           <p class="overview-scene">{overview.scene}</p>
           <p class="overview-now">{overview.now}</p>
+          {overview.contrast && <PolicyContrast {...overview.contrast} />}
         </PolicySection>
         <PolicySection title="提案" icon="✅" id="overview-proposals" subtitle="目指す変化と、進め方の原則">
           <ul class="overview-proposals">
@@ -232,7 +234,10 @@ export async function getStaticPaths() {
     {data.problem?.paragraphs && (
       <PolicySection title="何が起きているか" icon="📍" id={useOverview ? "problem-detail" : "problem"} subtitle="問題提起">
         {useSummarySlim && overview ? (
-          <p class="overview-now">{overview.now}</p>
+          <>
+            <p class="overview-now">{overview.now}</p>
+            {overview.contrast && <PolicyContrast {...overview.contrast} />}
+          </>
         ) : (
           <>
             <KeyPoints paragraphs={data.problem.paragraphs} points={data.problem.keyPoints} />

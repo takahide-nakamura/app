@@ -6,7 +6,14 @@
  * scene は日常の場面から入り、対比（制度はあるのに届いていない等）で示す。now は数字と対比、提案、変わる暮らしへ続ける。
  * scene は詳細公開時のみ表示し、サマリー表示（now のみ）は変えない。
  */
-export interface PolicyOverview { scene: string; now: string; proposals: string[]; change: string; }
+export interface PolicyOverview {
+  scene: string;
+  now: string;
+  proposals: string[];
+  change: string;
+  /** 一見で分かる対比表（任意）。左＝現行制度でできること、右＝できないこと→提案で埋める部分 */
+  contrast?: { leftTitle: string; rightTitle: string; rows: [string, string][] };
+}
 
 export const policyOverviews: Record<string, PolicyOverview> = {
   "care-certification": {
@@ -91,6 +98,15 @@ export const policyOverviews: Record<string, PolicyOverview> = {
     scene: "近所の空き家が心配になる。対策の仕組みはあります。でも、認定前に行政がどこまで動けるか決まっていません。",
     now: "高槻市には空家等対策の条例がなく、認定前の応急の安全措置は定められていません。吹田・枚方・茨木・寝屋川の4市は緊急の安全措置を条例で定めています。対策の実績も公表されていません。危険が迫っても、行政がどこまで動けるかが決まっていない状態です。",
     proposals: ["緊急措置の権限と上限、権利保障を条例で定める", "使える空き家は放置される前に把握し、所有者と活用希望者をつなぐ", "把握・活用・措置の実績を毎年公表し、検証できる形にする"],
+    contrast: {
+      leftTitle: "空家法でできること",
+      rightTitle: "空家法でできないこと → 条例で埋める",
+      rows: [
+        ["認定後の助言・指導、勧告、命令、代執行", "認定前の最小限の応急措置（防護ネット、立入禁止など）"],
+        ["建物のある空家等への措置", "空き地、長屋の空き住戸への対応"],
+        ["対策計画を作ること", "実績を毎年公表する義務"],
+      ],
+    },
     change: "危険な空き家への対応が、市民に見える形で進みます。放置される前の活用も進み、まちの安全と景観が守られます。",
   },
   "large-cultural-project-verification": {

@@ -1,0 +1,49 @@
+---
+interface Props {
+  leftTitle: string;
+  rightTitle: string;
+  rows: [string, string][];
+}
+const { leftTitle, rightTitle, rows } = Astro.props;
+---
+
+<div class="policy-contrast-wrap">
+  <table class="policy-contrast">
+    <thead>
+      <tr><th scope="col">{leftTitle}</th><th scope="col">{rightTitle}</th></tr>
+    </thead>
+    <tbody>
+      {rows.map(([left, right]) => (
+        <tr><td>{left}</td><td>{right}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .policy-contrast-wrap {
+    overflow-x: auto;
+    margin-top: 1rem;
+  }
+  .policy-contrast {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    line-height: 1.7;
+  }
+  .policy-contrast th,
+  .policy-contrast td {
+    border: 1px solid var(--color-border);
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .policy-contrast th {
+    background: var(--color-party-primary-subtle);
+    color: var(--color-party-primary);
+  }
+  .policy-contrast td:last-child {
+    background: var(--color-accent-subtle);
+    font-weight: 700;
+  }
+</style>
