@@ -5,7 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import PolicyCard from '../components/PolicyCard.astro';
 import { policyCategories, type PolicyCategory } from "../data/policyCategories";
-import { featuredPolicyIds } from "../data/featuredPolicies";
+import { featuredPolicyIds, isFeaturedPolicy } from "../data/featuredPolicies";
 import { isPledgePolicy, pledgePolicyIds, integratedInto } from "../data/pledgePolicies";
 import { policySearchKeywords } from "../data/policySearchKeywords";
 import { getCollection } from "astro:content";
@@ -319,6 +319,7 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
                           category={policy.category}
                           available={policy.available}
                           badge={!import.meta.env.PROD && policy.isDraft ? "下書き" : undefined}
+                          featured={isFeaturedPolicy(policy.id)}
                           variant="list"
                         />
                       </div>
@@ -344,6 +345,7 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
                       category={policy.category}
                       available={policy.available}
                       badge={!import.meta.env.PROD && policy.isDraft ? "下書き" : undefined}
+                      featured={isFeaturedPolicy(policy.id)}
                       variant="list"
                     />
                   </div>
