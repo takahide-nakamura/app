@@ -17,6 +17,7 @@ import BreadcrumbJsonLd from "../../components/BreadcrumbJsonLd.astro";
 import ConsultationWindows from "../../components/ConsultationWindows.astro";
 import { getBaseUrl, getCanonicalUrl } from "../../lib/siteUrl";
 import { isFeaturedPolicy } from "../../data/featuredPolicies";
+import { policyShortName } from "../../data/policyShortNames";
 import { isPledgePolicy, integratedInto } from "../../data/pledgePolicies";
 import { policyOverviews } from "../../data/policyOverviews";
 import {
@@ -126,6 +127,9 @@ export async function getStaticPaths() {
     />
 
     <div class="policy-meta">
+      {policyShortName(slug as string) && (
+        <span class="meta-short">{policyShortName(slug as string)}</span>
+      )}
       {isFeaturedPolicy(slug as string) && (
         <span class="meta-featured">重点政策</span>
       )}
@@ -706,6 +710,15 @@ export async function getStaticPaths() {
   font-weight: 700;
   color: var(--color-text-muted);
   margin-left: 0.6rem;
+}
+
+.meta-short {
+  font-size: var(--text-xs);
+  padding: 0.25rem 0.7rem;
+  background: var(--color-party-primary-subtle);
+  color: var(--color-party-primary);
+  border-radius: var(--radius-full);
+  font-weight: 700;
 }
 
 .meta-featured {
