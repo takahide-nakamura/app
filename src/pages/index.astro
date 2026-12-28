@@ -5,6 +5,7 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import PolicyCard from '../components/PolicyCard.astro';
+import { policyShortName } from "../data/policyShortNames";
 import { featuredPolicyIds } from '../data/featuredPolicies';
 import { getBaseUrl } from '../lib/siteUrl';
 import { politicalAffiliation } from '../data/politicalAffiliation';
@@ -83,6 +84,7 @@ if (featuredTopPolicies.length !== featuredPolicyIds.length) {
             {featuredTopPolicies.map((policy) => (
               <PolicyCard
                 title={policy.title}
+                shortLabel={policyShortName(policy.id)}
                 summary={policy.summary}
                 tags={policy.tags}
                 href={policy.href}

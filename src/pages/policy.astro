@@ -4,6 +4,7 @@ import { SITE_NAME } from '../data/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import PolicyCard from '../components/PolicyCard.astro';
+import { policyShortName } from "../data/policyShortNames";
 import { policyCategories, type PolicyCategory } from "../data/policyCategories";
 import { featuredPolicyIds, isFeaturedPolicy } from "../data/featuredPolicies";
 import { isPledgePolicy, pledgePolicyIds, integratedInto } from "../data/pledgePolicies";
@@ -254,6 +255,7 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
           {featuredPolicies.map((policy) => (
             <PolicyCard
               title={policy.title}
+              shortLabel={policyShortName(policy.id)}
               summary={policy.summary}
               tags={policy.tags}
               href={policy.href}
@@ -313,6 +315,7 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
                       >
                         <PolicyCard
                           title={policy.title}
+                          shortLabel={policyShortName(policy.id)}
                           summary={policy.summary}
                           tags={policy.tags}
                           href={policy.href}
@@ -339,6 +342,7 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
                   >
                     <PolicyCard
                       title={policy.title}
+                      shortLabel={policyShortName(policy.id)}
                       summary={policy.summary}
                       tags={policy.tags}
                       href={policy.href}
@@ -371,6 +375,7 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
             >
               <PolicyCard
                 title={policy.title}
+                shortLabel={policyShortName(policy.id)}
                 summary={policy.summary}
                 tags={policy.tags}
                 href={policy.href}
