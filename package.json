@@ -13,7 +13,8 @@
     "check": "astro check",
     "lint:sources": "node scripts/lint-sources.mjs",
     "activity:add": "node scripts/add-activity.mjs",
-    "check:assets": "node scripts/check-assets.mjs"
+    "check:assets": "node scripts/check-assets.mjs",
+    "ogp:policy": "node scripts/make-policy-ogp.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
