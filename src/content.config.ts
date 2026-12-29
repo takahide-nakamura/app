@@ -272,6 +272,8 @@ const activities = defineCollection({
     thumbnail: z.string().optional(),
     thumbnailWidth: z.number().int().positive().optional(),
     thumbnailHeight: z.number().int().positive().optional(),
+    /** OGP用画像（1200x630）。週次活動は scripts/add-activity.mjs が生成する */
+    ogImage: z.string().optional(),
     photos: z.array(z.string()).default([]),
     periodStart: dateSchema.optional(),
     periodEnd: dateSchema.optional(),

@@ -36,6 +36,11 @@ const resolveImage = (src: string) =>
 <Layout
   title={`${activity.data.title}｜高槻市での活動報告｜中村たかひで｜${SITE_NAME}`}
   description={activity.data.summary}
+  image={activity.data.ogImage}
+  imageWidth={activity.data.ogImage ? 1200 : undefined}
+  imageHeight={activity.data.ogImage ? 630 : undefined}
+  imageAlt={activity.data.ogImage ? activity.data.title : undefined}
+  ogType="article"
 >
   <Header />
   <BreadcrumbJsonLd items={[

@@ -8,6 +8,10 @@ interface Props {
   title: string;
   description?: string;
   image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageAlt?: string;
+  ogType?: string;
   noindex?: boolean;
   policyCategory?: string;
 }
@@ -16,6 +20,10 @@ const {
   title,
   description,
   image,
+  imageWidth,
+  imageHeight,
+  imageAlt,
+  ogType,
   noindex,
   policyCategory,
 } = Astro.props;
@@ -47,6 +55,10 @@ const gaPolicyCategory = policyCategory ?? 'その他';
       title={title}
       description={description}
       image={image}
+      imageWidth={imageWidth}
+      imageHeight={imageHeight}
+      imageAlt={imageAlt}
+      ogType={ogType}
       noindex={noindex}
     />
 

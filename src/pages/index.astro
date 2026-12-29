@@ -45,6 +45,16 @@ const featuredTopPolicies = featuredPolicyIds
   });
 
 // 旗艦slugのタイプミスや下書き化で無言で消えないよう、ビルドを止める
+// 最新の活動（週次アーカイブの最新1件。政策の入口を邪魔しない位置に小さく置く）
+const latestActivity = (await getCollection('activities', ({ data }) => {
+  return import.meta.env.PROD ? !data.draft : true;
+}))
+  .sort((a, b) => b.data.date.localeCompare(a.data.date))[0];
+const latestActivityPreview = latestActivity?.data.thumbnail?.replace(
+  /\.webp$/,
+  '_preview.webp'
+);
+
 if (featuredTopPolicies.length !== featuredPolicyIds.length) {
   throw new Error(
     '旗艦政策が見つかりません（featuredPolicies.ts のslugのタイプミス、または draft: true の可能性）'
@@ -100,7 +110,35 @@ if (featuredTopPolicies.length !== featuredPolicyIds.length) {
       </section>
     )}
 
-    
+
+    {latestActivity && (
+      <section class="latest-activity" aria-labelledby="latest-activity-heading">
+        <div class="container">
+          <h2 id="latest-activity-heading" class="section-title">最新の活動</h2>
+          <a class="latest-activity-card" href={`${base}activity/${latestActivity.id.replace(/\.md$/, '')}/`}>
+            {latestActivityPreview && (
+              <img
+                src={`${base}${latestActivityPreview}`}
+                alt=""
+                width="540"
+                height="675"
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+            <span class="latest-activity-text">
+              <span class="latest-activity-title">{latestActivity.data.title}</span>
+              <span class="latest-activity-summary">{latestActivity.data.summary}</span>
+              <span class="latest-activity-more">この週の活動を見る<span aria-hidden="true">→</span></span>
+            </span>
+          </a>
+          <p class="latest-activity-all">
+            <a href={`${base}activity/`}>活動の一覧を見る<span aria-hidden="true">→</span></a>
+          </p>
+        </div>
+      </section>
+    )}
+
     <ContactCTA />
 
   </main>
@@ -194,5 +232,82 @@ main {
      基準4.5:1に届かないため、少し明るい色にして5.09:1を確保する */
   background: color-mix(in srgb, var(--color-personal-brand) 85%, black);
   text-decoration: none;
+}
+</style>
+<style>
+/* トップの最新の活動（重点政策の下に小さく置く） */
+.latest-activity {
+  padding: clamp(2.5rem, 6vw, 4rem) 0;
+  text-align: center;
+}
+.latest-activity .section-title {
+  margin-bottom: 1.25rem;
+}
+.latest-activity-card {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-background);
+  color: var(--color-text);
+  text-decoration: none;
+  text-align: left;
+}
+.latest-activity-card:hover {
+  border-color: var(--color-party-primary);
+  text-decoration: none;
+}
+.latest-activity-card img {
+  flex: 0 0 auto;
+  width: 108px;
+  height: 135px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: calc(var(--radius) / 2);
+}
+.latest-activity-text {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+.latest-activity-title {
+  font-weight: 700;
+  font-size: var(--text-lg);
+  color: var(--color-party-primary);
+}
+.latest-activity-summary {
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+.latest-activity-more {
+  font-weight: 700;
+  color: var(--color-party-primary);
+}
+.latest-activity-all {
+  margin: 1rem 0 0;
+}
+.latest-activity-all a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--color-party-primary);
+}
+@media (max-width: 767px) {
+  .latest-activity-card {
+    gap: 0.9rem;
+    padding: 0.85rem;
+  }
+  .latest-activity-card img {
+    width: 84px;
+    height: 105px;
+  }
+  .latest-activity-summary {
+    font-size: var(--text-sm);
+  }
 }
 </style>
