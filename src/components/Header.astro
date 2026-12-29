@@ -34,12 +34,12 @@ function ariaCurrent(href: string): "page" | "true" | undefined {
 <header class="site-header">
   <div class="header-inner container">
     <div class="brand-group">
-      <div class="identity-row">
+      <a href={`${base}`} class="identity-row" aria-label="中村たかひで ホーム">
         <span class="author-name">中村たかひで</span>
         {politicalAffiliation.enabled && (
           <span class="party-affiliation">{politicalAffiliation.displayName}</span>
         )}
-      </div>
+      </a>
       <a href={`${base}`} class="brand-link" aria-label="もっと住みやすい高槻へ ホーム">もっと住みやすい高槻へ</a>
     </div>
 
@@ -144,6 +144,9 @@ function ariaCurrent(href: string): "page" | "true" | undefined {
   align-items: center;
   gap: 0.15rem 0.5rem;
   max-width: 100%;
+  color: inherit;
+  text-decoration: none;
+  align-self: flex-start;
 }
 
 /* 名前（中村たかひで）：すっきりした可読性を確保 */
