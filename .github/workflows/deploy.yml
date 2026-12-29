@@ -49,10 +49,12 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-  # デプロイ後、IndexNowでBing等へ更新URLを即時通知する
+  # デプロイ後、IndexNowでBing等へ更新URLを即時通知する。
+  # 通知の失敗は「公開失敗」ではないため、警告扱いにしてワークフローは成功で終える。
   indexnow:
     needs: deploy
     runs-on: ubuntu-latest
+    continue-on-error: true
     steps:
       - name: Notify IndexNow
         env:
@@ -60,7 +62,10 @@ jobs:
         run: |
           # GitHub Pagesへの反映を少し待つ
           sleep 30
-          curl -fsSL "https://takahide-nakamura.github.io/app/sitemap-0.xml" -o sitemap.xml
+          if ! curl -fsSL "https://takahide-nakamura.github.io/app/sitemap-0.xml" -o sitemap.xml; then
+            echo "::warning::IndexNow通知用のsitemap取得に失敗しました。サイトの公開自体は完了しています。"
+            exit 0
+          fi
           python3 - <<'PY'
           import json, os, re, urllib.request
 
@@ -81,7 +86,7 @@ jobs:
           try:
               with urllib.request.urlopen(req) as res:
                   print(f"IndexNow: {res.status}, {len(urls)} URLs submitted")
-          except urllib.error.HTTPError as e:
-              # 通知失敗でデプロイ全体を失敗扱いにしない
-              print(f"IndexNow notification failed: HTTP {e.code}")
+          except Exception as e:
+              # 通知失敗でデプロイ全体を失敗扱いにしない（警告として残す）
+              print(f"::warning::IndexNow通知に失敗しました（{e}）。サイトの公開自体は完了しています。")
           PY

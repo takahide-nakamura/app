@@ -185,6 +185,32 @@ if (csvText !== null) {
     .filter((item) => item.text);
 }
 
+// 要約が本文とほぼ同文かどうか（短文では「ポイント」が本文の繰り返しになるため）
+function normalizeForCompare(value: string): string {
+  return value.replace(/[\s。、・「」『』（）()!！?？:：;；,.]/g, '');
+}
+
+function isSummaryDuplicate(text: string, summary: string): boolean {
+  const t = normalizeForCompare(text);
+  const s = normalizeForCompare(summary);
+  if (!t || !s) return true;
+  if (t.includes(s) || s.includes(t)) return true;
+  // 先頭が長く一致する場合は、ほぼ同文とみなす
+  let common = 0;
+  while (common < Math.min(t.length, s.length) && t[common] === s[common]) {
+    common++;
+  }
+  return common >= Math.min(t.length, s.length) * 0.8;
+}
+
+// カード見出し：要約が本文と重ならないときは要約を、重なるときは分類名を使う
+function opinionHeading(item: Opinion): string {
+  if (item.summary && !isSummaryDuplicate(item.text, item.summary)) {
+    return item.summary;
+  }
+  return `${item.category}についての声`;
+}
+
 // 絞り込みボタンの分類と件数
 const filterCategories = ['医療・介護', '子育て', '暮らし', '防災', 'その他'];
 const categoryCounts = new Map(
@@ -197,7 +223,7 @@ const categoryCounts = new Map(
 
 <Layout
   title={`高槻市の暮らしの声・対応状況｜中村たかひで｜${SITE_NAME}`}
-  description="皆様から寄せられたお困りごとやご意見と、それに対する取り組みの対応状況を公開しています。"
+  description="皆様から寄せられたお困りごとやご意見と、それに対する取り組みの対応状況を公開しています。声を寄せてくださった方へ、対応の進み具合が分かるようまとめています。"
 >
 
   <Header />
@@ -253,14 +279,12 @@ const categoryCounts = new Map(
             >
 
               <div class="card-header">
-                <span class="opinion-id">
-                  {item.id}
-                </span>
-
                 <span class="date">
                   {item.date}
                 </span>
               </div>
+
+              <h3 class="opinion-heading">{opinionHeading(item)}</h3>
 
               <div class="card-tags">
                 <span class={`status-tag status-${resolveOpinionStatus(item.status).className}`}>
@@ -281,12 +305,6 @@ const categoryCounts = new Map(
                 {item.text}
               </p>
 
-              {item.summary && (
-                <div class="summary-box">
-                  💡 <strong>ポイント:</strong> {item.summary}
-                </div>
-              )}
-
               {item.comment && (
                 <div class="response-box">
                  <strong>📢 対応状況</strong>
@@ -302,10 +320,20 @@ const categoryCounts = new Map(
                 </div>
               )}
 
+              {item.id && (
+                <p class="opinion-id">受付ID：{item.id}</p>
+              )}
+
             </article>
           ))}
         </div>
       )}
+
+      <div class="opinions-cta">
+        <h2>あなたの声もお寄せください</h2>
+        <p>高槻市での日常の困りごとや、地域・市政についてのご意見やご提案をお待ちしています。送る前に、運用ルールの確認をお願いします。</p>
+        <a href={`${base}opinions/rules/`} class="rules-link">暮らしの声を送る</a>
+      </div>
     </section>
   </main>
   <Footer />
@@ -385,8 +413,33 @@ const categoryCounts = new Map(
     font-size: var(--text-sm);
   }
 
+  .opinion-heading {
+    margin: 0 0 1rem;
+    font-size: var(--text-lg);
+    line-height: 1.6;
+  }
+
   .opinion-id {
-    font-weight: 600;
+    margin: 1rem 0 0;
+    color: var(--color-text-subtle);
+    font-size: var(--text-sm);
+  }
+
+  .opinions-cta {
+    margin-top: 3rem;
+    padding: 1.5rem;
+    border: 1px solid var(--color-party-primary-border);
+    border-radius: var(--radius-md);
+    background: var(--color-party-primary-subtle);
+  }
+
+  .opinions-cta h2 {
+    margin-bottom: 1rem;
+  }
+
+  .opinions-cta p {
+    margin: 0 0 1.25rem;
+    line-height: 1.8;
   }
 
   .card-tags {
@@ -513,18 +566,6 @@ const categoryCounts = new Map(
     margin: 0;
     line-height: 1.8;
     white-space: pre-wrap;
-  }
-
-  .summary-box {
-    margin-top: 1.25rem;
-    padding: 1rem;
-    border-radius: var(--radius-md);
-    background: var(--color-background-subtle);
-  }
-
-  .summary-box p {
-    margin: 0.4rem 0 0;
-    line-height: 1.6;
   }
 
   .empty-state {

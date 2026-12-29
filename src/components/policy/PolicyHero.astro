@@ -4,11 +4,12 @@ import InlineText from "../InlineText.astro";
 interface Props {
   title: string;
   conclusion: string;
+  published?: string;
   updated: string;
   category?: string;
 }
 
-const { title, conclusion, updated, category } = Astro.props;
+const { title, conclusion, published, updated, category } = Astro.props;
 
 const base = getBaseUrl();
 
@@ -21,8 +22,12 @@ const categoryImages: Record<string, { src: string; alt: string; width: number; 
 };
 const categoryImage = category ? categoryImages[category] : undefined;
 
-// 更新日は政策データの updated（必須）をそのまま表示する。ビルド日では代用しない
-const displayDate = updated;
+// 2日付表示: 提案開始日（published＝最初に公開した日、不変）と
+// 最終更新日（updated）。どちらも政策データの値をそのまま使う
+const formatDate = (value: string) => {
+  const [year, month, day] = value.split("-").map(Number);
+  return `${year}年${month}月${day}日`;
+};
 ---
 
 <section class="policy-hero">
@@ -40,7 +45,10 @@ const displayDate = updated;
 
 
   <p class="updated">
-    更新日：<time datetime={displayDate}>{displayDate}</time>
+    {published && (
+      <>提案開始：<time datetime={published}>{formatDate(published)}</time>（公開日）｜</>
+    )}
+    最終更新：<time datetime={updated}>{formatDate(updated)}</time>
   </p>
 </section>
 

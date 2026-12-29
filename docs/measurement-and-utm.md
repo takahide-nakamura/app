@@ -33,6 +33,7 @@ SNS、note、公式LINEなど変更できるリンクにはUTMを付ける。
 | `click_opinion_form` | 実際の暮らしの声フォームを開いた | `link_location`, `destination`, `destination_type` |
 | `click_contact_page` | 問い合わせページへ進んだ | `link_location`, `destination`, `destination_type` |
 | `click_contact_form` | 実際のお問い合わせフォームを開いた | `link_location`, `destination`, `destination_type` |
+| `click_share` | 共有ボタン（LINEで送る／Xで共有／リンクをコピー）を押した | `link_location`, `destination`（`line`／`x`／`copy_link`）, `destination_type` |
 
 リンク先URLは丸ごと送らない。個人情報や不要なクエリパラメータを含めない。
 
@@ -101,6 +102,7 @@ Apps Scriptによる月次集計が現在も稼働しているかは未確認。
 - 問い合わせ：問い合わせページへ進む（`click_contact_page`）→
   フォームを開く（`click_contact_form`）→ 実際に送信（Googleフォーム回答数）
 - 政策の関心：政策カードを押す（`click_policy`）→ 政策ページを見る（`view_policy`）
+- 政策の共有：政策ページを見る（`view_policy`）→ 共有する（`click_share`）。月次で「政策閲覧→シェア」の割合を見て、読まれた政策が人に渡っているかを確認する
 - 公式LINE・SNSへの移行：`click_line`、`click_social`
 
 クリック数は送信完了・友だち追加完了ではない。フォーム回答件数と公式LINE友だち数を

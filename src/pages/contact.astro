@@ -11,7 +11,7 @@ const base = getBaseUrl();
 
 <Layout
   title={`お問い合わせ・暮らしの声｜中村たかひで｜${SITE_NAME}`}
-  description="サイトや活動についてのお問い合わせ、高槻市の暮らし・地域・市政についてのご意見をお寄せいただけます。"
+  description="サイトや活動についてのお問い合わせ、高槻市の暮らし・地域・市政についてのご意見をお寄せいただけます。ご質問やご意見を送りたい方へ、連絡方法をまとめています。"
 >
   <Header />
 
@@ -31,6 +31,10 @@ const base = getBaseUrl();
 
         <p>
           サイトや活動についてのご質問、取材・面談などのご連絡はこちらからお送りください。
+        </p>
+
+        <p class="form-note">
+          ボタンを押すとGoogleフォーム（外部サイト）が開きます。個人情報の取り扱いは<a href={`${base}privacy-policy/`}>プライバシーポリシー</a>をご確認ください。
         </p>
 
         <a
@@ -133,6 +137,21 @@ const base = getBaseUrl();
   align-self: stretch;
   margin-top: auto;
   text-align: center;
+}
+
+.form-note {
+  margin: auto 0 0.75rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+}
+
+.intake-card p.form-note {
+  margin-bottom: 0.75rem;
+}
+
+.intake-card .form-note + .form-btn {
+  margin-top: 0;
 }
 
 /* フォーム送信ボタンのスタイル */

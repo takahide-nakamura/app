@@ -6,6 +6,7 @@ description: "災害時に自力で避難することが難しい人の個別避
 heroTitle: "災害時に誰も取り残さない。計画と行き先を、平時から決めておく"
 category: "🛡️ 防災"
 tags: ["防災", "避難", "福祉避難所", "情報発信"]
+published: "2026-11-19"
 updated: "2026-12-28"
 relatedActivities: []
 references:

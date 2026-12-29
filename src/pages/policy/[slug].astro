@@ -109,6 +109,7 @@ export async function getStaticPaths() {
 <Layout
   title={`${data.title || '政策詳細'}｜高槻市の政策・中村たかひで`}
   description={data.description || ''}
+  ogType="article"
   policyCategory={data.category}
 >
   <Header />
@@ -134,6 +135,7 @@ export async function getStaticPaths() {
     <PolicyHero
       title={data.heroTitle || data.title || ''}
       conclusion={data.conclusion}
+      published={data.published}
       updated={data.updated}
       category={data.category}
     />

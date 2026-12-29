@@ -164,10 +164,22 @@ const policies = defineCollection({
       .default(2),
 
     /**
+     * 提案開始日（公開日）
+     *
+     * noteかサイトで最初に公開した日。一度決めたら変えない。
+     * 公開済み（draftでない）政策では必須、下書きでは任意。
+     * 必須チェックは下の superRefine で行う。
+     * 将来の構造化データ（datePublished）にも使う。
+     */
+    published: dateSchema.optional(),
+
+    /**
      * 最終更新日（必須）
      *
-     * YYYY-MM-DD の形式に統一する。内容を実質的に変えたら必ず直す。
+     * YYYY-MM-DD の形式に統一する。数字・提案・根拠など内容を
+     * 実質的に変えたら必ず直す。誤字修正や見た目の調整では変えない。
      * 書き忘れをビルド日でごまかさないため、任意にはしない。
+     * 将来の構造化データ（dateModified）にも使う。
      */
     updated: dateSchema,
 
@@ -250,6 +262,24 @@ const policies = defineCollection({
         })
       )
       .min(1),
+  }).superRefine((data, ctx) => {
+    // 公開済み政策には提案開始日（公開日）が必須
+    if (!data.draft && !data.published) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["published"],
+        message:
+          "公開済みの政策には published（提案開始日＝最初に公開した日）が必要です",
+      });
+    }
+    // 提案開始日が最終更新日より後になる矛盾を防ぐ
+    if (data.published && data.published > data.updated) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["published"],
+        message: `published（${data.published}）が updated（${data.updated}）より後になっています`,
+      });
+    }
   }),
 });
 
