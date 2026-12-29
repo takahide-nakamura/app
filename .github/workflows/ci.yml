@@ -1,0 +1,34 @@
+name: CI (branch check)
+
+# 作業ブランチへのpushで、型チェック・出典lint・ビルドだけを確認する。
+# デプロイはmainのみ（deploy.yml）で、mainではこのワークフローは走らない。
+on:
+  push:
+    branches-ignore: [ main ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "ci-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Type check
+        run: npm run check
+      - name: Lint sources
+        run: npm run lint:sources
+      - name: Build
+        run: npm run build

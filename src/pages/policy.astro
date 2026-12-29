@@ -202,7 +202,7 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
 
 <Layout
   title={`高槻市の政策｜中村たかひで｜${SITE_NAME}`}
-  description="医療・介護・子育て・まちづくりなど、高槻市をもっと住みやすくするための政策を、公開データと現場経験をもとに提案しています。"
+  description="医療・介護・子育て・まちづくりなど、高槻市をもっと住みやすくするための政策を、公開データと現場経験をもとに提案しています。困りごとから探したい方へ、分野とキーワードで探せる一覧です。"
 >
   <Header />
 
@@ -409,7 +409,28 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
   const policyItems = Array.from(document.querySelectorAll('.policy-item'));
   const categorySections = Array.from(document.querySelectorAll('.category-section'));
 
-  const normalize = (value) => (value || '').trim().toLowerCase();
+  // カタカナをひらがなに寄せて、「ばす」で「バス」にも当たるようにする
+  // （漢字の読みは policySearchKeywords 側に登録してある）
+  const normalize = (value) =>
+    (value || '')
+      .trim()
+      .toLowerCase()
+      .replace(/[ァ-ヶ]/g, (char) =>
+        String.fromCharCode(char.charCodeAt(0) - 0x60)
+      );
+
+  // 検索語を ?q= に反映する。replaceState なので入力のたびに履歴は増えない。
+  // 詳細ページから戻ったときやURLを共有したときに、絞り込みが復元される。
+  const syncQueryToUrl = () => {
+    const query = searchInput.value.trim();
+    const url = new URL(window.location.href);
+    if (query) {
+      url.searchParams.set('q', query);
+    } else {
+      url.searchParams.delete('q');
+    }
+    window.history.replaceState(null, '', url);
+  };
 
   const updateStatus = () => {
    const visibleCount = policyItems.filter((item) => !item.hidden).length;
@@ -432,13 +453,14 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
       .filter(Boolean);
     if (terms.length === 0) return true;
 
-    const searchText = item.dataset.search || '';
+    const searchText = normalize(item.dataset.search || '');
     return terms.every((term) => searchText.includes(term));
   };
 
   const featuredSection = document.getElementById('featured-policies');
 
   const filterPolicies = () => {
+    syncQueryToUrl();
     const query = normalize(searchInput.value);
 
     // 検索中は旗艦セクションを隠し、検索結果だけに集中させる

@@ -34,6 +34,7 @@ const initialAge = getAge(profile.birthDate);
 <Layout
      title={`中村たかひで｜プロフィール・経歴｜${SITE_NAME}`}
      description={`中村たかひで（本名：中村崇秀）の公式プロフィール。${politicalAffiliation.candidateDisplayName}。高槻市で活動する理学療法士として、医療・介護の現場経験や政策への考え方、活動の背景を紹介します。`}
+     ogType="profile"
     >
   <Header />
 
@@ -76,7 +77,6 @@ const initialAge = getAge(profile.birthDate);
         <div><dt>出身校</dt><dd>関西大倉中学校・高等学校</dd></div>
         <div><dt>居住地</dt><dd>{profile.residence}</dd></div>
         <div><dt>資格</dt><dd>{profile.qualification}</dd></div>
-        <div><dt>立候補予定</dt><dd>{politicalAffiliation.candidateDisplayName}</dd></div>
         <div><dt>学位</dt><dd>{profile.degree}</dd></div>
       </dl>
     </section>
@@ -152,16 +152,28 @@ const initialAge = getAge(profile.birthDate);
           <p class="focus-number">01</p>
           <h3>年齢や病気、障害によって暮らしが行き詰まらないまちづくり</h3>
           <p> 介護保険の申請の迅速化や認定の訪問調査の待機短縮、ごみ出し支援の申請負担の軽減など、支援が必要になったときに手続きで行き詰まらない仕組みを提案します。 </p>
+          <ul class="focus-links">
+            <li><a href={`${baseUrl}policy/care-certification/`}>介護認定の政策を見る</a></li>
+            <li><a href={`${baseUrl}policy/elderly-without-family-support/`}>入院・その後の手続きの政策を見る</a></li>
+          </ul>
         </article>
         <article class="focus-item">
            <p class="focus-number">02</p>
            <h3>子どもと家庭が安心して暮らせるまちづくり</h3>
            <p>病児・病後児保育の手続きのオンライン化と受入強化、子どもの医療費の完全無償化、不登校の子どもへの支援など、共働きでも子育てと仕事を両立できる仕組みを提案します。</p>
+           <ul class="focus-links">
+             <li><a href={`${baseUrl}policy/childcare-work-support/`}>子育てと仕事の政策を見る</a></li>
+             <li><a href={`${baseUrl}policy/child-medical-expenses-policy/`}>子ども医療費の政策を見る</a></li>
+             <li><a href={`${baseUrl}policy/futoko-learning-support/`}>不登校の政策を見る</a></li>
+           </ul>
         </article>
         <article class="focus-item">
           <p class="focus-number">03</p>
           <h3>誰も取り残されない防災対策</h3>
           <p> 個別避難計画の作成推進、障害に応じた情報の整備、介助が必要でも安心できる避難所、上下水道の老朽化対策を提案します。 </p>
+          <ul class="focus-links">
+            <li><a href={`${baseUrl}policy/welfare-evacuation-shelter/`}>福祉避難所の政策を見る</a></li>
+          </ul>
         </article>
       </div>
     </section>
@@ -253,6 +265,16 @@ const initialAge = getAge(profile.birthDate);
       </p>
     </section>
 
+    <!-- ========================= Next Step ========================== -->
+    <section class="profile-next" aria-labelledby="profile-next-heading">
+      <h2 id="profile-next-heading">次に読む・声を届ける</h2>
+      <p>政策の内容は、根拠とあわせて政策ページにまとめています。暮らしの困りごとやご意見もお寄せください。</p>
+      <div class="profile-next-actions">
+        <a class="btn-primary" href={`${baseUrl}policy/`}>政策を見る</a>
+        <a class="btn-secondary" href={`${baseUrl}opinions/rules/`}>暮らしの声を送る</a>
+      </div>
+    </section>
+
   </main>
 
   <Footer />
@@ -301,12 +323,19 @@ const initialAge = getAge(profile.birthDate);
 /* ========================= Personal Interests ========================== */
 .personal-interests { padding: 0 0 clamp(3rem, 6vw, 5rem); }
 .personal-interests h2 { margin: 0 0 1rem; color: var(--color-primary); }
-.personal-interests p { max-width: 100%; margin: 0; line-height: 1.9; }
+.personal-interests p { max-width: var(--content-width); margin: 0; line-height: 1.9; }
+
+/* ========================= Next Step ========================== */
+.profile-next { padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--color-border); }
+.profile-next h2 { margin: 0 0 1rem; color: var(--color-primary); }
+.profile-next p { max-width: var(--content-width); margin: 0 0 1.5rem; line-height: 1.9; }
+.profile-next-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+.profile-next-actions a { min-height: 2.75rem; display: inline-flex; align-items: center; }
 
 /* ========================= Common Sections ========================== */
 .profile-section { padding: clamp(3rem, 6vw, 5rem) 0; border-top: 1px solid var(--color-border); }
 .profile-section h2 { margin: 0 0 1.5rem; }
-.reading-column { max-width: none; }
+.reading-column { max-width: var(--content-width); }
 .reading-column p { margin: 0 0 1.35rem; line-height: 1.95; }
 .reading-column p:last-child { margin-bottom: 0; }
 
@@ -333,7 +362,7 @@ const initialAge = getAge(profile.birthDate);
 .strengths-section h3 { margin: 0 0 1.25rem; color: var(--color-text); font-size: var(--text-xl); } 
 
 /* ========================= Political Approach ========================== */
-.approach-lead { max-width: 47rem; margin: 0 0 1.5rem; color: var(--color-primary); font-size: 1.2rem; font-weight: 700; line-height: 1.7; }
+.approach-lead { max-width: var(--content-width); margin: 0 0 1.5rem; color: var(--color-primary); font-size: 1.2rem; font-weight: 700; line-height: 1.7; }
 .process-list { display: grid; grid-template-columns: repeat(4, 1fr); margin: 2.5rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--color-primary); border-bottom: 1px solid var(--color-primary); }
 .process-list li { min-height: 6.5rem; margin: 0; padding: 1rem; border-right: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
 .process-list li:nth-child(4n) { border-right: 0; }
@@ -347,7 +376,10 @@ const initialAge = getAge(profile.birthDate);
 .focus-item { padding-top: 1rem; border-top: 3px solid var(--color-primary); }
 .focus-number { margin: 0; color: var(--color-primary); font-weight: 700; }
 .focus-item h3 { margin: 0.5rem 0 1rem; font-size: var(--text-lg); line-height: 1.6; }
-.focus-item p:last-child { margin: 0; line-height: 1.85; }
+.focus-item p { margin: 0; line-height: 1.85; }
+.focus-links { margin: 1rem 0 0; padding: 0; list-style: none; }
+.focus-links li { margin: 0 0 0.35rem; }
+.focus-links a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
 
 /* ========================= History ========================== */
 .history-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 7vw, 6rem); }
