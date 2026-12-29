@@ -5,7 +5,7 @@ title: "空家等対策条例を制定し、危険な空き家への緊急の措
 description: "高槻市には空家等対策の条例がなく、措置は空家法だけで運用されています。認定を経なくても市が応急の安全措置を行える仕組み、法の対象外で危険が残る場合への対応、対策の実績を毎年公表し検証する仕組みを条例で定めるよう提案します。"
 category: "🏙️ 暮らし"
 tags: ["空き家", "住まい", "情報発信"]
-updated: "2026-12-22"
+updated: "2026-12-28"
 relatedActivities: []
 references:
   - takatsuki-vacant-house-plan-2nd

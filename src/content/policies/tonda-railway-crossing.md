@@ -7,7 +7,7 @@ description: "国のカルテで自動車ボトルネック踏切に分類され
 heroTitle: "富田西踏切の渋滞解消へ"
 
 
-updated: "2026-12-22"
+updated: "2026-12-28"
 
 category: "🏙️ 暮らし"
 

@@ -5,7 +5,7 @@ title: "頼れる人が近くにいない高齢者が、救急も入院もその
 description: "頼れる人が近くにいない高齢者のために、救急搬送の場面での備え、終活情報の登録、入退院時の支援、死後事務、そして判断能力が低下したときの成年後見へのつなぎを、切れ目なく支える仕組みの整備を提案します"
 category: "🏥 医療・介護"
 tags: ["高齢者", "終活", "成年後見", "情報発信"]
-updated: "2026-12-22"
+updated: "2026-12-28"
 relatedActivities: []
 references:
   - takatsuki-fire-annual-report-2025

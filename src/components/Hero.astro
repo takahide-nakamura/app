@@ -20,9 +20,7 @@ const base = getBaseUrl();
   <div class="hero-content">
     {/* 名前と標語はバナー画像内に表示されるため、見出しは読み上げ・検索用に残す */}
     <h1 class="visually-hidden">もっと住みやすい高槻へ｜中村たかひで</h1>
-    {politicalAffiliation.enabled && (
-      <p class="hero-person-role">{politicalAffiliation.displayName}</p>
-    )}
+    {/* 肩書はヘッダーの政策委員表示と重なるため、ヒーローは候補者表記1行に絞る */}
     {politicalAffiliation.enabled && (
       <p class="hero-candidate-label">{politicalAffiliation.candidateDisplayName}</p>
     )}
@@ -136,14 +134,7 @@ transition: opacity 0.2s ease;
 opacity: 0.93;
 }
 .hero-candidate-label {
-  margin: -0.35rem 0 0.9rem;
-  color: var(--color-text-muted);
-  font-size: clamp(0.9rem, 1.8vw, 1.05rem);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-.hero-person-role {
-  margin: -0.35rem 0 0.35rem;
+  margin: 0 0 0.9rem;
   color: var(--color-text-muted);
   font-size: clamp(0.9rem, 1.8vw, 1.05rem);
   font-weight: 600;

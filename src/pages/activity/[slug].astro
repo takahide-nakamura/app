@@ -67,7 +67,7 @@ const resolveImage = (src: string) =>
 
     {activity.data.thumbnail && (
       <figure class="main-photo">
-        <img src={resolveImage(activity.data.thumbnail)} alt={activity.data.title} />
+        <img src={resolveImage(activity.data.thumbnail)} alt={activity.data.title} width={activity.data.thumbnailWidth} height={activity.data.thumbnailHeight} decoding="async" />
       </figure>
     )}
 

@@ -21,6 +21,7 @@ import { isFeaturedPolicy } from "../../data/featuredPolicies";
 import { policyShortName } from "../../data/policyShortNames";
 import { isPledgePolicy, integratedInto } from "../../data/pledgePolicies";
 import { policyOverviews } from "../../data/policyOverviews";
+import { assertPledgePolicyData } from "../../data/pledgeValidation";
 import {
   resolveDisplayMode,
   shouldShowDetail,
@@ -44,6 +45,12 @@ const categoryAnchorMap: Record<string, string> = {
   "🏙️ 暮らし": "living",
 };
 const categoryAnchor = categoryAnchorMap[data.category as string] ?? "";
+// 短い名前ラベルの分野色（政策カードと同じ色分け）
+const categoryToneClass = (category: string): string =>
+  category.includes("医療") ? "short-label--medical"
+  : category.includes("子育て") ? "short-label--childcare"
+  : category.includes("防災") ? "short-label--disaster"
+  : "short-label--living";
 
 const allPolicies = await getCollection("policies", ({ data: d }) => {
   return import.meta.env.PROD ? !d.draft : true;
@@ -79,12 +86,16 @@ const overview = !isOtherProposal ? policyOverviews[slug as string] : undefined;
 // 詳細公開時は本文を概要（全17本でA4・20ページ程度）とし、細部は折りたたみへ
 const useOverview = showDetail && Boolean(overview);
 // サマリー版（詳細公開前）は概要版より短く：何が起きているか＋課題の見出し＋ご意見案内
-const useSummarySlim = !isOtherProposal && !showDetail && Boolean(overview);
+// 概要が欠けても詳細側へ倒れないよう、概要の有無ではなく表示モードで決める
+// （概要の欠落自体は assertPledgePolicyData がビルドを止める）
+const useSummarySlim = !isOtherProposal && !showDetail;
 const isDev = import.meta.env.DEV;
 const prodDisplayMode = resolveDisplayMode(data.detailRelease);
 
 
 export async function getStaticPaths() {
+  // 公約17本の概要等が欠けていたら、詳細が無言で公開される前にビルドを止める
+  assertPledgePolicyData();
   const policies = await getCollection('policies', ({ data }) => {
     return import.meta.env.PROD ? !data.draft : true;
   });
@@ -116,7 +127,7 @@ export async function getStaticPaths() {
         {categoryAnchor && (
           <li><a href={`${base}policy/#${categoryAnchor}`}>{data.category}</a></li>
         )}
-        <li aria-current="page">{data.title}</li>
+        <li class="breadcrumb-current" aria-current="page">{data.title}</li>
       </ol>
     </nav>
 
@@ -129,7 +140,7 @@ export async function getStaticPaths() {
 
     <div class="policy-meta">
       {policyShortName(slug as string) && (
-        <span class="meta-short">{policyShortName(slug as string)}</span>
+        <span class:list={["meta-short", categoryToneClass(data.category as string)]}>{policyShortName(slug as string)}</span>
       )}
       {isFeaturedPolicy(slug as string) && (
         <span class="meta-featured">重点政策</span>
@@ -141,7 +152,7 @@ export async function getStaticPaths() {
         <span class="meta-label">キーワード</span>
       )}
       {Array.isArray(data.tags) && data.tags.map((tag: string) => (
-        <span class="meta-tag">#{tag}</span>
+        <a class="meta-tag" href={`${base}policy/?q=${encodeURIComponent(tag)}`} aria-label={`キーワード「${tag}」で政策を探す`}>#{tag}</a>
       ))}
     </div>
 
@@ -169,6 +180,7 @@ export async function getStaticPaths() {
       {!useOverview && !useSummarySlim && !isOtherProposal && data.affectedPeople && <a href="#affected">影響を受ける人</a>}
       {!useOverview && showDetail && data.faq && <a href="#faq">よくある質問</a>}
       {references.length > 0 && <a href="#references">根拠・出典</a>}
+      <a href="#consultation">相談窓口</a>
     </nav>
 
     {isOtherProposal && (
@@ -192,7 +204,6 @@ export async function getStaticPaths() {
         });
       }
     </script>
-    <ShareButtons title={data.title} url={shareUrl} />
 
     {useOverview && overview && (
       <>
@@ -232,12 +243,16 @@ export async function getStaticPaths() {
 
     {/* ① 問題提起 */}
     {data.problem?.paragraphs && (
-      <PolicySection title="何が起きているか" icon="📍" id={useOverview ? "problem-detail" : "problem"} subtitle="問題提起">
-        {useSummarySlim && overview ? (
-          <>
-            <p class="overview-now">{overview.now}</p>
-            {overview.contrast && <PolicyContrast {...overview.contrast} />}
-          </>
+      <PolicySection title="何が起きているか" icon="📍" id={useOverview ? "problem-detail" : "problem"}>
+        {useSummarySlim ? (
+          overview ? (
+            <>
+              <p class="overview-now">{overview.now}</p>
+              {overview.contrast && <PolicyContrast {...overview.contrast} />}
+            </>
+          ) : (
+            <p>この政策の概要は準備中です。</p>
+          )
         ) : (
           <>
             <KeyPoints paragraphs={data.problem.paragraphs} points={data.problem.keyPoints} />
@@ -254,8 +269,8 @@ export async function getStaticPaths() {
     )}
 
     {/* ① 評価 (主観 / 客観) ※概要版では表示しない */}
-    {!isOtherProposal && !useSummarySlim && (showDetail || data.evaluation?.subjective?.paragraphs) && data.evaluation && (
-      <PolicySection title="現場の声と数字から分かること" icon="📊" id="evaluation" subtitle="評価">
+    {!isOtherProposal && showDetail && data.evaluation && (
+      <PolicySection title="現場の声と数字から分かること" icon="📊" id="evaluation">
         {/* 主観的評価 */}
         {data.evaluation.subjective?.paragraphs && (
           <EvidenceBox type="subjective">
@@ -286,7 +301,7 @@ export async function getStaticPaths() {
 
     {/* ①＆③ 課題抽出 (PolicySection化 ＋ ul/liリスト化) */}
     {!isOtherProposal && data.issues && data.issues.length > 0 && (
-      <PolicySection title="どこが詰まっているか" icon="⚠️" id="issues" subtitle="課題抽出">
+      <PolicySection title="どこが詰まっているか" icon="⚠️" id="issues">
         <div class="issue-grid">
           {(useSummarySlim ? data.issues.slice(0, 3) : data.issues).map((issue) => (
             <article class="issue-card">
@@ -362,7 +377,7 @@ export async function getStaticPaths() {
       </PolicySection>
     )}
 
-    {!isOtherProposal && !useSummarySlim && data.affectedPeople && data.affectedPeople.length > 0 && (
+    {!isOtherProposal && showDetail && data.affectedPeople && data.affectedPeople.length > 0 && (
       <PolicySection title="影響を受ける人" icon="🙋" id="affected" subtitle="この政策が関係する人">
         <ul class="affected-list">
           {data.affectedPeople.map((person) => (
@@ -397,7 +412,10 @@ export async function getStaticPaths() {
     <ReferenceList sources={references} />
 
     {/* 公式相談窓口への案内（概要版でも表示） */}
-    <ConsultationWindows category={data.category as string} />
+    <ConsultationWindows category={data.category as string} id="consultation" />
+
+    {/* 共有は読み終わった位置に置く */}
+    <ShareButtons title={data.title} url={shareUrl} />
 
     <nav class="policy-footer-nav" aria-label="関連する政策と政策一覧への案内">
       {relatedActivities.length > 0 && (
@@ -422,7 +440,12 @@ export async function getStaticPaths() {
             {relatedPolicies.map((p) => (
               <li>
                 <a class="related-link" href={`${base}policy/${p.id}/`}>
-                  <span>{p.title}</span>
+                  <span class="related-text">
+                    {policyShortName(p.id) && (
+                      <span class:list={["related-short", categoryToneClass(data.category as string)]}>{policyShortName(p.id)}</span>
+                    )}
+                    <span>{p.title}</span>
+                  </span>
                   <span class="related-arrow" aria-hidden="true">›</span>
                 </a>
               </li>
@@ -497,6 +520,9 @@ export async function getStaticPaths() {
   margin: 0 0 2rem;
 }
 .policy-toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 0.45rem 0.95rem;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-full);
@@ -686,8 +712,18 @@ export async function getStaticPaths() {
 }
 
 .breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--color-party-primary);
   text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  /* スマホでは題名の重複を避け、パンくず末尾の政策題名を省略する */
+  .breadcrumb-current {
+    display: none;
+  }
 }
 
 .breadcrumb a:hover {
@@ -699,9 +735,9 @@ export async function getStaticPaths() {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.4rem;
-  margin: -0.5rem auto 1.5rem;
+  margin: -0.5rem 0 1.5rem;
   max-width: 720px;
 }
 
@@ -726,6 +762,18 @@ export async function getStaticPaths() {
   font-weight: 700;
 }
 
+.meta-short.short-label--medical { background: #e6f4f1; color: #0b5c53; }
+.meta-short.short-label--childcare { background: #fdf2f8; color: #9d174d; }
+.meta-short.short-label--living { background: var(--color-party-primary-subtle); color: var(--color-party-primary); }
+.meta-short.short-label--disaster { background: #fef2f2; color: #991b1b; }
+
+.meta-category,
+.meta-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .meta-featured {
   font-size: var(--text-xs);
   padding: 0.25rem 0.7rem;
@@ -747,6 +795,7 @@ export async function getStaticPaths() {
 }
 
 .meta-tag {
+  text-decoration: none;
   font-size: var(--text-xs);
   padding: 0.25rem 0.6rem;
   background: var(--color-party-primary-subtle);
@@ -798,6 +847,26 @@ export async function getStaticPaths() {
   box-shadow: var(--shadow-md);
   text-decoration: none;
 }
+
+.related-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+}
+
+.related-short {
+  font-size: var(--text-xs);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  background: var(--color-party-primary-subtle);
+  color: var(--color-party-primary);
+}
+.related-short.short-label--medical { background: #e6f4f1; color: #0b5c53; }
+.related-short.short-label--childcare { background: #fdf2f8; color: #9d174d; }
+.related-short.short-label--living { background: var(--color-party-primary-subtle); color: var(--color-party-primary); }
+.related-short.short-label--disaster { background: #fef2f2; color: #991b1b; }
 
 .related-arrow {
   color: var(--color-text-subtle);

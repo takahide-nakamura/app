@@ -6,6 +6,8 @@ date: "2026-12-12"
 periodStart: "2026-12-06"
 periodEnd: "2026-12-12"
 thumbnail: "images/activity/2026-12-06-2026-12-12.webp"
+thumbnailWidth: 1080
+thumbnailHeight: 3077
 relatedPolicies: []
 ---
 

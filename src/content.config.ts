@@ -21,7 +21,7 @@ const dateSchema = z
  */
 const paragraphsSchema = z.strictObject({
   keyPoints: z.array(z.string().min(1)).optional(),
-  paragraphs: z.array(z.string().min(1)),
+  paragraphs: z.array(z.string().min(1)).min(1),
 });
 
 /**
@@ -38,17 +38,15 @@ const evaluationSchema = z.strictObject({
     .strictObject({
       heading: z.string(),
       keyPoints: z.array(z.string().min(1)).optional(),
-      paragraphs: z.array(z.string().min(1)),
-    })
-    .optional(),
+      paragraphs: z.array(z.string().min(1)).min(1),
+    }),
 
   objective: z
     .strictObject({
       heading: z.string(),
       keyPoints: z.array(z.string().min(1)).optional(),
-      paragraphs: z.array(z.string().min(1)),
-    })
-    .optional(),
+      paragraphs: z.array(z.string().min(1)).min(1),
+    }),
 });
 
 /**
@@ -64,7 +62,7 @@ const issueSchema = z.strictObject({
  */
 const proposalSchema = z.strictObject({
   heading: z.string().min(1),
-  items: z.array(z.string().min(1)),
+  items: z.array(z.string().min(1)).min(1),
 });
 
 /**
@@ -72,7 +70,7 @@ const proposalSchema = z.strictObject({
  */
 const limitationsSchema = z.strictObject({
   keyPoints: z.array(z.string().min(1)).optional(),
-  paragraphs: z.array(z.string().min(1)),
+  paragraphs: z.array(z.string().min(1)).min(1),
 });
 
 
@@ -121,7 +119,7 @@ const policies = defineCollection({
     /**
      * 検索・分類用タグ
      */
-    tags: z.array(z.string().min(1)).default([]),
+    tags: z.array(z.string().min(1)).min(1),
 
     /**
      * 下書きフラグ
@@ -166,11 +164,12 @@ const policies = defineCollection({
       .default(2),
 
     /**
-     * 最終更新日
+     * 最終更新日（必須）
      *
-     * YYYY-MM-DD の形式に統一する。
+     * YYYY-MM-DD の形式に統一する。内容を実質的に変えたら必ず直す。
+     * 書き忘れをビルド日でごまかさないため、任意にはしない。
      */
-    updated: dateSchema.optional(),
+    updated: dateSchema,
 
     /**
      * 関連する活動
@@ -201,32 +200,32 @@ const policies = defineCollection({
     /**
      * 問題
      */
-    problem: paragraphsSchema.optional(),
+    problem: paragraphsSchema,
 
     /**
      * 評価
      */
-    evaluation: evaluationSchema.optional(),
+    evaluation: evaluationSchema,
 
     /**
      * 課題
      */
-    issues: z.array(issueSchema).optional(),
+    issues: z.array(issueSchema).min(1),
 
     /**
      * 政策提案
      */
-    proposals: z.array(proposalSchema).optional(),
+    proposals: z.array(proposalSchema).min(1),
 
     /**
      * 制約・限界
      */
-    limitations: limitationsSchema.optional(),
+    limitations: limitationsSchema,
 
     /**
      * 結論の一文（見出しだけ拾って読む人向け）
      */
-    conclusion: z.string().min(1).optional(),
+    conclusion: z.string().min(1),
 
     /**
      * 影響を受ける人
@@ -238,7 +237,7 @@ const policies = defineCollection({
           description: z.string().min(1),
         })
       )
-      .optional(),
+      .min(1),
 
     /**
      * よくある質問
@@ -250,7 +249,7 @@ const policies = defineCollection({
           answer: z.string().min(1),
         })
       )
-      .optional(),
+      .min(1),
   }),
 });
 
@@ -271,6 +270,8 @@ const activities = defineCollection({
     draft: z.boolean().optional().default(false),
     relatedPolicies: z.array(reference("policies")).default([]),
     thumbnail: z.string().optional(),
+    thumbnailWidth: z.number().int().positive().optional(),
+    thumbnailHeight: z.number().int().positive().optional(),
     photos: z.array(z.string()).default([]),
     periodStart: dateSchema.optional(),
     periodEnd: dateSchema.optional(),

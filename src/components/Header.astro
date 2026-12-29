@@ -71,6 +71,8 @@ function ariaCurrent(href: string): "page" | "true" | undefined {
             src={`${base}${politicalAffiliation.logoSrc.replace(/^\//, '')}`}
             alt={politicalAffiliation.logoAlt}
             class="party-logo"
+            width="842"
+            height="595"
           />
        </a>
      )}
@@ -179,7 +181,8 @@ function ariaCurrent(href: string): "page" | "true" | undefined {
 /* 政党ロゴ：右側に潰れず・落ちずに固定配置 */
 .font-size-toggle {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
+  min-height: 44px;
   gap: 0.15rem;
   padding: 0.5rem 0.8rem;
   border: 1px solid var(--color-border-strong);
@@ -241,6 +244,7 @@ function ariaCurrent(href: string): "page" | "true" | undefined {
   letter-spacing: 0.02em;
   display: inline-block;
   padding: 0.65rem 0.35rem;
+  min-height: 44px;
   transition: color 0.2s;
   white-space: nowrap;
 }
@@ -269,14 +273,32 @@ function ariaCurrent(href: string): "page" | "true" | undefined {
 /* モバイル・レスポンシブ調整 */
 @media (max-width: 1023px) {
   .header-inner {
-    flex-wrap: wrap;
-    justify-content: center;
+    /* ブランド行の右端に文字大ボタンを置き、ナビは次の行で折り返して全部見せる */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand toggle"
+      "nav nav";
+    align-items: center;
     gap: 0.35rem 0.75rem;
     padding-top: 0.6rem;
     padding-bottom: 0.6rem;
   }
 
+  .header-right-group {
+    display: contents;
+  }
+
+  .global-nav {
+    grid-area: nav;
+  }
+
+  .font-size-toggle {
+    grid-area: toggle;
+  }
+
   .brand-group {
+    grid-area: brand;
     /* スマホでは氏名・肩書とサイト名を1行に並べ、ヘッダーを圧縮する */
     flex-direction: row;
     flex-wrap: wrap;
@@ -313,18 +335,12 @@ function ariaCurrent(href: string): "page" | "true" | undefined {
   }
 
   .global-nav a {
-    /* タップ領域は高さ44px程度を確保する */
+    /* タップ領域は高さ44pxを確保する */
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     padding: 0.65rem 0.55rem;
     font-size: 0.95rem;
-  }
-
-  .header-right-group {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.35rem 0.5rem;
   }
 
   .font-size-toggle {

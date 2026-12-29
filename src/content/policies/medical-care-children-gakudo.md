@@ -5,7 +5,7 @@ title: "医療的ケア児が学童保育を使えるように、放課後の看
 description: "高槻市の学童保育は、医療的ケア児について「基本的には利用は難しい」とされ、看護師も配置されていません。授業時間内に学校で受けられている支援が放課後に切れないよう、学童保育への看護師等の配置と、受入れの条件の明示を求めます。"
 category: "👨‍👩‍👧 子育て"
 tags: ["医療的ケア児", "学童保育", "子育て", "情報発信"]
-updated: "2026-12-22"
+updated: "2026-12-28"
 relatedActivities: []
 references:
   - takatsuki-medical-care-children-support-map
