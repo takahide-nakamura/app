@@ -13,17 +13,27 @@ const encodedUrl = encodeURIComponent(url);
   <a class="share-btn share-line" href={`https://social-plugins.line.me/lineit/share?url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" data-ga-event="click_share" data-ga-location="share_buttons" data-ga-destination="line" data-ga-destination-type="share">LINEで送る</a>
   <a class="share-btn share-x" href={`https://twitter.com/intent/tweet?text=${text}&url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" data-ga-event="click_share" data-ga-location="share_buttons" data-ga-destination="x" data-ga-destination-type="share">Xで共有</a>
   <button type="button" class="share-btn share-copy" data-copy-url={url} data-ga-event="click_share" data-ga-location="share_buttons" data-ga-destination="copy_link" data-ga-destination-type="share">リンクをコピー</button>
+  <span class="share-status" role="status" aria-live="polite"></span>
 </div>
 
 <script>
   document.querySelectorAll<HTMLButtonElement>('.share-copy').forEach((btn) => {
     btn.addEventListener('click', async () => {
+      const status = btn.parentElement?.querySelector('.share-status');
+      const original = btn.textContent;
       try {
         await navigator.clipboard.writeText(btn.dataset.copyUrl ?? '');
-        const original = btn.textContent;
         btn.textContent = 'コピーしました';
-        setTimeout(() => { btn.textContent = original; }, 2000);
-      } catch (e) {}
+        if (status) status.textContent = 'リンクをコピーしました';
+      } catch (e) {
+        // 失敗を無言にしない（読み上げにも伝わるよう status に出す）
+        btn.textContent = 'コピーできませんでした';
+        if (status) status.textContent = 'コピーできませんでした。アドレスバーのURLをコピーしてください';
+      }
+      setTimeout(() => {
+        btn.textContent = original;
+        if (status) status.textContent = '';
+      }, 3000);
     });
   });
 </script>
@@ -42,7 +52,9 @@ const encodedUrl = encodeURIComponent(url);
   color: var(--color-text-muted);
 }
 .share-btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 0.55rem 1rem;
   border-radius: var(--radius-full);
   border: 1px solid var(--color-border-strong);
@@ -57,4 +69,9 @@ const encodedUrl = encodeURIComponent(url);
 /* 白文字はLINEグリーン上で2.26:1のため濃色文字（約7:1） */
 .share-line { background: #06c755; border-color: #06c755; color: var(--color-text); }
 .share-x { background: #000; border-color: #000; color: #fff; }
+.share-status {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
 </style>

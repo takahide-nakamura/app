@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
-    "lint:sources": "node scripts/lint-sources.mjs"
+    "lint:sources": "node scripts/lint-sources.mjs",
+    "activity:add": "node scripts/add-activity.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

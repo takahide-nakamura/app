@@ -32,7 +32,16 @@ const publishedActivities = allActivities
       periodEnd: activity.data.periodEnd,
       month,
       monthLabel: `${y}年${Number(m)}月`,
-      thumbnail: resolveImage(activity.data.thumbnail),
+      // 一覧は軽いpreview画像（横540px）を使う。命名規則: 元画像名 + _preview.webp
+      thumbnail: resolveImage(
+        activity.data.thumbnail?.replace(/\.[^.]+$/, "_preview.webp")
+      ),
+      thumbnailWidth: activity.data.thumbnailWidth
+        ? Math.round(activity.data.thumbnailWidth / 2)
+        : undefined,
+      thumbnailHeight: activity.data.thumbnailHeight
+        ? Math.round(activity.data.thumbnailHeight / 2)
+        : undefined,
       href: `${base}activity/${activity.id}/`,
     };
   });
@@ -81,7 +90,8 @@ if (months.length > 0) {
       )}
     </section>
 
-    {monthRange.length > 0 && (
+    {/* 記録が少ないうちは月フィルターを出さない（6件以上で表示） */}
+    {monthRange.length > 0 && totalCount >= 6 && (
       <nav class="month-index" aria-label="月ごとの活動記録">
         <h2 class="month-index-title">月ごとの記録</h2>
         <div class="month-chips">
@@ -116,12 +126,12 @@ if (months.length > 0) {
                   .map((item) => (
                     <article class="activity-card" data-month={item.month}>
                       {item.thumbnail ? (
-                        <img class="card-thumbnail" src={item.thumbnail} alt={item.title} loading="lazy" decoding="async" />
+                        <img class="card-thumbnail" src={item.thumbnail} alt={item.title} width={item.thumbnailWidth} height={item.thumbnailHeight} loading="lazy" decoding="async" />
                       ) : (
                         <div class="card-placeholder" aria-hidden="true">活動記録</div>
                       )}
                       <div class="card-content">
-                        <h3 class="card-title">{item.title}</h3>
+                        <h3 class="card-title"><a class="card-title-link" href={item.href}>{item.title}</a></h3>
                         <time class="card-date" datetime={item.date}>
                           {item.periodStart && item.periodEnd
                             ? `${item.periodStart} 〜 ${item.periodEnd}`
@@ -130,9 +140,9 @@ if (months.length > 0) {
                         <p class="card-summary">{item.summary}</p>
                       </div>
                       <div class="card-footer">
-                        <a href={item.href} class="btn-more">
+                        <span class="btn-more" aria-hidden="true">
                           詳しく見る <span class="arrow">→</span>
-                        </a>
+                        </span>
                       </div>
                     </article>
                   ))}
@@ -189,9 +199,9 @@ if (months.length > 0) {
 .month-heading { font-size: var(--text-2xl); color: var(--color-party-primary); border-bottom: 2px solid var(--color-border); padding-bottom: 0.6rem; margin: 0 0 1.25rem; position: relative; }
 .month-heading::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 3.5rem; height: 3px; background: var(--color-party-accent); border-radius: var(--radius-full); }
 .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.5rem; }
-.activity-card { display: flex; flex-direction: column; justify-content: space-between; background: var(--color-background); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 1.75rem; box-shadow: var(--shadow-sm); transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+.activity-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; background: var(--color-background); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 1.75rem; box-shadow: var(--shadow-sm); transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
 .card-thumbnail, .card-placeholder { width: calc(100% + 3.5rem); margin: -1.75rem -1.75rem 1.5rem; border-radius: var(--radius) var(--radius) 0 0; }
-.card-thumbnail { height: 280px; object-fit: cover; object-position: top; background: var(--color-background-subtle); }
+.card-thumbnail { height: 280px; object-fit: contain; object-position: top; background: var(--color-background-subtle); }
 .card-placeholder { height: 180px; }
 .card-placeholder { display: grid; place-items: center; color: var(--color-text-subtle); background: var(--color-background-subtle); border-bottom: 1px solid var(--color-border); }
 .activity-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--color-party-primary); }
@@ -206,4 +216,8 @@ if (months.length > 0) {
 .no-data { text-align: center; color: var(--color-text-subtle); grid-column: 1 / -1; padding: 4rem 0; }
 .pc-br { display: none; }
 @media (min-width: 768px) { .pc-br { display: inline; } }
+.card-title-link { color: inherit; text-decoration: none; }
+.card-title-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.activity-card:hover .btn-more { text-decoration: underline; }
 </style>
+

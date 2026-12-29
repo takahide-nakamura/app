@@ -6,7 +6,7 @@ description: "高槻市の熱中症による救急搬送は令和6年に約300�
 heroTitle: "エアコンのない家で、夏を越させない"
 category: "🏥 医療・介護"
 tags: ["熱中症", "高齢者", "情報発信"]
-updated: "2026-12-22"
+updated: "2026-12-24"
 relatedActivities: []
 references:
   - takatsuki-heatstroke-transport-2024

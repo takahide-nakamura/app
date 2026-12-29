@@ -14,7 +14,7 @@ const description = "中村たかひでの公式サイト、各SNS（YouTube・X
     <header class="links-header">
       <div class="profile-mark">
         <img
-          src={`${base}images/profile/nakamura-takahide.jpg`}
+          src={`${base}images/profile/nakamura-takahide-192.webp`}
           alt="中村たかひでのプロフィール写真"
           width="96"
           height="96"
@@ -207,7 +207,7 @@ const description = "中村たかひでの公式サイト、各SNS（YouTube・X
 
   .link-card:hover {
     transform: translateY(-2px);
-    border-color: var(--color-personal-brand);
+    border-color: color-mix(in srgb, var(--color-personal-brand) 62%, black);
     box-shadow: var(--shadow-md);
   }
 
@@ -217,7 +217,7 @@ const description = "中村たかひでの公式サイト、各SNS（YouTube・X
 
 /* 最上位プライマリーカード（プロフィール） */
   .link-card-primary {
-    border-color: var(--color-personal-brand);
+    border-color: color-mix(in srgb, var(--color-personal-brand) 62%, black);
     border-width: 2px;
     background: linear-gradient(
       135deg,
@@ -229,7 +229,7 @@ const description = "中村たかひでの公式サイト、各SNS（YouTube・X
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-personal-brand);
+    color: color-mix(in srgb, var(--color-personal-brand) 62%, black);
   }
 
   .link-label {
@@ -249,7 +249,7 @@ const description = "中村たかひでの公式サイト、各SNS（YouTube・X
   }
 
   .link-card:hover .link-arrow {
-    color: var(--color-personal-brand);
+    color: color-mix(in srgb, var(--color-personal-brand) 62%, black);
     transform: translateX(3px);
   }
 

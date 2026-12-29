@@ -6,7 +6,7 @@ description: "高槻市は国のスギ人工林伐採重点区域の対象市で
 heroTitle: "花粉の少ない森を、次の世代へ"
 category: "🏙️ 暮らし"
 tags: ["花粉症", "林業", "森林", "情報発信"]
-updated: "2026-12-22"
+updated: "2026-12-24"
 relatedActivities: []
 references:
   - forestry-agency-pollen-measures

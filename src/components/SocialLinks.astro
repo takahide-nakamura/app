@@ -127,7 +127,7 @@ const entries = [
 
   .social-links:not(.social-links--compact) a:hover {
     transform: translateY(-2px);
-    border-color: var(--color-personal-brand);
+    border-color: color-mix(in srgb, var(--color-personal-brand) 62%, black);
     box-shadow: var(--shadow-md);
   }
 
@@ -142,7 +142,7 @@ const entries = [
   }
 
   .social-links:not(.social-links--compact) a:hover::after {
-    color: var(--color-personal-brand);
+    color: color-mix(in srgb, var(--color-personal-brand) 62%, black);
     transform: translateX(3px);
   }
 

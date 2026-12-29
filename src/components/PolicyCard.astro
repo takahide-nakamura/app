@@ -14,6 +14,7 @@ interface Props {
   shortLabel?:string;
   category?:string;
   variant?:"card" | "list";
+  headingLevel?: 3 | 4;
 }
 
 const {
@@ -26,11 +27,14 @@ const {
   featured,
   shortLabel,
   category,
-  variant = "card"
+  variant = "card",
+  headingLevel = 3
 } = Astro.props;
+const HeadingTag = headingLevel === 4 ? "h4" : "h3";
 
 // tagsが配列であることを保証
-const safeTags = Array.isArray(tags) ? tags : [];
+// 表示タグは最大3個（検索対象は一覧側の data-search で別に保持する）
+const safeTags = Array.isArray(tags) ? tags.slice(0, 3) : [];
 
 // リンク先URLはここで組み立てる（属性内に複雑な式を書かない）
 const url = `${base}${href.replace(/^\//, "")}`;
@@ -45,13 +49,13 @@ const policySlug = href.replace(/^\/?policy\//, "").replace(/\/$/, "");
       {badge && <span class="draft-badge">{badge}</span>}
     </p>
   )}
-  <h3>{
+  <HeadingTag class="card-heading">{
     available ? (
       <a class="card-title-link" href={url} data-policy-slug={policySlug} data-policy-category={category ?? ""}>{title}</a>
     ) : (
       title
     )
-  }</h3>
+  }</HeadingTag>
 
   <p class="summary">
     {summary}
@@ -70,9 +74,9 @@ const policySlug = href.replace(/^\/?policy\//, "").replace(/\/$/, "");
   <p class="more">
     {
       available ? (
-        <a href={url} class="btn btn-party" data-policy-slug={policySlug} data-policy-category={category ?? ""} aria-label={`「${title}」を詳しく見る`}>
+        <span class="btn btn-party" aria-hidden="true">
           詳しく見る
-        </a>
+        </span>
       ) : (
         <span class="btn btn-disabled">
           準備中
@@ -160,7 +164,7 @@ const policySlug = href.replace(/^\/?policy\//, "").replace(/\/$/, "");
   font-weight: 700;
 }
 
-.policy-card h3 {
+.policy-card .card-heading {
   margin-top: 0;
   margin-bottom: 0.75rem;
   color: var(--color-party-primary);
@@ -233,11 +237,11 @@ const policySlug = href.replace(/^\/?policy\//, "").replace(/\/$/, "");
   }
 
   .policy-card--list .draft-badge,
-  .policy-card--list h3 {
+  .policy-card--list .card-heading {
     grid-column: 1 / -1;
   }
 
-  .policy-card--list h3 {
+  .policy-card--list .card-heading {
     margin-bottom: 0.5rem;
     line-height: 1.45;
     overflow-wrap: anywhere;
@@ -265,7 +269,7 @@ const policySlug = href.replace(/^\/?policy\//, "").replace(/\/$/, "");
   }
 }
 
-/* スマホではリスト型：要約は2行まで、「詳しく見る」ボタンは省き（カード全体がリンク）、右端に「›」を表示 */
+/* スマホではリスト型：要約は3行まで、タグは非表示、「詳しく見る」ボタンは省き（カード全体がリンク）、右端に「›」を表示 */
 @media (max-width: 767px) {
   .policy-card {
     padding: 1rem 2rem 1rem 1.1rem;
@@ -282,7 +286,7 @@ const policySlug = href.replace(/^\/?policy\//, "").replace(/\/$/, "");
     line-height: 1;
   }
 
-  .policy-card h3 {
+  .policy-card .card-heading {
     word-break: normal;
     overflow-wrap: anywhere;
     font-size: var(--text-lg);
@@ -291,17 +295,17 @@ const policySlug = href.replace(/^\/?policy\//, "").replace(/\/$/, "");
 
   .summary {
     display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
     font-size: var(--text-sm);
     margin-bottom: 0.6rem;
   }
 
+  /* スマホでは押せないタグを出さず、要約に場所を回す */
   .tags {
-    margin-bottom: 0;
-    gap: 0.3rem;
+    display: none;
   }
 
   .more {
@@ -317,7 +321,7 @@ const policySlug = href.replace(/^\/?policy\//, "").replace(/\/$/, "");
   border-radius: var(--radius);
 }
 
-/* 「詳しく見る」ボタンは重なりの上に置き、単独でも押せる状態を保つ */
+/* 「詳しく見る」は見た目だけの案内（リンクは題名の1本に統一し、カード全体に広がる） */
 .more {
   position: relative;
   z-index: 1;

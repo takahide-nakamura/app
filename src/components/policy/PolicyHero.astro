@@ -3,8 +3,8 @@ import { getBaseUrl } from "../../lib/siteUrl";
 import InlineText from "../InlineText.astro";
 interface Props {
   title: string;
-  conclusion?: string;
-  updated?: string;
+  conclusion: string;
+  updated: string;
   category?: string;
 }
 
@@ -12,20 +12,17 @@ const { title, conclusion, updated, category } = Astro.props;
 
 const base = getBaseUrl();
 
-// 横1120pxのWebP（最大表示560pxの2倍）。width/heightはレイアウトシフト防止用
+// 横840pxのWebP（最大表示560pxの1.5倍）。width/heightはレイアウトシフト防止用
 const categoryImages: Record<string, { src: string; alt: string; width: number; height: number }> = {
-  "🏥 医療・介護": { src: "images/policy-categories/medical-care.webp", alt: "医療・介護の政策イメージイラスト", width: 1120, height: 583 },
-  "👨‍👩‍👧 子育て": { src: "images/policy-categories/childcare.webp", alt: "子育ての政策イメージイラスト", width: 1120, height: 492 },
-  "🏙️ 暮らし": { src: "images/policy-categories/living.webp", alt: "暮らしの政策イメージイラスト", width: 1120, height: 492 },
-  "🛡️ 防災": { src: "images/policy-categories/disaster-prevention.webp", alt: "防災の政策イメージイラスト", width: 1120, height: 492 },
+  "🏥 医療・介護": { src: "images/policy-categories/medical-care.webp", alt: "医療・介護の政策イメージイラスト", width: 840, height: 437 },
+  "👨‍👩‍👧 子育て": { src: "images/policy-categories/childcare.webp", alt: "子育ての政策イメージイラスト", width: 840, height: 369 },
+  "🏙️ 暮らし": { src: "images/policy-categories/living.webp", alt: "暮らしの政策イメージイラスト", width: 840, height: 369 },
+  "🛡️ 防災": { src: "images/policy-categories/disaster-prevention.webp", alt: "防災の政策イメージイラスト", width: 840, height: 369 },
 };
 const categoryImage = category ? categoryImages[category] : undefined;
 
-// ビルド（公開）時の日付を固定値として取得（閲覧時に変動しない）
-const BUILD_DATE = new Date().toISOString().split("T")[0];
-
-// updated が直接指定されていればそれを使い、無ければビルド時の固定日付を使用
-const displayDate = updated || BUILD_DATE;
+// 更新日は政策データの updated（必須）をそのまま表示する。ビルド日では代用しない
+const displayDate = updated;
 ---
 
 <section class="policy-hero">
@@ -42,13 +39,9 @@ const displayDate = updated || BUILD_DATE;
   )}
 
 
-  {
-    displayDate && (
-      <p class="updated">
-        更新日：<time datetime={displayDate}>{displayDate}</time>
-      </p>
-    )
-  }
+  <p class="updated">
+    更新日：<time datetime={displayDate}>{displayDate}</time>
+  </p>
 </section>
 
 <style>

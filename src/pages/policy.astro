@@ -10,6 +10,10 @@ import { featuredPolicyIds, isFeaturedPolicy } from "../data/featuredPolicies";
 import { isPledgePolicy, pledgePolicyIds, integratedInto } from "../data/pledgePolicies";
 import { policySearchKeywords } from "../data/policySearchKeywords";
 import { getCollection } from "astro:content";
+import { assertPledgePolicyData } from "../data/pledgeValidation";
+
+// 公約17本の概要・短い名前・検索キーワードが欠けていたらビルドを止める
+assertPledgePolicyData();
 
 // Content Collections から全政策コンテンツを取得
 const allPolicies = await getCollection("policies", ({ data }) => {
@@ -324,6 +328,7 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
                           badge={!import.meta.env.PROD && policy.isDraft ? "下書き" : undefined}
                           featured={isFeaturedPolicy(policy.id)}
                           variant="list"
+                          headingLevel={4}
                         />
                       </div>
                     ))}
@@ -510,8 +515,13 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
     syncChips();
   });
 
+  // 政策詳細のキーワード等から ?q= で来た場合は、その語で絞り込んだ状態にする
+  const initialQuery = new URLSearchParams(window.location.search).get('q');
+  if (initialQuery) searchInput.value = initialQuery;
+
   // 初期化
   filterPolicies();
+  syncChips();
 </script>
 
 <style>
@@ -620,6 +630,7 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
 }
 
 #policy-search-input {
+  min-height: 44px;
   flex: 1;
   min-width: 0;
   padding: 0.65rem 1rem;
@@ -637,6 +648,7 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
 }
 
 #policy-search-clear {
+  min-height: 44px;
   padding: 0.65rem 1.25rem;
   border: 1px solid transparent;
   border-radius: var(--radius-full);
@@ -665,7 +677,7 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
 }
 
 .keyword-chip {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0.4rem 0.9rem;
   border: 1px solid var(--color-party-primary-border);
   border-radius: var(--radius-full);
@@ -730,23 +742,17 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
   font-size: var(--text-sm);
 }
 
-/* 分野チップ（ sticky で常に表示し、タップで分野へジャンプ） */
+/* 分野チップ（ sticky で常に表示し、タップで分野へジャンプ。横スクロールに隠さず折り返す） */
 .category-nav {
   position: sticky;
   top: 0;
   z-index: 50;
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
-  overflow-x: auto;
   padding: 0.6rem 0.1rem;
   margin-bottom: 1.5rem;
   background: var(--color-background);
-  scrollbar-width: none;
-}
-
-.category-nav::-webkit-scrollbar {
-  display: none;
-}
 
 .category-chip {
   flex: 0 0 auto;
