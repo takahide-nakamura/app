@@ -19,6 +19,7 @@ import ConsultationWindows from "../../components/ConsultationWindows.astro";
 import { getBaseUrl, getCanonicalUrl } from "../../lib/siteUrl";
 import { isFeaturedPolicy } from "../../data/featuredPolicies";
 import { policyShortName } from "../../data/policyShortNames";
+import { policyOgpImages } from "../../data/policyOgp";
 import { isPledgePolicy, integratedInto } from "../../data/pledgePolicies";
 import { policyOverviews } from "../../data/policyOverviews";
 import { assertPledgePolicyData } from "../../data/pledgeValidation";
@@ -109,6 +110,14 @@ export async function getStaticPaths() {
 <Layout
   title={`${data.title || '政策詳細'}｜高槻市の政策・中村たかひで`}
   description={data.description || ''}
+  image={policyOgpImages[slug as string]}
+  imageWidth={policyOgpImages[slug as string] ? 1200 : undefined}
+  imageHeight={policyOgpImages[slug as string] ? 630 : undefined}
+  imageAlt={
+    policyOgpImages[slug as string]
+      ? `「${data.title}」の紹介画像`
+      : undefined
+  }
   ogType="article"
   policyCategory={data.category}
 >
