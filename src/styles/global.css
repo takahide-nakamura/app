@@ -564,3 +564,121 @@ article:focus-within {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* ==========================================================================
+   印刷用スタイル（政策ページを紙で渡す・対面説明用）
+   画面表示には影響しない。折りたたみは Layout の beforeprint で全て開く。
+   ========================================================================== */
+@media print {
+  @page {
+    margin: 15mm;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 10.5pt;
+    line-height: 1.7;
+  }
+
+  /* ナビゲーション・操作系は紙に出さない */
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .back-to-top,
+  .share-buttons,
+  .policy-toc,
+  .breadcrumb,
+  .contact-cta,
+  .policy-footer-nav,
+  .dev-badge,
+  .social-links,
+  .font-size-toggle,
+  button,
+  input,
+  select,
+  textarea {
+    display: none !important;
+  }
+
+  /* 影とアニメーションを落とし、色は薄い背景だけ残す */
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    transition: none !important;
+    animation: none !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  main,
+  .page-content,
+  .container {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+
+  /* 出典と相談窓口はリンク先URLを併記して紙でも辿れるようにする */
+  .reference-list a[href^="http"]::after,
+  #consultation a[href^="http"]::after {
+    content: "（" attr(href) "）";
+    font-size: 8.5pt;
+    word-break: break-all;
+  }
+
+  /* 見出しだけがページ末尾に残らないようにする */
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+
+  /* 表・カード・FAQは途中で割らない */
+  table,
+  .policy-card,
+  .card,
+  .faq-item,
+  .evidence-box,
+  figure,
+  img {
+    break-inside: avoid;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr {
+    break-inside: avoid;
+  }
+
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* 折りたたみの見出しは紙では小見出しとして残す */
+  details > summary {
+    list-style: none;
+    font-weight: bold;
+    break-after: avoid;
+  }
+
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .reference-toggle,
+  .fold-note {
+    display: none !important;
+  }
+}
