@@ -148,6 +148,24 @@ const gaPolicyCategory = policyCategory ?? 'その他';
           destination_type: link.dataset.gaDestinationType ?? "",
         });
       });
+
+      // 印刷時は折りたたみ（根拠・出典、詳しく知りたい人へ等）を全て開き、
+      // 印刷後は元の開閉状態に戻す
+      let printDetailsState: { el: HTMLDetailsElement; open: boolean }[] = [];
+      window.addEventListener("beforeprint", () => {
+        printDetailsState = Array.from(
+          document.querySelectorAll<HTMLDetailsElement>("details")
+        ).map((el) => ({ el, open: el.open }));
+        printDetailsState.forEach(({ el }) => {
+          el.open = true;
+        });
+      });
+      window.addEventListener("afterprint", () => {
+        printDetailsState.forEach(({ el, open }) => {
+          el.open = open;
+        });
+        printDetailsState = [];
+      });
     </script>
   </body>
 </html>
