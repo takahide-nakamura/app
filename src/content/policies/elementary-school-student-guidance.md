@@ -6,6 +6,7 @@ description: "高槻市の小学校では単学級の増加で人間関係を組
 heroTitle: "学級が止まっても、学びを止めない高槻へ"
 category: "👨‍👩‍👧 子育て"
 tags: ["学校教育", "生徒指導", "いじめ", "子育て", "情報発信"]
+published: "2026-12-01"
 updated: "2026-12-28"
 relatedActivities: []
 references:

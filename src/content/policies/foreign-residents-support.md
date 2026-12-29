@@ -6,6 +6,7 @@ description: "高槻市の外国人住民は5,262人（2026年1月）と増え�
 heroTitle: "言葉が違っても、支援が届くまちへ"
 category: "🏙️ 暮らし"
 tags: ["多文化共生", "外国人住民", "情報発信"]
+published: "2026-12-03"
 updated: "2026-12-24"
 relatedActivities: []
 references:

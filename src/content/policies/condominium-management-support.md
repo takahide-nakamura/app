@@ -6,6 +6,7 @@ description: "高槻市には分譲マンションが362棟・21,781戸あり、
 heroTitle: "マンションの管理を、行き詰まる前に"
 category: "🏙️ 暮らし"
 tags: ["マンション", "住まい", "情報発信"]
+published: "2026-12-03"
 updated: "2026-12-22"
 relatedActivities: []
 references:
