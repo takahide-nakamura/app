@@ -352,6 +352,7 @@ const categoryCounts = new Map(
 
   .hero p {
     line-height: 1.8;
+    text-wrap: balance;
   }
 
   .opinions-section {
@@ -367,6 +368,7 @@ const categoryCounts = new Map(
 
   .opinions-list {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
   }
 
@@ -406,6 +408,7 @@ const categoryCounts = new Map(
 }
 
   .opinion-card {
+    min-width: 0;
     padding: 1.5rem;
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
@@ -422,6 +425,8 @@ const categoryCounts = new Map(
   }
 
   .opinion-heading {
+    word-break: normal;
+    overflow-wrap: anywhere;
     margin: 0 0 1rem;
     font-size: var(--text-lg);
     line-height: 1.6;
@@ -575,6 +580,8 @@ const categoryCounts = new Map(
     margin: 0;
     line-height: 1.8;
     white-space: pre-wrap;
+    /* 長いURL等があってもカード幅を超えない */
+    overflow-wrap: anywhere;
   }
 
   .empty-state {

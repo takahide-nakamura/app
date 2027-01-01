@@ -270,8 +270,8 @@ const initialAge = getAge(profile.birthDate);
       <h2 id="profile-next-heading">次に読む・声を届ける</h2>
       <p>政策の内容は、根拠とあわせて政策ページにまとめています。暮らしの困りごとやご意見もお寄せください。</p>
       <div class="profile-next-actions">
-        <a class="btn-primary" href={`${baseUrl}policy/`}>政策を見る</a>
-        <a class="btn-secondary" href={`${baseUrl}opinions/rules/`}>暮らしの声を送る</a>
+        <a class="btn btn-primary" href={`${baseUrl}policy/`}>政策を見る</a>
+        <a class="btn btn-secondary" href={`${baseUrl}opinions/rules/`}>暮らしの声を送る</a>
       </div>
     </section>
 
@@ -317,7 +317,7 @@ const initialAge = getAge(profile.birthDate);
 .basic-profile { padding: 2rem 0 clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--color-border); }
 .basic-profile h2, .profile-section h2 { color: var(--color-primary); }
 .profile-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--color-border); }
-.profile-list div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid var(--color-border); }
+.profile-list div { min-width: 0; display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid var(--color-border); }
 .profile-list dt { color: var(--color-text-muted); font-weight: 700; } .profile-list dd { margin: 0; }
 
 /* ========================= Personal Interests ========================== */
@@ -364,7 +364,7 @@ const initialAge = getAge(profile.birthDate);
 /* ========================= Political Approach ========================== */
 .approach-lead { max-width: var(--content-width); margin: 0 0 1.5rem; color: var(--color-primary); font-size: 1.2rem; font-weight: 700; line-height: 1.7; }
 .process-list { display: grid; grid-template-columns: repeat(4, 1fr); margin: 2.5rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--color-primary); border-bottom: 1px solid var(--color-primary); }
-.process-list li { min-height: 6.5rem; margin: 0; padding: 1rem; border-right: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+.process-list li { min-width: 0; min-height: 6.5rem; margin: 0; padding: 1rem; border-right: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
 .process-list li:nth-child(4n) { border-right: 0; }
 /* 2行目（5番目以降）の要素だけに線を引かない設定に変更 */
 .process-list li:nth-child(n + 5) { border-bottom: 0; }
@@ -373,9 +373,9 @@ const initialAge = getAge(profile.birthDate);
 
 /* ========================= Policy Focus ========================== */
 .focus-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
-.focus-item { padding-top: 1rem; border-top: 3px solid var(--color-primary); }
+.focus-item { min-width: 0; padding-top: 1rem; border-top: 3px solid var(--color-primary); }
 .focus-number { margin: 0; color: var(--color-primary); font-weight: 700; }
-.focus-item h3 { margin: 0.5rem 0 1rem; font-size: var(--text-lg); line-height: 1.6; }
+.focus-item h3 { word-break: normal; overflow-wrap: break-word; margin: 0.5rem 0 1rem; font-size: var(--text-lg); line-height: 1.6; }
 .focus-item p { margin: 0; line-height: 1.85; }
 .focus-links { margin: 1rem 0 0; padding: 0; list-style: none; }
 .focus-links li { margin: 0 0 0.35rem; }
@@ -390,7 +390,7 @@ const initialAge = getAge(profile.birthDate);
 
 /* ========================= Current Activity ========================== */
 .activity-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--color-primary); border-bottom: 1px solid var(--color-primary); }
-.activity-flow div { min-height: 9rem; padding: 1.25rem 1rem; border-right: 1px solid var(--color-border); }
+.activity-flow div { min-width: 0; min-height: 9rem; padding: 1.25rem 1rem; border-right: 1px solid var(--color-border); }
 .activity-flow div:last-child { border-right: 0; }
 .activity-flow strong { display: block; margin-bottom: 0.75rem; color: var(--color-primary); }
 .activity-flow span { display: block; font-size: var(--text-sm); line-height: 1.7; }
