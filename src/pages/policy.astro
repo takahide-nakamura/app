@@ -579,7 +579,12 @@ const withSubthemes = (group: (typeof groupedPolicies)[number]) => {
 
 .hero {
   text-align: center;
-  margin-bottom: 2rem;
+  /* 共通sectionの大きな上下余白を冒頭では圧縮し、検索欄を早く見せる */
+  padding: clamp(1rem, 2.5vw, 1.5rem) 0 0;
+  margin-bottom: 1rem;
+}
+.hero h1 {
+  margin-bottom: 0;
 }
 
 .hero p {

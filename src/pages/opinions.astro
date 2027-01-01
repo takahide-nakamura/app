@@ -253,7 +253,7 @@ const categoryCounts = new Map(
           すべて（{opinions.length}件）
         </button>
         {filterCategories.map((category) => (
-          <button type="button" data-category={category} class="filter-btn" aria-pressed="false">
+          <button type="button" data-category={category} class:list={["filter-btn", { "is-empty": categoryCounts.get(category) === 0 }]} aria-pressed="false">
             {category}（{categoryCounts.get(category)}件）
           </button>
         ))}
@@ -378,6 +378,7 @@ const categoryCounts = new Map(
 }
 
 .filter-btn {
+  min-height: 44px;
   padding: 0.55rem 1rem;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-full);
@@ -389,6 +390,13 @@ const categoryCounts = new Map(
 
 .filter-btn:hover {
   opacity: 0.8;
+}
+
+/* 0件の絞り込みは、選べる項目より弱く見せる（押すと空状態の案内が出る） */
+.filter-btn.is-empty {
+  color: var(--color-text-subtle);
+  border-style: dashed;
+  background: var(--color-background-subtle);
 }
 
 .filter-btn.active {
@@ -452,7 +460,8 @@ const categoryCounts = new Map(
   .card-tags span {
     display: inline-block;
     padding: 0.35rem 0.7rem;
-    border-radius: var(--radius-full);
+    /* 押せない状態・分類ラベルは角を落とし、絞り込みボタンと見分ける */
+    border-radius: var(--radius-sm);
     font-size: var(--text-sm);
   }
 

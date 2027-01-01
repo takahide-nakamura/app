@@ -160,11 +160,14 @@ const base = getBaseUrl();
   max-width: 100%;
   background: var(--color-party-primary);
   color: var(--color-text-inverse);
-  padding: 1rem 1.8rem;
+  /* 左右余白を詰め、「お問い合わせフォームを開く」が1行に収まるようにする */
+  padding: 1rem;
   border-radius: var(--radius-md);
   font-weight: bold;
   text-decoration: none;
+  word-break: keep-all;
   overflow-wrap: break-word;
+  text-wrap: balance;
   transition: background 0.2s ease;
   min-height: 2.75rem;
 }
@@ -185,7 +188,9 @@ const base = getBaseUrl();
   font-weight: bold;
   text-align: center;
   text-decoration: none;
+  word-break: keep-all;
   overflow-wrap: break-word;
+  text-wrap: balance;
   transition: all 0.2s ease;
 }
 
