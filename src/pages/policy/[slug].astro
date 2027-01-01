@@ -313,7 +313,7 @@ export async function getStaticPaths() {
     {/* ①＆③ 課題抽出 (PolicySection化 ＋ ul/liリスト化) */}
     {!isOtherProposal && data.issues && data.issues.length > 0 && (
       <PolicySection title="どこが詰まっているか" icon="⚠️" id="issues">
-        <div class="issue-grid">
+        <div class:list={["issue-grid", { "issue-grid--compact": useSummarySlim }]}>
           {(useSummarySlim ? data.issues.slice(0, 3) : data.issues).map((issue) => (
             <article class="issue-card">
               {issue?.title && (
@@ -595,6 +595,20 @@ export async function getStaticPaths() {
 
 }
 
+/* 概要版は課題の見出しだけを出すため、カードの余白を詰めて
+   「未完成・読み込み失敗」に見える大きな空白を作らない */
+.issue-grid--compact {
+  gap: 0.6rem;
+}
+.issue-grid--compact .issue-card {
+  padding: 0.8rem 1.1rem;
+  border-left: 4px solid var(--color-party-accent);
+}
+.issue-grid--compact .issue-card h3 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
 .issue-card p {
   font-size: 0.95rem;
   color: var(--color-text-muted);
@@ -769,7 +783,8 @@ export async function getStaticPaths() {
   padding: 0.25rem 0.7rem;
   background: var(--color-party-primary-subtle);
   color: var(--color-party-primary);
-  border-radius: var(--radius-full);
+  /* 押せない分類ラベルは角を落とし、押せるピル型リンクと見分ける */
+  border-radius: var(--radius-sm);
   font-weight: 700;
 }
 
@@ -791,7 +806,7 @@ export async function getStaticPaths() {
   background: var(--color-personal-brand);
   /* 白文字は2.29:1で基準不足のため濃色文字（約7:1） */
   color: var(--color-text);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
   font-weight: 700;
 }
 
@@ -803,6 +818,14 @@ export async function getStaticPaths() {
   border-radius: var(--radius-full);
   font-weight: 600;
   text-decoration: none;
+}
+
+/* 押せるチップには矢印を付け、押せないラベルと見分ける */
+.meta-category::after,
+.meta-tag::after {
+  content: "›";
+  margin-left: 0.3em;
+  font-weight: 700;
 }
 
 .meta-tag {

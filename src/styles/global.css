@@ -167,6 +167,19 @@ p, li {
   text-wrap: pretty;
 }
 
+/* クラスを持たない本文リンクの色を全ページで統一する
+   （ブラウザ標準の青・訪問済み紫にしない。ボタン等のクラス付きリンクは各部品の色を優先） */
+a:not([class]) {
+  color: var(--color-link);
+  text-underline-offset: 0.15em;
+}
+a:not([class]):visited {
+  color: var(--color-link);
+}
+a:not([class]):hover {
+  color: var(--color-link-hover);
+}
+
 h1 {
   color: var(--color-primary);
   font-size: var(--text-3xl);
@@ -267,6 +280,10 @@ section {
   border: 2px solid transparent;
   line-height: 1;
   text-align: center;
+  /* ボタン文言の途中で1文字だけ次行に残る改行を防ぐ */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
 .btn-primary {
